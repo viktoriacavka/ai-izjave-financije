@@ -1,0 +1,19 @@
+# PDF-ovi i veliki podaci ne idu u repozitorij
+*.pdf
+data/pdf/
+
+# Modeli (veliki), u models/ ide samo poveznica
+models/*
+!models/.gitkeep
+!models/README.md
+
+# Python i Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Mac
+.DS_Store
+
+# Tajne (API ključevi)
+.env

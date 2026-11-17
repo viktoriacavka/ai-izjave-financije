@@ -1,0 +1,63 @@
+# Koliko su konkretne izjave o umjetnoj inteligenciji u godišnjim izvješćima europskih banaka i osiguratelja
+
+Završni projekt iz obrade prirodnog jezika (NLP), program "Stručnjak za AI", AI centar Lipik.
+Autorica: Viktoria Čavka
+
+## Problem
+
+Dosadašnja istraživanja uglavnom broje koliko puta institucija spominje umjetnu inteligenciju (AI). Banka koja 40 puta napiše "pratimo razvoj AI-ja" tada izgleda naprednije od banke koja jednom napiše "chatbot rješava trećinu upita". Ovaj projekt razvrstava rečenice o AI-ju iz godišnjih izvješća po tome koliko su konkretne.
+
+Projekt mjeri samo konkretnost izjava. Ne mjeri stvarna ulaganja u AI i ne tvrdi da neka institucija pretjeruje ("AI washing").
+
+## Podaci
+
+*(popunjava se u koracima 2 do 4)*
+
+## Pristup i modeli
+
+*(popunjava se u koracima 9 do 11)*
+
+## Rezultati
+
+*(popunjava se u koraku 12)*
+
+## Upute za pokretanje
+
+```bash
+conda create -n ai-izjave python=3.11 -y
+conda activate ai-izjave
+pip install -r requirements.txt
+```
+
+## Struktura repozitorija
+
+```
+data/        popis institucija, izvješća i rečenica (PDF-ovi nisu u repozitoriju)
+docs/        kodni list i prezentacija
+notebooks/   bilježnice po koracima
+src/         izdvajanje rečenica i klasifikacija
+app/         demo aplikacija (Streamlit)
+models/      model ili poveznica na model
+results/     metrike, indeks, grafovi, snimke zaslona
+```
+
+## Dnevnik odluka
+
+| Datum | Odluka | Razlog |
+|---|---|---|
+| 16. 11. 2026. | Rad počinje prije službenog odobrenja teme. | Obrana je 5. 12. 2026., prijedlog teme je poslan voditelju i odobrenje se očekuje. |
+| 16. 11. 2026. | U tablici odluke nakon probe drugi red znači "3 do manje od 8" kandidata po izvješću. | Granica 8 pojavljivala se u dva reda. |
+| 16. 11. 2026. | LLM smije predložiti oznake samo za trening skup, a Viktoria ih pregledava i ispravlja. Testni skup označava se isključivo ručno. | Ušteda vremena uz očuvanu neovisnost testnog skupa. |
+| 16. 11. 2026. | 150 rečenica za ponovno označavanje (Cohenov kappa) uzima se iz testnog skupa. | Testne oznake su potpuno ručne, pa kappa mjeri dosljednost same autorice, a ne slaganje s prijedlozima LLM-a. |
+| 16. 11. 2026. | Za 2021. do 2023. uz godišnje izvješće uzima se i zasebno nefinancijsko izvješće iste institucije. Novi stupac `has_sustainability`. "Izvješće" u brojanju znači instituciju i godinu. U tablici probe srednji red glasi "3 do manje od 8: uzimamo svih 150 izvješća". | Od 2024. izvještaj o održivosti (CSRD) je unutar godišnjeg izvješća, pa bi usporedba godina inače mjerila promjenu oblika dokumenta, a ne izjava. |
+| 16. 11. 2026. | Proba: UniCredit, Erste Group, dva osiguratelja i jedna institucija srednje veličine, godine 2021., 2023. i 2025. Provjera brojki iz studije izvedivosti na istim dokumentima (UniCredit 2025, Erste Group 2025, PBZ 2025), dvama popisima riječi, uz dopušteno odstupanje od petine. PBZ ne ulazi u prosjek probe. | Prosjek ne smije biti precijenjen ni podcijenjen, a brojke iz studije treba potvrditi prije nego što se na njih oslonimo. |
+| 16. 11. 2026. | U probi se za 100 kandidata provjerava opisuje li sljedeća rečenica konkretnu primjenu AI-ja bez ijednog izraza s popisa. Odluka o dodavanju takvih rečenica donosi se nakon probe. | Uvodna rečenica s riječju "AI" često je općenita, a konkretan podatak dolazi u sljedećoj. To bi indeks guralo prema općenitom. |
+| 16. 11. 2026. | Popisu ključnih riječi dodani su "ChatGPT", "GPT" (cijela riječ), "Copilot", "foundation model" i "language model". "AI" u retku pisanom velikim slovima ne računa se bez drugog izraza s popisa u istom retku. Odbačeni pogoci spremaju se u `data/rejected_hits.csv`. Popis se zamrzava prije probe, a verzija se zapisuje u ovaj dnevnik. | Konkretne rečenice često imenuju alat bez riječi "AI". Talijanski pravni izrazi ("AI SENSI", "AI SOCI") daju lažne pogotke. |
+| 16. 11. 2026. | Podjela na test, trening i validaciju ide po vlasničkim grupama (`parent_group`). Samostalna institucija je vlastita grupa. Test: 6 grupa izdvojenih s fiksnim sjemenom, slučajni uzorak razmjeran po godinama, najviše oko 250 rečenica. | Podružnice preuzimaju tekst matice, a iste rečenice ponavljaju se kroz godine. Gornja granica testa čuva vrijeme za ručno označavanje. |
+| 16. 11. 2026. | Uzorkovanje za trening: rane godine smiju imati prednost, najviše 30 označenih rečenica po instituciji i godini. Indeks se računa iz predviđanja modela na svim kandidatima. | Rane godine su tanke, a jedna velika grupa ne smije prevladati. |
+| 16. 11. 2026. | Usporedba ulaza "rečenica" i "prozor od tri rečenice" radi se samo za bolji od dva transformera. Srednja rečenica se u prozoru označava, a susjedne su samo iz istog dokumenta. | Ušteda vremena u Colabu uz odgovor na pitanje pomaže li kontekst. |
+| 16. 11. 2026. | Rezultati na testu prikazuju se i po skupinama godina (2021. i 2022. naspram ostalih) i veličini izvješća, uvijek uz broj rečenica. | Većina označenih rečenica dolazi iz 2024. i 2025. i iz velikih grupa. |
+| 16. 11. 2026. | Novi ručni opisni stupac `upravljanje_konkretno` (da/ne) za rečenice `rizik_upravljanje`. Model ga ne uči. | Klasa spaja konkretno upravljanje i općenito nabrajanje rizika, a nova klasa se ne dodaje. |
+| 16. 11. 2026. | Procjena sati nakon izmjena: 43 do 60. Ako nakon koraka 4 vrijeme prelazi plan, broj grupa smanjuje se na 20. | Opseg mora ostati do 60 sati. |
+| 16. 11. 2026. | Tvrdnje o doprinosu: tekstni klasifikator nije jedini ispravan način mjerenja; piše se "nismo pronašli", a ne "nitko nije"; razlikovanje plana i provedene primjene nije novost (Barbieri i sur., 2026.). | Točnost i obranjivost tvrdnji. |
+| 16. 11. 2026. | U koraku 5 kodni list dobiva tablicu prijelaza naših klasa na klase Bothre (2026.) i faze Barbierija i sur. (2026.). | Sheme su usporedive, ali ne jedna prema jedna. Tablica omogućuje usporedbu rezultata i pokazuje gdje se granice razlikuju. |

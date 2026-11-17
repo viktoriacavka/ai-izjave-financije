@@ -1,0 +1,23 @@
+# Rad s podacima
+pandas
+numpy
+openpyxl
+
+# PDF i rečenice
+pymupdf
+pysbd
+requests
+tqdm
+
+# Modeli i metrike
+scikit-learn
+torch
+transformers
+datasets
+
+# Grafovi i demo
+matplotlib
+streamlit
+
+# Jupyter u VS Codeu
+ipykernel
