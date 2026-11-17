@@ -1,0 +1,31 @@
+institution_id,name,sector,country,parent_group,listed
+unicredit,UniCredit,banka,IT,UniCredit,da
+intesa,Intesa Sanpaolo,banka,IT,Intesa Sanpaolo,da
+santander,Banco Santander,banka,ES,Banco Santander,da
+bbva,BBVA,banka,ES,BBVA,da
+bnpparibas,BNP Paribas,banka,FR,BNP Paribas,da
+socgen,Société Générale,banka,FR,Société Générale,da
+ing,ING Group,banka,NL,ING Group,da
+deutschebank,Deutsche Bank,banka,DE,Deutsche Bank,da
+erste,Erste Group,banka,AT,Erste Group,da
+rbi,Raiffeisen Bank International,banka,AT,Raiffeisen Bank International,da
+kbc,KBC Group,banka,BE,KBC Group,da
+nordea,Nordea,banka,FI,Nordea,da
+danske,Danske Bank,banka,DK,Danske Bank,da
+otp,OTP Bank,banka,HU,OTP Bank,da
+nlb,NLB Group,banka,SI,NLB Group,da
+allianz,Allianz,osiguratelj,DE,Allianz,da
+axa,AXA,osiguratelj,FR,AXA,da
+generali,Generali,osiguratelj,IT,Generali,da
+munichre,Munich Re,osiguratelj,DE,Munich Re,da
+talanx,Talanx,osiguratelj,DE,Talanx,da
+nngroup,NN Group,osiguratelj,NL,NN Group,da
+asr,ASR Nederland,osiguratelj,NL,ASR Nederland,da
+ageas,Ageas,osiguratelj,BE,Ageas,da
+mapfre,MAPFRE,osiguratelj,ES,MAPFRE,da
+vig,Vienna Insurance Group,osiguratelj,AT,Vienna Insurance Group,da
+uniqa,UNIQA Insurance Group,osiguratelj,AT,UNIQA Insurance Group,da
+sampo,Sampo,osiguratelj,FI,Sampo,da
+pzu,PZU,osiguratelj,PL,PZU,da
+triglav,Zavarovalnica Triglav,osiguratelj,SI,Zavarovalnica Triglav,da
+tryg,Tryg,osiguratelj,DK,Tryg,da

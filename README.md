@@ -61,3 +61,7 @@ results/     metrike, indeks, grafovi, snimke zaslona
 | 16. 11. 2026. | Procjena sati nakon izmjena: 43 do 60. Ako nakon koraka 4 vrijeme prelazi plan, broj grupa smanjuje se na 20. | Opseg mora ostati do 60 sati. |
 | 16. 11. 2026. | Tvrdnje o doprinosu: tekstni klasifikator nije jedini ispravan način mjerenja; piše se "nismo pronašli", a ne "nitko nije"; razlikovanje plana i provedene primjene nije novost (Barbieri i sur., 2026.). | Točnost i obranjivost tvrdnji. |
 | 16. 11. 2026. | U koraku 5 kodni list dobiva tablicu prijelaza naših klasa na klase Bothre (2026.) i faze Barbierija i sur. (2026.). | Sheme su usporedive, ali ne jedna prema jedna. Tablica omogućuje usporedbu rezultata i pokazuje gdje se granice razlikuju. |
+| 17. 11. 2026. | Uzorak: 30 samostalnih grupa iz EU-a, 15 banaka i 15 osiguratelja | Pravilo o CSRD-u vrijedi za EU. Jedna institucija po vlasničkoj grupi. |
+| 17. 11. 2026. | Commerzbank nije u uzorku, umjesto njega Danske Bank | Preuzimanje UniCredita je u tijeku, vlasnička grupa nije jasna. |
+| 17. 11. 2026. | KBC se vodi kao banka, PZU kao osiguratelj | Sektor prema pretežnoj djelatnosti grupe. |
+| 17. 11. 2026. | Poveznice na izvore su u data/README.md | Struktura institutions.csv ostaje kao u uputi. |
