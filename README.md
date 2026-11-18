@@ -65,3 +65,17 @@ results/     metrike, indeks, grafovi, snimke zaslona
 | 17. 11. 2026. | Commerzbank nije u uzorku, umjesto njega Danske Bank | Preuzimanje UniCredita je u tijeku, vlasnička grupa nije jasna. |
 | 17. 11. 2026. | KBC se vodi kao banka, PZU kao osiguratelj | Sektor prema pretežnoj djelatnosti grupe. |
 | 17. 11. 2026. | Poveznice na izvore su u data/README.md | Struktura institutions.csv ostaje kao u uputi. |
+| 17. 11. 2026. | Proba: UniCredit, Erste Group, AXA, UNIQA, NLB za 2021., 2023. i 2025. | Dvije velike banke, dva osiguratelja i jedna institucija srednje veličine, da prosjek ne bude precijenjen (uputa, odjeljak 5). |
+| 17. 11. 2026. | Popis ključnih riječi i filtar zamrznuti kao "ključne riječi v1" prije probe. | Uputa, odjeljak 8. |
+| 17. 11. 2026. | Dokumenti: za UNIQA-u Group Report kao godišnje izvješće (tako UNIQA naziva godišnje izvješće grupe); za UniCredit 2021. i 2023. "Annual Reports and Accounts, General Meeting Draft", za 2025. konačna verzija. | Verzija za glavnu skupštinu bila je izravno dostupna na stranici skupštine. Nije provjereno razlikuje li se od konačne verzije; to se provjerava pri preuzimanju u koraku 4. |
+| 17. 11. 2026. | Dijeljenje na rečenice vlastitim pravilima (src/extract.py). | Pravila za kratice ("e.g.", "S.p.A.", "U.S.") i brojeve nabrajanja vidljiva su u kodu; spaCy i NLTK traže dodatno preuzimanje jezičnog modela ili paketa podataka. Usporedba sa spaCyjem nije rađena. |
+| 18. 11. 2026. | Provjera 1: kod studije izvedivosti daje točno 81, 60 i 3; naše brojke 80, 57 i 5. Brojkama studije vjerujemo. | Odstupanja unutar petine; razlika kod PBZ-a dolazi samo od šireg popisa riječi. |
+| 18. 11. 2026. | Provjera 2: 2 od 100 sljedećih rečenica opisuju konkretnu primjenu bez ključne riječi. Ne dodajemo ih kao kandidate. | Mali udio; kontekst je spremljen, prozor od tri rečenice u pristupu B. Ograničenje. |
+| 18. 11. 2026. | Provjera 3: odbačeni pogoci (naslovi i oznake) ostaju odbačeni. | Nijedan nije prava rečenica. |
+| 18. 11. 2026. | Ključne riječi v2: dodani "genAI" i "gen AI"; "generative" se ne računa u "cash generative" i "capital-generative". | Proba je pokazala propuštene rečenice i lažne pogotke. |
+| 18. 11. 2026. | Spajanje odlomaka prelomljenih u dva bloka i spajanje riječi prelomljenih mekom crticom. | Odrezani kandidati 20 -> 2 (npr. AXA 2021 "TechOut" bez naziva sustava). Nuspojava: manje od 2 % kandidata sa zalijepljenom tablicom ili zaglavljem. |
+| 18. 11. 2026. | Ligature ("eff ective") ostaju. | Ne utječu na ključne riječi. Ograničenje. |
+| 18. 11. 2026. | has_sustainability provjeren na sadržaju PDF-ova; UNIQA Group Report 2021. i 2023. = da. UNIQA-ini zasebni izvještaji o održivosti ostaju. | Duplikati se brišu unutar institucije i godine; kandidati se ne preklapaju. |
+| 18. 11. 2026. | Gotovo isti parovi rečenica ostaju (8 u probi, svi unutar istog dokumenta). | Brišu se samo potpuno isti duplikati. Ograničenje. |
+| 18. 11. 2026. | Odluka iz tablice: prosjek 34,0 kandidata po izvješću; uzimamo svih 150 izvješća. | Rane godine su tanke (2021.: 4,4 po izvješću). |
+| 18. 11. 2026. | Dijeljenje rečenica kod "(i)", "(iv)" i sl. nakon točke uvodi se na početku koraka 4. | Izbjegava se dodatno pokretanje probe; ne utječe na odluku iz tablice. |
