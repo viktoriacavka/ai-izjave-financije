@@ -20,6 +20,10 @@ Izmjene u v2 (18. 11. 2026.):
 - spajanje odlomaka prelomljenih u dva bloka (nastavak malim slovom; natuknica raspolovljena
   nakon prvog retka),
 - riječ prelomljena mekom crticom na kraju retka spaja se bez razmaka ("process ing" -> "processing").
+
+Izmjena dijeljenja na rečenice (odluka G, 21. 11. 2026.; popis ključnih riječi ostaje v2):
+- rečenica se dijeli i kad nakon točke dolazi oznaka nabrajanja malim slovima u zagradi,
+  npr. "...healthcare costs. (iv) Gen AI, and even predictive AI..." -> dvije rečenice.
 """
 
 import csv
@@ -45,6 +49,7 @@ PDF_MAPA = DATA / "pdf"
 REZULTATI = KORIJEN / "results" / "proba"
 
 VERZIJA_KLJUCNIH_RIJECI = "ključne riječi v2 (18. 11. 2026.)"
+VERZIJA_DIJELJENJA = "dijeljenje na rečenice s odlukom G (21. 11. 2026.)"
 NAJMANJE_RIJECI_U_ODLOMKU = 6
 
 # Dokumenti za provjeru brojki iz studije izvedivosti: report_id -> broj iz studije.
@@ -216,7 +221,14 @@ KRATICE = {
     "ch", "eur", "usd", "bn", "mn", "jan", "feb", "mar", "apr", "jun", "jul", "aug",
     "sep", "sept", "oct", "nov", "dec", "legisl", "reg", "resp", "cit", "op", "viz",
 }
-GRANICA = re.compile(r"[.!?]+[\"”’')\]]*\s+(?=[\"“‘(\[]?[A-Z0-9])")
+# Odluka G (21. 11. 2026.): granica je i kad nakon točke dolazi oznaka nabrajanja malim
+# slovima u zagradi: rimski broj "(i)", "(iv)", "(xii)" ili jedno slovo "(a)", "(d)".
+# Primjer: "...healthcare costs. (iv) Gen AI, and even predictive AI..." -> dvije rečenice.
+# Velika slova i brojke u zagradi, npr. "(A)" ili "(1)", hvatala su se i prije.
+OZNAKA_NABRAJANJA = r"\((?:[ivx]{1,4}|[a-z])\)\s"
+GRANICA = re.compile(
+    r"[.!?]+[\"”’')\]]*\s+(?=[\"“‘(\[]?[A-Z0-9]|" + OZNAKA_NABRAJANJA + r")"
+)
 
 
 def podijeli_na_recenice(tekst):
@@ -385,6 +397,7 @@ def main():
             )
 
     print(f"Verzija popisa: {VERZIJA_KLJUCNIH_RIJECI}")
+    print(f"Verzija dijeljenja: {VERZIJA_DIJELJENJA}")
     print()
 
     retci_sentences, retci_rejected = [], []
