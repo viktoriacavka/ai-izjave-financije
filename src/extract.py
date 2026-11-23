@@ -24,6 +24,12 @@ Izmjene u v2 (18. 11. 2026.):
 Izmjena dijeljenja na rečenice (odluka G, 21. 11. 2026.; popis ključnih riječi ostaje v2):
 - rečenica se dijeli i kad nakon točke dolazi oznaka nabrajanja malim slovima u zagradi,
   npr. "...healthcare costs. (iv) Gen AI, and even predictive AI..." -> dvije rečenice.
+
+Ispravak za dokumente očitane OCR-om (23. 11. 2026.; ostali dokumenti nepromijenjeni):
+- mapfre_2022_sr i mapfre_2023_ar s mapfre.com imaju pokvareno kodiranje znakova, pa je tekst
+  ponovno očitan OCR-om (ocrmypdf; izvornici su u data/pdf/izvorno/). OCR "AI" čita kao "Al",
+  npr. "Although Al has great potential...". U tim se dokumentima samostalno "Al" (i "GenAl",
+  "Gen Al") prije traženja ključnih riječi vraća u "AI". "Al" unutar riječi ("Also") ostaje.
 """
 
 import csv
@@ -50,12 +56,18 @@ REZULTATI = KORIJEN / "results" / "proba"
 
 VERZIJA_KLJUCNIH_RIJECI = "ključne riječi v2 (18. 11. 2026.)"
 VERZIJA_DIJELJENJA = "dijeljenje na rečenice s odlukom G (21. 11. 2026.)"
+VERZIJA_OCR = "ispravak \"Al\" -> \"AI\" za dokumente očitane OCR-om (23. 11. 2026.)"
 NAJMANJE_RIJECI_U_ODLOMKU = 6
 
 # Dokumenti za provjeru brojki iz studije izvedivosti: report_id -> broj iz studije.
 PROVJERA_STUDIJE = {"unicredit_2025_ar": 81, "erste_2025_ar": 60, "pbz_2025_ar": 3}
 # Dokumenti izvan uzorka (nisu u reports.csv), samo za provjeru.
 DODATNI_DOKUMENTI = ["pbz_2025_ar"]
+
+# Dokumenti čiji je tekst ponovno očitan OCR-om (23. 11. 2026.).
+OCR_DOKUMENTI = {"mapfre_2022_sr", "mapfre_2023_ar"}
+# Samostalno "Al" (OCR-om pogrešno pročitano "AI"), i "GenAl", "Gen Al", "genAl".
+OCR_AL = re.compile(r"(?<![A-Za-z0-9])((?:[Gg]en ?)?)Al(?![A-Za-z0-9])")
 
 STUPCI_SENTENCES = [
     "sentence_id", "report_id", "institution_id", "sector", "country", "year", "page",
@@ -269,8 +281,11 @@ def opis_pogodaka(pogoci):
     return "; ".join(izrazi)
 
 
-def izdvoji_dokument(putanja_pdf):
+def izdvoji_dokument(putanja_pdf, ocr=False):
     """Čita jedan PDF.
+
+    ocr: True za dokumente očitane OCR-om (OCR_DOKUMENTI); tada se samostalno "Al"
+         vraća u "AI" prije svega ostalog.
 
     Vraća rječnik:
       stranica       broj stranica
@@ -279,18 +294,26 @@ def izdvoji_dokument(putanja_pdf):
       dva_stupca     stranice koje izgledaju kao slog u dva stupca: {broj: tekst stranice}
       pojmovi        broj stranica na kojima se spominju pojmovi vezani uz održivost
       spajanja       broj spojenih prelomljenih odlomaka
+      ocr_zamjene    broj zamjena "Al" -> "AI" (0 ako dokument nije očitan OCR-om)
     """
     dokument = fitz.open(putanja_pdf)
     recenice, odbaceni, dva_stupca = [], [], {}
     pojmovi = {"ESRS": 0, "non-financial": 0, "sustainability statement": 0}
     spajanja = 0
+    ocr_zamjene = 0
 
     for indeks, stranica in enumerate(dokument):
         broj_stranice = indeks + 1
         sirina = stranica.rect.width
-        sirovi_blokovi = [
-            {"x0": b[0], "tekst": b[4]} for b in stranica.get_text("blocks") if b[6] == 0
-        ]
+        sirovi_blokovi = []
+        for b in stranica.get_text("blocks"):
+            if b[6] != 0:
+                continue
+            tekst_bloka = b[4]
+            if ocr:
+                tekst_bloka, broj = OCR_AL.subn(r"\1AI", tekst_bloka)
+                ocr_zamjene += broj
+            sirovi_blokovi.append({"x0": b[0], "tekst": tekst_bloka})
 
         tekst_stranice_malo = " ".join(b["tekst"] for b in sirovi_blokovi).lower()
         for pojam in pojmovi:
@@ -352,6 +375,7 @@ def izdvoji_dokument(putanja_pdf):
     return {
         "stranica": broj_stranica, "recenice": recenice, "odbaceni": odbaceni,
         "dva_stupca": dva_stupca, "pojmovi": pojmovi, "spajanja": spajanja,
+        "ocr_zamjene": ocr_zamjene,
     }
 
 
@@ -398,6 +422,7 @@ def main():
 
     print(f"Verzija popisa: {VERZIJA_KLJUCNIH_RIJECI}")
     print(f"Verzija dijeljenja: {VERZIJA_DIJELJENJA}")
+    print(f"OCR: {VERZIJA_OCR}")
     print()
 
     retci_sentences, retci_rejected = [], []
@@ -406,6 +431,7 @@ def main():
     sirovo = {}                             # report_id -> broj kandidata prije brisanja duplikata
     primjeri_stupaca = []                   # (report_id, stranica, tekst)
     primjeri_spajanja = []                  # (report_id, stranica, rečenica)
+    ocr_ispis = []                          # (report_id, broj zamjena "Al" -> "AI")
     ukupno_spajanja = 0
     kandidati_iz_spojenih = 0
     nedostaju = []
@@ -420,7 +446,9 @@ def main():
         if not putanja.exists():
             nedostaju.append(report_id)
             continue
-        rezultat = izdvoji_dokument(putanja)
+        rezultat = izdvoji_dokument(putanja, ocr=report_id in OCR_DOKUMENTI)
+        if report_id in OCR_DOKUMENTI:
+            ocr_ispis.append((report_id, rezultat["ocr_zamjene"]))
         inst = institucije[izvjesce["institution_id"]]
         kljuc = (izvjesce["institution_id"], izvjesce["year"])
         recenice = rezultat["recenice"]
@@ -508,6 +536,13 @@ def main():
     print("Primjeri (jedan po dokumentu, najviše 10):")
     for report_id, stranica, tekst in primjeri_spajanja[:10]:
         print(f"  {report_id} str. {stranica}: {tekst[:250]}")
+
+    # --- dokumenti očitani OCR-om --------------------------------------------
+    if ocr_ispis:
+        print()
+        print("Dokumenti očitani OCR-om (zamjena \"Al\" -> \"AI\"):")
+        for report_id, broj in ocr_ispis:
+            print(f"  {report_id:<20} zamjena: {broj}")
 
     # --- provjera brojki iz studije izvedivosti ------------------------------
     print()
