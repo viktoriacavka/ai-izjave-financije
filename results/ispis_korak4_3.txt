@@ -1,0 +1,269 @@
+Verzija popisa: ključne riječi v2 (18. 11. 2026.)
+Verzija dijeljenja: dijeljenje na rečenice s odlukom G (21. 11. 2026.)
+OCR: ispravak "Al" -> "AI" za dokumente očitane OCR-om (23. 11. 2026.)
+
+dokument              str.  rečenica  kand. sirovo  kand.  spojeno   održivost (stranica s pojmom)
+--------------------------------------------------------------------------------------------------
+unicredit_2021_ar      846     14098             0      0      283   ESRS 0, non-financial 60, sustainability statement 0
+unicredit_2021_sr      192      3182             3      3      530   ESRS 0, non-financial 11, sustainability statement 0
+unicredit_2022_ar      930     15606            10     10      532   ESRS 0, non-financial 67, sustainability statement 0
+unicredit_2022_sr      200      3191             1      1      494   ESRS 0, non-financial 13, sustainability statement 0
+unicredit_2023_ar      976     15533            14     14      699   ESRS 0, non-financial 71, sustainability statement 0
+unicredit_2023_sr      303      4346             7      7      829   ESRS 2, non-financial 40, sustainability statement 0
+unicredit_2024_ar     1102     19463            49     49      657   ESRS 34, non-financial 113, sustainability statement 203
+unicredit_2025_ar     1044     19088            80     80      660   ESRS 34, non-financial 138, sustainability statement 219
+intesa_2021_ar         990     19038             5      5     1811   ESRS 0, non-financial 60, sustainability statement 0
+intesa_2021_sr         312      5842            13     13      522   ESRS 0, non-financial 28, sustainability statement 0
+intesa_2022_ar         992     19221             9      9     1768   ESRS 0, non-financial 63, sustainability statement 0
+intesa_2022_sr         334      5731            15     15      556   ESRS 0, non-financial 35, sustainability statement 0
+intesa_2023_ar         958     18987            30     30     1931   ESRS 1, non-financial 83, sustainability statement 0
+intesa_2023_sr         414      7605            32     32     1143   ESRS 4, non-financial 66, sustainability statement 0
+intesa_2024_ar        1164     23611            36     36     2800   ESRS 58, non-financial 115, sustainability statement 261
+intesa_2025_ar        1126     22899            77     77     2076   ESRS 77, non-financial 93, sustainability statement 228
+santander_2021_ar      810     21224            39     39     1501   ESRS 0, non-financial 60, sustainability statement 0
+santander_2022_ar      810     20968            26     26     1464   ESRS 0, non-financial 60, sustainability statement 0
+santander_2023_ar      826     21504            38     38     1633   ESRS 4, non-financial 84, sustainability statement 0
+santander_2024_ar      870     23022            65     65     1717   ESRS 35, non-financial 96, sustainability statement 36
+santander_2025_ar      910     24706           136    134     2347   ESRS 35, non-financial 116, sustainability statement 36
+bbva_2021_ar           503     13080            12     12      405   ESRS 0, non-financial 70, sustainability statement 0
+bbva_2022_ar           546     14341             8      8      452   ESRS 0, non-financial 80, sustainability statement 0
+bbva_2023_ar           623     15803            20     20      553   ESRS 4, non-financial 106, sustainability statement 0
+bbva_2024_ar           717     19426            27     27     1368   ESRS 46, non-financial 388, sustainability statement 1
+bbva_2025_ar           735     15544            85     83     4310   ESRS 47, non-financial 343, sustainability statement 2
+bnpparibas_2021_ar     704     18576            12     12     2608   ESRS 0, non-financial 28, sustainability statement 0
+bnpparibas_2022_ar     760     20499            12     12     2941   ESRS 0, non-financial 40, sustainability statement 0
+bnpparibas_2023_ar     800     21572            15     15     3437   ESRS 0, non-financial 62, sustainability statement 0
+bnpparibas_2024_ar     952     25000            27     27     3226   ESRS 21, non-financial 0, sustainability statement 227
+bnpparibas_2025_ar     936     23957            61     61     3468   ESRS 23, non-financial 0, sustainability statement 206
+socgen_2021_ar         672     16478             8      8     1627   ESRS 0, non-financial 41, sustainability statement 0
+socgen_2022_ar         700     16752             6      6     1933   ESRS 1, non-financial 50, sustainability statement 0
+socgen_2023_ar         776     19447            18     18     2228   ESRS 2, non-financial 3, sustainability statement 0
+socgen_2024_ar         756     18999            24     24     2039   ESRS 26, non-financial 2, sustainability statement 32
+socgen_2025_ar         716     18856            41     39     2646   ESRS 36, non-financial 54, sustainability statement 40
+ing_2021_ar            436      9116            18     18      684   ESRS 0, non-financial 58, sustainability statement 0
+ing_2022_ar            343      8917            14     14      649   ESRS 0, non-financial 46, sustainability statement 0
+ing_2023_ar            401     10220            34     34      957   ESRS 3, non-financial 75, sustainability statement 0
+ing_2024_ar            446     12755            62     62     1409   ESRS 35, non-financial 83, sustainability statement 434
+ing_2025_ar            412     10892            69     69      748   ESRS 30, non-financial 65, sustainability statement 25
+deutschebank_2021_ar   478      9769             5      5      745   ESRS 0, non-financial 41, sustainability statement 0
+deutschebank_2021_sr   149      3357             3      3      119   ESRS 0, non-financial 137, sustainability statement 0
+deutschebank_2022_ar   504      9659             8      8      737   ESRS 0, non-financial 39, sustainability statement 0
+deutschebank_2022_sr   175      3696            11     11      156   ESRS 0, non-financial 166, sustainability statement 0
+deutschebank_2023_ar   515      9222            11     11      735   ESRS 0, non-financial 39, sustainability statement 0
+deutschebank_2023_sr   296      6072            23     23      762   ESRS 5, non-financial 286, sustainability statement 0
+deutschebank_2024_ar   737     13795            24     24     1216   ESRS 112, non-financial 98, sustainability statement 70
+deutschebank_2025_ar   756     17873            65     65     1169   ESRS 108, non-financial 37, sustainability statement 80
+erste_2021_ar          312      7069             1      1      527   ESRS 0, non-financial 97, sustainability statement 0
+erste_2022_ar          316      6901             2      2      579   ESRS 0, non-financial 97, sustainability statement 0
+erste_2023_ar          448      9739             7      7     1013   ESRS 0, non-financial 107, sustainability statement 0
+erste_2024_ar          494     10930            21     21     1019   ESRS 19, non-financial 94, sustainability statement 21
+erste_2025_ar          430     11777            59     57      724   ESRS 22, non-financial 55, sustainability statement 25
+rbi_2021_ar            280      7690             8      8      642   ESRS 0, non-financial 38, sustainability statement 0
+rbi_2021_sr            204      4861             2      2      202   ESRS 0, non-financial 14, sustainability statement 0
+rbi_2022_ar            282      7838             8      8      691   ESRS 0, non-financial 38, sustainability statement 0
+rbi_2022_sr            236      5616             1      1      361   ESRS 0, non-financial 8, sustainability statement 0
+rbi_2023_ar            273      7883            24     24      401   ESRS 1, non-financial 44, sustainability statement 0
+rbi_2023_sr            268      6888            10     10      636   ESRS 0, non-financial 13, sustainability statement 0
+rbi_2024_ar            632     19818            56     56     1024   ESRS 39, non-financial 217, sustainability statement 3
+rbi_2025_ar            592     19200            60     60      874   ESRS 36, non-financial 207, sustainability statement 1
+kbc_2021_ar            308      6368            24     24      509   ESRS 0, non-financial 22, sustainability statement 0
+kbc_2021_sr            253      5224            11     11      381   ESRS 0, non-financial 9, sustainability statement 0
+kbc_2022_ar            308      6416            22     22      557   ESRS 0, non-financial 23, sustainability statement 0
+kbc_2022_sr            151      4403            11     11      145   ESRS 0, non-financial 20, sustainability statement 0
+kbc_2023_ar            343      7246            25     25      923   ESRS 0, non-financial 44, sustainability statement 2
+kbc_2023_sr            161      5156            17     17      258   ESRS 0, non-financial 13, sustainability statement 2
+kbc_2024_ar            420      9529            35     35     1089   ESRS 21, non-financial 58, sustainability statement 33
+kbc_2025_ar            432      9713            40     40     1212   ESRS 21, non-financial 62, sustainability statement 38
+nordea_2021_ar         342     11287             2      2      659   ESRS 0, non-financial 26, sustainability statement 0
+nordea_2022_ar         364     11958             2      2      766   ESRS 0, non-financial 26, sustainability statement 0
+nordea_2023_ar         386     13057            14     14      862   ESRS 0, non-financial 39, sustainability statement 0
+nordea_2024_ar         384     14209            20     19     1246   ESRS 19, non-financial 46, sustainability statement 164
+nordea_2025_ar         378     13446            30     27      935   ESRS 15, non-financial 33, sustainability statement 13
+danske_2021_ar         236      5141             0      0      176   ESRS 0, non-financial 7, sustainability statement 0
+danske_2021_sr          52      1370             1      1      124   ESRS 0, non-financial 3, sustainability statement 0
+danske_2022_ar         246      5832             0      0      685   ESRS 1, non-financial 9, sustainability statement 1
+danske_2022_sr          54      1310             1      1      112   ESRS 1, non-financial 2, sustainability statement 0
+danske_2023_ar         288      7110             1      1      417   ESRS 2, non-financial 38, sustainability statement 2
+danske_2024_ar         280      9345            11     11      477   ESRS 23, non-financial 40, sustainability statement 278
+danske_2025_ar         286      8538            38     38      497   ESRS 25, non-financial 25, sustainability statement 19
+otp_2021_ar            458      7170             1      1      870   ESRS 0, non-financial 23, sustainability statement 0
+otp_2021_sr            118      3094             3      3      868   ESRS 0, non-financial 4, sustainability statement 0
+otp_2022_ar            579      9058             3      3      841   ESRS 0, non-financial 18, sustainability statement 0
+otp_2023_ar            671      9745            13      9     1072   ESRS 0, non-financial 33, sustainability statement 0
+otp_2024_ar            779     11242             5      5     1454   ESRS 102, non-financial 84, sustainability statement 10
+otp_2025_ar            735     10452            13     11     1580   ESRS 40, non-financial 70, sustainability statement 9
+nlb_2021_ar            346      8438             2      2     1209   ESRS 0, non-financial 34, sustainability statement 0
+nlb_2021_sr             87      2082             0      0       86   ESRS 0, non-financial 7, sustainability statement 0
+nlb_2022_ar            335      8405             5      5      995   ESRS 0, non-financial 33, sustainability statement 0
+nlb_2022_sr            121      2646             2      2      248   ESRS 2, non-financial 10, sustainability statement 0
+nlb_2023_ar            373      9350             7      7     1475   ESRS 1, non-financial 37, sustainability statement 0
+nlb_2023_sr            155      3598             0      0      311   ESRS 6, non-financial 13, sustainability statement 0
+nlb_2024_ar            564     13328            10     10     1789   ESRS 34, non-financial 83, sustainability statement 38
+nlb_2025_ar            593     14398            92     92     1862   ESRS 36, non-financial 82, sustainability statement 45
+allianz_2021_ar        208      6867             9      9      233   ESRS 0, non-financial 25, sustainability statement 0
+allianz_2021_sr        113      3030             9      9      184   ESRS 2, non-financial 11, sustainability statement 0
+allianz_2022_ar        218      7414             8      8      235   ESRS 0, non-financial 34, sustainability statement 0
+allianz_2022_sr        164      3364            17     16      161   ESRS 2, non-financial 15, sustainability statement 0
+allianz_2023_ar        271      9142            28     28      388   ESRS 9, non-financial 35, sustainability statement 2
+allianz_2023_sr        158      3330            22     19      204   ESRS 7, non-financial 58, sustainability statement 1
+allianz_2024_ar        352     11896            20     20      448   ESRS 59, non-financial 32, sustainability statement 148
+allianz_2025_ar        339     11748            33     33      459   ESRS 58, non-financial 28, sustainability statement 128
+axa_2021_ar            508     11942            14     14     1654   ESRS 0, non-financial 16, sustainability statement 0
+axa_2022_ar            530     12155            13     13     1696   ESRS 0, non-financial 14, sustainability statement 0
+axa_2023_ar            559     13061            64     64     1942   ESRS 4, non-financial 34, sustainability statement 0
+axa_2024_ar            565     12978            69     69     1179   ESRS 49, non-financial 0, sustainability statement 30
+axa_2025_ar            575     13797           124    124      960   ESRS 44, non-financial 0, sustainability statement 35
+generali_2021_ar       406      7900            14     14      547   ESRS 0, non-financial 33, sustainability statement 0
+generali_2022_ar       422      8043            27     27      377   ESRS 0, non-financial 38, sustainability statement 0
+generali_2023_ar       438      8501            19     19      438   ESRS 1, non-financial 60, sustainability statement 0
+generali_2024_ar       460      9166            26     26      521   ESRS 19, non-financial 38, sustainability statement 78
+generali_2025_ar       458      9120            52     52      508   ESRS 20, non-financial 35, sustainability statement 78
+munichre_2021_ar       227      4765            13     13      177   ESRS 0, non-financial 46, sustainability statement 0
+munichre_2021_sr       140      2403            34     34      222   ESRS 0, non-financial 4, sustainability statement 0
+munichre_2022_ar       247      5316            17     17      211   ESRS 0, non-financial 59, sustainability statement 0
+munichre_2022_sr       142      2615            35     34      277   ESRS 0, non-financial 9, sustainability statement 0
+munichre_2023_ar       332      8304            23     23      625   ESRS 0, non-financial 127, sustainability statement 0
+munichre_2023_sr       146      2511            29     28      275   ESRS 0, non-financial 9, sustainability statement 0
+munichre_2024_ar       375      7636            19     19      618   ESRS 31, non-financial 186, sustainability statement 7
+munichre_2025_ar       402     11094            25     21      990   ESRS 34, non-financial 203, sustainability statement 6
+talanx_2021_ar         258      7337             9      9      374   ESRS 0, non-financial 21, sustainability statement 0
+talanx_2021_sr          85      2359             3      1       87   ESRS 0, non-financial 9, sustainability statement 0
+talanx_2022_ar         276      7801             7      7      511   ESRS 0, non-financial 28, sustainability statement 0
+talanx_2022_sr          82      2335             1      1       90   ESRS 0, non-financial 8, sustainability statement 0
+talanx_2023_ar         344     10055            11     11      882   ESRS 0, non-financial 65, sustainability statement 0
+talanx_2023_sr          90      2576             1      1      112   ESRS 0, non-financial 11, sustainability statement 0
+talanx_2024_ar         410     12313            18     18      928   ESRS 60, non-financial 56, sustainability statement 24
+talanx_2025_ar         418     12511            31     30      967   ESRS 64, non-financial 55, sustainability statement 25
+nngroup_2021_ar        326      7685            20     20      298   ESRS 0, non-financial 58, sustainability statement 0
+nngroup_2022_ar        332      8087            23     23      350   ESRS 0, non-financial 36, sustainability statement 0
+nngroup_2023_ar        376      9265            48     48      649   ESRS 2, non-financial 37, sustainability statement 0
+nngroup_2024_ar        415     10833            85     83      779   ESRS 26, non-financial 37, sustainability statement 414
+nngroup_2025_ar        342      9048            65     65      478   ESRS 15, non-financial 37, sustainability statement 340
+asr_2021_ar            341      7459             5      5      420   ESRS 0, non-financial 41, sustainability statement 0
+asr_2022_ar            356      7434             4      4      512   ESRS 0, non-financial 38, sustainability statement 0
+asr_2023_ar            392      8889            16     16      670   ESRS 1, non-financial 378, sustainability statement 0
+asr_2024_ar            470     11312            63     62      622   ESRS 41, non-financial 65, sustainability statement 461
+asr_2025_ar            460     11564           115     95      568   ESRS 38, non-financial 67, sustainability statement 450
+ageas_2021_ar          324      5137            20     20      306   ESRS 0, non-financial 27, sustainability statement 0
+ageas_2022_ar          336      5126            14     14      263   ESRS 0, non-financial 28, sustainability statement 0
+ageas_2023_ar          372      6470            27     27      309   ESRS 1, non-financial 48, sustainability statement 0
+ageas_2024_ar          384      8263            35     35      310   ESRS 16, non-financial 36, sustainability statement 5
+ageas_2025_ar          400      8935            47     47      398   ESRS 19, non-financial 39, sustainability statement 9
+mapfre_2021_ar         368      5698             1      1      211   ESRS 0, non-financial 4, sustainability statement 0
+mapfre_2021_sr         190      3872             2      2      163   ESRS 0, non-financial 9, sustainability statement 0
+mapfre_2022_ar         270      5711             0      0      292   ESRS 0, non-financial 11, sustainability statement 0
+mapfre_2022_sr         224      5210             1      1     1741   ESRS 0, non-financial 11, sustainability statement 0
+mapfre_2023_ar         200      4883             8      8     1413   ESRS 0, non-financial 11, sustainability statement 0
+mapfre_2023_sr         289      6637            25     24      299   ESRS 1, non-financial 23, sustainability statement 0
+mapfre_2024_ar         478     11273            62     58      538   ESRS 26, non-financial 27, sustainability statement 23
+mapfre_2025_ar         458     10961            49     49      490   ESRS 26, non-financial 28, sustainability statement 21
+vig_2021_ar            202      3445             0      0      333   ESRS 0, non-financial 10, sustainability statement 0
+vig_2021_sr             83      1499             1      1       93   ESRS 0, non-financial 6, sustainability statement 0
+vig_2022_ar            210      3619             0      0      286   ESRS 1, non-financial 10, sustainability statement 0
+vig_2022_sr             91      1789             5      5      159   ESRS 6, non-financial 7, sustainability statement 0
+vig_2023_ar            256      4211             1      1      362   ESRS 3, non-financial 18, sustainability statement 0
+vig_2023_sr             94      1868             2      2      265   ESRS 5, non-financial 7, sustainability statement 0
+vig_2024_ar            346      6205             1      1      470   ESRS 77, non-financial 50, sustainability statement 7
+vig_2025_ar            367      6468            39     38      330   ESRS 100, non-financial 47, sustainability statement 9
+uniqa_2021_ar          206      4141             1      1      318   ESRS 0, non-financial 18, sustainability statement 0
+uniqa_2021_sr           47      1435             1      1       95   ESRS 0, non-financial 4, sustainability statement 0
+uniqa_2022_ar          226      4343             2      2      337   ESRS 0, non-financial 22, sustainability statement 0
+uniqa_2022_sr           58      1763             0      0       88   ESRS 0, non-financial 6, sustainability statement 0
+uniqa_2023_ar          300      5529             2      2      469   ESRS 1, non-financial 60, sustainability statement 0
+uniqa_2023_sr           66      1955             6      6      129   ESRS 2, non-financial 4, sustainability statement 0
+uniqa_2024_ar          350      6969            22     22      691   ESRS 32, non-financial 39, sustainability statement 7
+uniqa_2025_ar          368      7417            29     29      719   ESRS 36, non-financial 41, sustainability statement 7
+sampo_2021_ar          202      4850             1      1     1129   ESRS 0, non-financial 2, sustainability statement 0
+sampo_2021_sr          208      4758             1      1     1900   ESRS 0, non-financial 4, sustainability statement 0
+sampo_2022_ar          205      5097             1      1     1174   ESRS 0, non-financial 5, sustainability statement 0
+sampo_2022_sr          208      4619             1      1     1722   ESRS 0, non-financial 3, sustainability statement 0
+sampo_2023_ar          209      4393             1      1      306   ESRS 1, non-financial 8, sustainability statement 0
+sampo_2023_sr          146      2722             5      5      167   ESRS 2, non-financial 1, sustainability statement 0
+sampo_2024_ar          292      6319             6      6      409   ESRS 24, non-financial 8, sustainability statement 291
+sampo_2025_ar          263      6357            10     10      320   ESRS 24, non-financial 7, sustainability statement 27
+pzu_2021_ar            146      6514            29     29     2673   ESRS 0, non-financial 8, sustainability statement 0
+pzu_2021_sr            124      5998            37     32     2391   ESRS 0, non-financial 118, sustainability statement 0
+pzu_2022_ar            146      6204            44     44      356   ESRS 1, non-financial 12, sustainability statement 0
+pzu_2022_sr            138      6515            41     31      419   ESRS 0, non-financial 136, sustainability statement 0
+pzu_2023_ar            430     13026            68     67      904   ESRS 67, non-financial 37, sustainability statement 1
+pzu_2023_sr            129      3688             9      8      362   ESRS 1, non-financial 128, sustainability statement 0
+pzu_2024_ar            430     12513            51     51     1009   ESRS 25, non-financial 34, sustainability statement 14
+pzu_2025_ar            418     11962            76     76      884   ESRS 30, non-financial 30, sustainability statement 12
+triglav_2021_ar        335      9669             4      4      834   ESRS 0, non-financial 20, sustainability statement 0
+triglav_2022_ar        329      9879             8      8      962   ESRS 0, non-financial 22, sustainability statement 0
+triglav_2023_ar        350      9854            22     22      943   ESRS 0, non-financial 65, sustainability statement 0
+triglav_2024_ar        345     10644            29     29      721   ESRS 45, non-financial 59, sustainability statement 22
+triglav_2025_ar        379     12876            21     21     1000   ESRS 85, non-financial 60, sustainability statement 18
+tryg_2021_ar           131      2792             0      0      237   ESRS 0, non-financial 1, sustainability statement 0
+tryg_2021_sr            39       989             1      1       46   ESRS 0, non-financial 1, sustainability statement 0
+tryg_2022_ar           132      2795             1      1      233   ESRS 0, non-financial 2, sustainability statement 0
+tryg_2022_sr            53      1047             1      1       72   ESRS 0, non-financial 1, sustainability statement 0
+tryg_2023_ar           190      4093             1      1      273   ESRS 4, non-financial 11, sustainability statement 48
+tryg_2024_ar           221      4510            19     19      364   ESRS 34, non-financial 12, sustainability statement 220
+tryg_2025_ar           215      4394            12     12      364   ESRS 28, non-financial 10, sustainability statement 214
+
+Kandidati po izvješću (institucija i godina, svi dokumenti te godine zajedno):
+institucija       2021    2022    2023    2024    2025
+ageas               20      14      27      35      47
+allianz             18      24      47      20      33
+asr                  5       4      16      62      95
+axa                 14      13      64      69     124
+bbva                12       8      20      27      83
+bnpparibas          12      12      15      27      61
+danske               1       1       1      11      38
+deutschebank         8      19      34      24      65
+erste                1       2       7      21      57
+generali            14      27      19      26      52
+ing                 18      14      34      62      69
+intesa              18      24      62      36      77
+kbc                 35      33      42      35      40
+mapfre               3       1      32      58      49
+munichre            47      51      51      19      21
+nlb                  2       7       7      10      92
+nngroup             20      23      48      83      65
+nordea               2       2      14      19      27
+otp                  4       3       9       5      11
+pzu                 61      75      75      51      76
+rbi                 10       9      34      56      60
+sampo                2       2       6       6      10
+santander           39      26      38      65     134
+socgen               8       6      18      24      39
+talanx              10       8      12      18      30
+triglav              4       8      22      29      21
+tryg                 1       2       1      19      12
+unicredit            3      11      21      49      80
+uniqa                2       2       8      22      29
+vig                  1       5       3       1      38
+
+Broj izvješća: 150
+Ukupno kandidata: 4242
+Prosjek kandidata po izvješću: 28.3
+Tablica iz odjeljka 5 upute -> 8 ili više: nastavi s godišnjim izvješćima, 100 do 150 izvješća.
+
+Spojeno prelomljenih odlomaka (svi dokumenti): 163540
+Kandidata iz spojenih odlomaka: 793
+Primjeri (jedan po dokumentu, najviše 10):
+  unicredit_2022_ar str. 105: Using AI-fueled data products has a plethora of benefits to capture business value, such as: reducing the risk of financial sanctions, reducing time to process corporate balance sheet information by leveraging automation capabilities from 60 minutes 
+  unicredit_2023_ar str. 138: “Our new Innovation Hub represents our commitment to foster innovation and awareness around the immense opportunities of technology, data and AI.
+  unicredit_2023_sr str. 40: – According to the CDP, Clarity AI latest report on first year EU taxonomy disclosure, of 1,700 NFRD companies that published EU Taxonomy this year, c.600 identified their revenues and spending as part of their transition plans, c.300 have validated 
+  unicredit_2024_ar str. 59: Implementation of AI for previously manual processes An average of 5,000 cheques a day are now processed using AI.
+  unicredit_2025_ar str. 25: > We are automating at scale, embedding AI into every critical workflow – accelerating execution across Risk, Compliance, Finance, Operations, HR – removing friction and eliminating repetitive tasks.
+  intesa_2021_ar str. 59: Thanks to the development of knowledge in advanced analytics and artificial intelligence, commercial operations have been strengthened through more effective service customisation, process automation (e.g. robot process automation) and credit risk mi
+  intesa_2021_sr str. 36: ◦Artificial Intelligence Lab: 7 research projects underway and 4 published scientific papers at the end of 2021; ◦Neuroscience Lab: 21 seminars were held at the end of 2021 and 8 research projects are underway, including on health and safety issues; 
+  intesa_2022_ar str. 62: In the area of applied research, 14 multidisciplinary projects are being developed, of which 8 in the area of neuroscience and 6 in AI and robotics.
+  intesa_2022_sr str. 12: 4 €54m innovation projects launched ongoing projects in the field of neuroscience and Artificial Intelligence and robotics, 7 of which launched in 2022 cities (Turin, Florence, Naples, Venice) where initiatives are currently underway aimed at the gro
+  intesa_2023_ar str. 48: The proactive risk management was further expanded, with the extension of anti-fraud cybersecurity protection to new products and services for retail customers, also through Artificial Intelligence solutions.
+
+Dokumenti očitani OCR-om (zamjena "Al" -> "AI"):
+  mapfre_2022_sr       zamjena: 0
+  mapfre_2023_ar       zamjena: 2
+
+Provjera brojki iz studije izvedivosti (naš popis riječi, jedan dokument):
+  unicredit_2025_ar    studija   81   mi sirovo   80   bez duplikata   80
+  erste_2025_ar        studija   60   mi sirovo   59   bez duplikata   57
+  pbz_2025_ar          studija    3   mi sirovo    5   bez duplikata    5
+
+Spremljeno: data/sentences.csv (4242 rečenica kandidata)
+Spremljeno: data/rejected_hits.csv (129 odbačenih pogodaka)
+Spremljeno: data/reports.csv (stupci pages, n_sentences, n_candidates)
+Spremljeno: results/proba/provjera_stupaca.txt (3 stranice za ručnu provjeru)
