@@ -1,0 +1,31 @@
+parent_group,sector,n_candidates,draw_order,seed,split
+Nordea,banka,64,1,42,test
+BNP Paribas,banka,127,2,42,test
+BBVA,banka,150,3,42,test
+OTP Bank,banka,32,4,42,
+Deutsche Bank,banka,150,5,42,
+Danske Bank,banka,52,6,42,
+NLB Group,banka,118,7,42,
+Banco Santander,banka,302,8,42,
+Erste Group,banka,88,9,42,
+Raiffeisen Bank International,banka,169,10,42,
+UniCredit,banka,164,11,42,
+ING Group,banka,197,12,42,
+Intesa Sanpaolo,banka,217,13,42,
+Société Générale,banka,95,14,42,
+KBC Group,banka,185,15,42,
+ASR Nederland,osiguratelj,182,1,42,test
+AXA,osiguratelj,284,2,42,test
+Allianz,osiguratelj,142,3,42,test
+UNIQA Insurance Group,osiguratelj,63,4,42,
+PZU,osiguratelj,338,5,42,
+Sampo,osiguratelj,26,6,42,
+Zavarovalnica Triglav,osiguratelj,84,7,42,
+Tryg,osiguratelj,35,8,42,
+MAPFRE,osiguratelj,143,9,42,
+Munich Re,osiguratelj,189,10,42,
+Generali,osiguratelj,138,11,42,
+NN Group,osiguratelj,239,12,42,
+Talanx,osiguratelj,78,13,42,
+Vienna Insurance Group,osiguratelj,48,14,42,
+Ageas,osiguratelj,143,15,42,
