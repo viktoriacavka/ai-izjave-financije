@@ -30,6 +30,15 @@ Ispravak za dokumente očitane OCR-om (23. 11. 2026.; ostali dokumenti nepromije
   ponovno očitan OCR-om (ocrmypdf; izvornici su u data/pdf/izvorno/). OCR "AI" čita kao "Al",
   npr. "Although Al has great potential...". U tim se dokumentima samostalno "Al" (i "GenAl",
   "Gen Al") prije traženja ključnih riječi vraća u "AI". "Al" unutar riječi ("Also") ostaje.
+
+Dijeljenje v3 (24. 11. 2026., nakon probe označavanja u koraku 5; ključne riječi ostaju v2):
+- odluka I: rečenica se dijeli i na oznaci natuknice unutar odlomka (• ■ ▪ ●), npr.
+  "• Ensuring client safety... • Offering proactive client-friendly solutions, powered by
+  Artificial Intelligence... • Paying special attention..." -> tri natuknice,
+- odluka J: rečenica koja završava veznikom, prijedlogom, članom ili kosom crtom spaja se sa
+  sljedećom rečenicom istog dokumenta (i preko granice bloka ili stranice), npr.
+  "We have launched our own GenAI solution, DanskeGPT, which by the end of" +
+  "2024 had been adopted by over 14,000 employees." -> jedna rečenica.
 """
 
 import csv
@@ -55,7 +64,7 @@ PDF_MAPA = DATA / "pdf"
 REZULTATI = KORIJEN / "results" / "proba"
 
 VERZIJA_KLJUCNIH_RIJECI = "ključne riječi v2 (18. 11. 2026.)"
-VERZIJA_DIJELJENJA = "dijeljenje na rečenice s odlukom G (21. 11. 2026.)"
+VERZIJA_DIJELJENJA = "dijeljenje v3: odluke G, I i J (24. 11. 2026.)"
 VERZIJA_OCR = "ispravak \"Al\" -> \"AI\" za dokumente očitane OCR-om (23. 11. 2026.)"
 NAJMANJE_RIJECI_U_ODLOMKU = 6
 
@@ -241,6 +250,8 @@ OZNAKA_NABRAJANJA = r"\((?:[ivx]{1,4}|[a-z])\)\s"
 GRANICA = re.compile(
     r"[.!?]+[\"”’')\]]*\s+(?=[\"“‘(\[]?[A-Z0-9]|" + OZNAKA_NABRAJANJA + r")"
 )
+# Odluka I (24. 11. 2026.): oznaka natuknice unutar odlomka (iza razmaka) počinje novu rečenicu.
+NATUKNICA_UNUTAR = re.compile(r"(?<=\s)[•■▪●](?=\s)")
 
 
 def podijeli_na_recenice(tekst):
@@ -264,7 +275,57 @@ def podijeli_na_recenice(tekst):
         pocetak = m.end()
     if pocetak < len(tekst):
         granice.append((pocetak, len(tekst)))
-    return granice
+
+    # Odluka I: dodatno dijeljenje na natuknicama unutar rečenice.
+    podijeljene = []
+    for p, k in granice:
+        rezovi = [m.start() for m in NATUKNICA_UNUTAR.finditer(tekst, p, k) if m.start() > p]
+        tocke = [p] + rezovi + [k]
+        for a, b in zip(tocke, tocke[1:]):
+            if tekst[a:b].strip():
+                podijeljene.append((a, b))
+    return podijeljene
+
+
+# Odluka J (24. 11. 2026.): rečenica koja završava jednom od ovih riječi ili kosom crtom
+# je prekinuta i spaja se sa sljedećom.
+NEDOVRSENI_KRAJ = {
+    "a", "an", "the", "of", "to", "in", "on", "at", "by", "for", "with", "from", "into",
+    "and", "or", "but", "than", "as", "that", "which", "who", "whose", "its", "their",
+    "our", "his", "her", "is", "are", "was", "were", "be", "been", "has", "have", "had",
+}
+
+
+def je_prekinuta(tekst):
+    tekst = tekst.rstrip()
+    if tekst.endswith("/"):
+        return True
+    if not tekst or not tekst[-1].isalpha():
+        return False
+    return tekst.split(" ")[-1].lower() in NEDOVRSENI_KRAJ
+
+
+def spoji_prekinute_recenice(recenice):
+    """Odluka J: spaja prekinutu rečenicu sa sljedećom (i preko bloka ili stranice).
+
+    Spojena rečenica zadržava stranicu na kojoj počinje. Vraća (nove rečenice, broj spajanja).
+    Ne spaja se kad sljedeća rečenica počinje oznakom natuknice, jer bi se time poništila
+    odluka I ("...sustainability; and" + "• implementing digital robo-advisor..." ostaju odvojene).
+    """
+    rezultat = []
+    broj = 0
+    for rec in recenice:
+        if (rezultat and je_prekinuta(rezultat[-1]["text"])
+                and not NATUKNICA.match(rec["text"].lstrip())):
+            prethodna = rezultat[-1]
+            prethodna["text"] = prethodna["text"].rstrip() + " " + rec["text"].lstrip()
+            prethodna["hits"] = prethodna["hits"] + rec["hits"]
+            prethodna["spojen"] = prethodna["spojen"] or rec["spojen"]
+            prethodna["prekinuta_spojena"] = True
+            broj += 1
+            continue
+        rezultat.append(dict(rec))
+    return rezultat, broj
 
 
 # ---------------------------------------------------------------------------
@@ -294,6 +355,7 @@ def izdvoji_dokument(putanja_pdf, ocr=False):
       dva_stupca     stranice koje izgledaju kao slog u dva stupca: {broj: tekst stranice}
       pojmovi        broj stranica na kojima se spominju pojmovi vezani uz održivost
       spajanja       broj spojenih prelomljenih odlomaka
+      prekinute      broj spojenih prekinutih rečenica (odluka J)
       ocr_zamjene    broj zamjena "Al" -> "AI" (0 ako dokument nije očitan OCR-om)
     """
     dokument = fitz.open(putanja_pdf)
@@ -370,12 +432,14 @@ def izdvoji_dokument(putanja_pdf, ocr=False):
         if lijevo >= 2 and desno >= 2:
             dva_stupca[broj_stranice] = "\n\n".join(tekstovi_odlomaka)
 
+    recenice, prekinute = spoji_prekinute_recenice(recenice)
+
     broj_stranica = len(dokument)
     dokument.close()
     return {
         "stranica": broj_stranica, "recenice": recenice, "odbaceni": odbaceni,
         "dva_stupca": dva_stupca, "pojmovi": pojmovi, "spajanja": spajanja,
-        "ocr_zamjene": ocr_zamjene,
+        "prekinute": prekinute, "ocr_zamjene": ocr_zamjene,
     }
 
 
@@ -431,12 +495,15 @@ def main():
     sirovo = {}                             # report_id -> broj kandidata prije brisanja duplikata
     primjeri_stupaca = []                   # (report_id, stranica, tekst)
     primjeri_spajanja = []                  # (report_id, stranica, rečenica)
+    primjeri_prekinutih = []                # (report_id, stranica, rečenica) - odluka J
     ocr_ispis = []                          # (report_id, broj zamjena "Al" -> "AI")
     ukupno_spajanja = 0
+    ukupno_prekinutih = 0
     kandidati_iz_spojenih = 0
+    kandidati_iz_prekinutih = 0
     nedostaju = []
 
-    zaglavlje = f"{'dokument':<20}{'str.':>6}{'rečenica':>10}{'kand. sirovo':>14}{'kand.':>7}{'spojeno':>9}   održivost (stranica s pojmom)"
+    zaglavlje = f"{'dokument':<20}{'str.':>6}{'rečenica':>10}{'kand. sirovo':>14}{'kand.':>7}{'spojeno':>9}{'prekin.':>9}   održivost (stranica s pojmom)"
     print(zaglavlje)
     print("-" * len(zaglavlje))
 
@@ -453,6 +520,7 @@ def main():
         kljuc = (izvjesce["institution_id"], izvjesce["year"])
         recenice = rezultat["recenice"]
         ukupno_spajanja += rezultat["spajanja"]
+        ukupno_prekinutih += rezultat["prekinute"]
 
         brojac_po_stranici = defaultdict(int)
         broj_sirovo = broj_kandidata = 0
@@ -474,6 +542,9 @@ def main():
                 if not primjer_iz_dokumenta:
                     primjeri_spajanja.append((report_id, rec["page"], rec["text"]))
                     primjer_iz_dokumenta = True
+            if rec.get("prekinuta_spojena"):
+                kandidati_iz_prekinutih += 1
+                primjeri_prekinutih.append((report_id, rec["page"], rec["text"]))
             retci_sentences.append({
                 "sentence_id": f"{report_id}_p{rec['page']:04d}_s{brojac_po_stranici[rec['page']]:03d}",
                 "report_id": report_id,
@@ -506,7 +577,7 @@ def main():
 
         p = rezultat["pojmovi"]
         odrzivost = f"ESRS {p['ESRS']}, non-financial {p['non-financial']}, sustainability statement {p['sustainability statement']}"
-        print(f"{report_id:<20}{rezultat['stranica']:>6}{len(recenice):>10}{broj_sirovo:>14}{broj_kandidata:>7}{rezultat['spajanja']:>9}   {odrzivost}")
+        print(f"{report_id:<20}{rezultat['stranica']:>6}{len(recenice):>10}{broj_sirovo:>14}{broj_kandidata:>7}{rezultat['spajanja']:>9}{rezultat['prekinute']:>9}   {odrzivost}")
 
     # --- spremanje -----------------------------------------------------------
     spremi_csv(putanja_sentences, STUPCI_SENTENCES, retci_sentences)
@@ -536,6 +607,14 @@ def main():
     print("Primjeri (jedan po dokumentu, najviše 10):")
     for report_id, stranica, tekst in primjeri_spajanja[:10]:
         print(f"  {report_id} str. {stranica}: {tekst[:250]}")
+
+    # --- odluka J: spojene prekinute rečenice ---------------------------------
+    print()
+    print(f"Spojeno prekinutih rečenica, odluka J (svi dokumenti): {ukupno_prekinutih}")
+    print(f"Kandidata iz spojenih prekinutih rečenica: {kandidati_iz_prekinutih}")
+    print("Primjeri kandidata (najviše 15):")
+    for report_id, stranica, tekst in primjeri_prekinutih[:15]:
+        print(f"  {report_id} str. {stranica}: {tekst[:300]}")
 
     # --- dokumenti očitani OCR-om --------------------------------------------
     if ocr_ispis:
