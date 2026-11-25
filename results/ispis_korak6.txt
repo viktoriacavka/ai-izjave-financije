@@ -1,0 +1,13 @@
+Redaka u tablici: 250
+Provjera prošla, oznake upisane u data/sentences.csv.
+  redaka u sentences.csv: 4265 (prije upisa 4265)
+  split = test: 250, od toga s oznakom: 250
+  label_vrsta:
+    izvan_opsega             58
+    rizik_upravljanje        62
+    konkretna_primjena       13
+    plan                      9
+    opcenita_izjava         108
+  upravljanje_konkretno: da 33, ne 29
+  s napomenom (note): 23
+  dvojba = da u tablici: 2 (ostaje samo u tablici)

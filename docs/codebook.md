@@ -1,6 +1,6 @@
 # Kodni list: konkretnost AI izjava banaka i osiguratelja
 
-Verzija 2, 24. 11. 2026. (verzija 1: nacrt za probu označavanja, 23. 11. 2026.)
+Verzija 2.1, 25. 11. 2026. (verzija 2: 24. 11. 2026.; verzija 1: nacrt za probu označavanja, 23. 11. 2026.)
 Izvor pravila: uputa za projekt, verzija 2, odjeljak 7, dopunjen nakon probe označavanja na 100 rečenica (korak 5).
 
 ## 0. Kako se označava
@@ -12,6 +12,7 @@ Izvor pravila: uputa za projekt, verzija 2, odjeljak 7, dopunjen nakon probe ozn
 - Svaka rečenica dobiva točno jednu oznaku `vrsta`. Pravila se primjenjuju redom iz tablice u odjeljku 1; prvo koje vrijedi određuje oznaku.
 - Kontekst smije pokazati i je li primjena već u radu (vidi pravilo E) i na čije se poslovanje rečenica odnosi (primjer: "AI-based models are also becoming an increasingly common feature across the different business domains (banking, insurance, asset management)." je `opcenita_izjava`, jer prethodna rečenica pokazuje da su to KBC-ova područja).
 - Svaka rečenica kandidat dobiva oznaku; nijedna ne ostaje prazna (vidi odjeljak 5).
+- Kad je izdvajanje spojilo dvije ili više samostalnih rečenica u jedan tekst, tekst se ne dijeli i dobiva jednu oznaku po pravilu F (odjeljak 2).
 
 ## 1. Oznaka "vrsta" (model je uči)
 
@@ -76,6 +77,23 @@ Oznaka `plan` traži imenovanu primjenu AI-ja. Cilj automatizacije u kojem je AI
 - Nagrada za imenovani projekt ostaje `opcenita_izjava`, i kad naziv kaže što sustav radi.
 - Rečenica kandidat stoji sama za sebe. Ako je informativnija susjedna rečenica, ona je zaseban kandidat samo ako sadrži ključnu riječ (odluka E iz koraka 3).
 
+### Dopuna 25. 11. 2026.
+
+**F. Spojene rečenice.** Kad izdvajanje spoji dvije ili više samostalnih rečenica ili natuknica u jedan tekst, tekst se ne dijeli ručno. Cijeli tekst dobiva jednu oznaku, a note je `spojene` (note `spojene natuknice` iz probe znači isto). Oznaka se bira redom pitanja; prvo "da" određuje oznaku:
+
+1. Ne govori li nijedan dio o AI-ju same institucije? -> `izvan_opsega`.
+2. Nema li nijedan dio imenovanu primjenu (nešto što bi samo za sebe bilo `konkretna_primjena` ili `plan`), a jedan dio govori o riziku koji AI donosi instituciji ili o upravljanju AI-jem? -> `rizik_upravljanje`. Općenito spominjanje upotrebe ("we use AI to make processes faster and simpler") nije imenovana primjena i ne sprječava ovu oznaku.
+3. Inače oznaku određuje najkonkretniji dio o vlastitom AI-ju: `konkretna_primjena`, zatim `plan`, zatim `opcenita_izjava`.
+
+Područje se određuje po dijelu koji je odredio oznaku, ne po cijelom tekstu. `upravljanje_konkretno` popunjava se samo kad je oznaka `rizik_upravljanje`, po dijelu o upravljanju.
+
+Primjeri (izmišljeni):
+- "AI is reshaping the insurance industry. We use AI to triage motor claims, cutting handling time by 30%." -> `konkretna_primjena`, `operativna_obrada`, note `spojene`
+- "Artificial intelligence is transforming banking. We have set up an AI Ethics Committee." -> `rizik_upravljanje`, `nije_navedeno`, `da`, note `spojene`
+- "We continue to invest in AI. We adopted an AI governance policy." -> `rizik_upravljanje`, `nije_navedeno`, `da`, note `spojene`
+
+Razlog: model pri primjeni na svim kandidatima dobiva isti spojeni tekst, pa i test mora sadržavati jedinice onakve kakve izdvajanje daje. Ručno dijeljenje promijenilo bi uzorak nakon izvlačenja. Redoslijed pitanja isti je kao redoslijed pravila u odjeljku 1, a pitanje 2 slijedi pravilo iz odjeljka 2 da rečenica koja opisuje primjenu i usput spominje pravila ide u 3 ili 4. Note `spojene` omogućuje da se te jedinice u analizi pogrešaka izdvoje i prebroje.
+
 ## 3. Oznaka "područje" (ručno, opisno)
 
 Sektor dolazi iz podataka o instituciji, ne iz rečenice. Za `izvan_opsega` područje ostaje prazno.
@@ -84,6 +102,7 @@ Dopune (24. 11. 2026.):
 - Područje određuje poslovni proces, ne to tko je s druge strane. "This voice bot uses artificial intelligence to ask customers for basic information." (prijava štete) -> `operativna_obrada`.
 - Edukacija zaposlenika o AI-ju i alati za zaposlenike -> `interni_rad`.
 - Za `rizik_upravljanje` područje je ono na koje se rizik ili pravilo odnosi, ako je navedeno (rizik prijevara uz generativni AI -> `prijevare_uskladjenost`; pogreške AI-ja u internim modelima rizika -> `rizik_cijena`). Usklađenost s propisima o AI-ju sama po sebi nije područje primjene: `nije_navedeno`.
+- Za spojene rečenice područje se određuje po dijelu koji je odredio oznaku (pravilo F, 25. 11. 2026.).
 
 | Vrijednost | U banci | U osiguranju |
 |---|---|---|
@@ -110,7 +129,8 @@ Datum znači rok ili trenutak vlastite odluke ("since March 2024", "by 2025"). G
 ## 5. Osobitosti podataka
 
 - Tablice, popisi podružnica, životopisi i pojmovnici: u probi oko 9 od 100 kandidata (procjena iz koraka 3 bila je manje od 2 %). Primjeri: "HDI AI EUR Beteiligungs-GmbH, Cologne 3, 13 100.00", "CIB Housing association, Egypt, Egyptian AI Council (Ministry of Communication and Information Technology)". Ako rečenica nema smisla: `izvan_opsega` i note `tablica`, nikad prazno. Ako je smisao jasan unatoč višku teksta: oznaka po smislu i note `tablica`.
-- Od dijeljenja v3 (24. 11. 2026.) natuknice unutar odlomka su zasebne rečenice (odluka I), a rečenica prekinuta na kraju bloka ili stranice spaja se s nastavkom (odluka J). Podnaslov zalijepljen uz rečenicu ("• AI Home Assistant The AiHome system expedites valuation and their preparation.") ostaje; oznaka po smislu rečenice. Ako je rečenica i dalje prekinuta: oznaka po smislu i note `prekinuta`.
+- Od dijeljenja v3 (24. 11. 2026.) natuknice unutar odlomka su zasebne rečenice (odluka I), a rečenica prekinuta na kraju bloka ili stranice spaja se s nastavkom (odluka J). Natuknice s nabrajanjem postignuća označavaju se po smislu kao i svaka druga rečenica. Podnaslov zalijepljen uz rečenicu ("• AI Home Assistant The AiHome system expedites valuation and their preparation.") ostaje; oznaka po smislu rečenice. Ako je rečenica i dalje prekinuta: oznaka po smislu i note `prekinuta`.
+- Dvije ili više samostalnih rečenica spojenih u jedan tekst: pravilo F (odjeljak 2), note `spojene`.
 - MAPFRE 2022 (izvješće o održivosti) i 2023 (godišnje izvješće) su iz OCR-a: sitne greške ("Is" za "is") ne utječu na oznaku; note `OCR` samo ako greška mijenja smisao.
 - Broj stranice kod PZU-a je broj lista u PDF-u (dvije tiskane stranice na listu).
 - Primjeri u ovom kodnom listu ne smiju biti iz testnih grupa (Nordea, BNP Paribas, BBVA, ASR Nederland, AXA, Allianz; `data/group_split.csv`), jer kodni list ulazi u prompt pristupa C.
@@ -143,3 +163,4 @@ Razina provjere:
 |---|---|---|
 | 23. 11. 2026. | Verzija 1 (nacrt): pravila iz upute v2, odjeljak 7; tablica prijelaza; osobitosti podataka. | Korak 5. |
 | 24. 11. 2026. | Verzija 2: potvrđeno pravilo konteksta; zamijenjen AXA-in primjer; dopune A do E; pravila za područje i za datum kod `upravljanje_konkretno`; osobitosti podataka nakon dijeljenja v3. | Proba označavanja na 100 rečenica: slaganje Viktorije i asistenta 72 od 94 (kappa 0,69); razlike su se skupile oko pet tema. |
+| 25. 11. 2026. | Verzija 2.1: pravilo F za spojene rečenice (jedna oznaka redom pitanja, područje po dijelu koji određuje oznaku, note `spojene`); u odjeljku 5 dodano da se natuknice s postignućima označavaju po smislu. Postojeća pravila nisu promijenjena. | Korak 6, tijekom označavanja testa: pravilo za spojene rečenice nije bilo zapisano. Pojašnjenje, ne nova klasa. |
