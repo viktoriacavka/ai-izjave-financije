@@ -1,7 +1,7 @@
 # Kodni list: konkretnost AI izjava banaka i osiguratelja
 
-Verzija 2.1, 25. 11. 2026. (verzija 2: 24. 11. 2026.; verzija 1: nacrt za probu označavanja, 23. 11. 2026.)
-Izvor pravila: uputa za projekt, verzija 2, odjeljak 7, dopunjen nakon probe označavanja na 100 rečenica (korak 5).
+Verzija 2.2, 26. 11. 2026. (verzija 2.1: 25. 11. 2026.; verzija 2: 24. 11. 2026.; verzija 1: nacrt za probu označavanja, 23. 11. 2026.)
+Izvor pravila: uputa za projekt, verzija 2, odjeljak 7, dopunjen nakon probe označavanja na 100 rečenica (korak 5), tijekom označavanja testa (korak 6) i nakon pregleda prijedloga za trening i validaciju (korak 7).
 
 ## 0. Kako se označava
 
@@ -33,11 +33,11 @@ Pomoćno pitanje za razliku između 3 i 5: bi li čitatelj mogao provjeriti tvrd
 - Naziv ureda ili funkcije ("Data & AI Office") u rečenici: `opcenita_izjava`.
 - Ulaganje bez imenovane primjene ("we will invest EUR 100m in AI"): `opcenita_izjava`.
 - Završen pilot bez uvođenja u rad: `plan`.
-- Edukacija zaposlenika o AI-ju: `opcenita_izjava`. Ako je imenovan alat koji zaposlenici već koriste: `konkretna_primjena`.
+- Edukacija zaposlenika o AI-ju: `opcenita_izjava`. Ako je imenovan alat koji zaposlenici već koriste: `konkretna_primjena`. Edukacija o odgovornoj upotrebi AI-ja: pravilo J.
 - Nagrade, konferencije i sponzorstva vezani uz AI: `opcenita_izjava`.
 - Rečenica o društvu kćeri unutar grupe računa se kao vlastita.
 - "Machine learning models are used in our credit risk models": `konkretna_primjena`.
-- Ista rečenica u izvješćima različitih godina označava se svaki put. Unutar jednog izvješća duplikati se brišu.
+- Ista rečenica u izvješćima različitih godina označava se svaki put, i to istom oznakom. Unutar jednog izvješća duplikati se brišu.
 - Automatizacija i digitalizacija bez spomena AI-ja nisu kandidati.
 
 ### Dopune iz probe označavanja (24. 11. 2026.)
@@ -73,6 +73,12 @@ Nabrajanje područja ili ciljeva bez sustava, brojke ili opisa što konkretan su
 Oznaka `plan` traži imenovanu primjenu AI-ja. Cilj automatizacije u kojem je AI samo jedna od tehnologija je `opcenita_izjava`.
 - "...we are also fully engaged in introducing end-to-end straight-through processing into all our commercial processes, making full use of all technological capabilities such as (generative) artificial intelligence." -> `opcenita_izjava`
 
+Područje nije primjena (dopuna 26. 11. 2026.): istraživanje AI-ja u nekoj poslovnoj funkciji bez opisa što bi AI radio je `opcenita_izjava`, ne `plan`.
+- "At the same time, work continued on initiatives aimed at transforming operating models and improving technical efficiency, including the exploration of AI capabilities in claims handling." -> `opcenita_izjava`, `operativna_obrada` (obrada šteta je područje; "automatska procjena štete s fotografija" bila bi primjena)
+
+Testiranje bez imenovane primjene u samoj rečenici je `opcenita_izjava`, i kad sljedeća rečenica imenuje projekt (pravilo konteksta).
+- "Tryg was of the two companies selected from among applicants to test their respective AI projects." -> `opcenita_izjava`
+
 **Ostalo.**
 - Nagrada za imenovani projekt ostaje `opcenita_izjava`, i kad naziv kaže što sustav radi.
 - Rečenica kandidat stoji sama za sebe. Ako je informativnija susjedna rečenica, ona je zaseban kandidat samo ako sadrži ključnu riječ (odluka E iz koraka 3).
@@ -94,6 +100,35 @@ Primjeri (izmišljeni):
 
 Razlog: model pri primjeni na svim kandidatima dobiva isti spojeni tekst, pa i test mora sadržavati jedinice onakve kakve izdvajanje daje. Ručno dijeljenje promijenilo bi uzorak nakon izvlačenja. Redoslijed pitanja isti je kao redoslijed pravila u odjeljku 1, a pitanje 2 slijedi pravilo iz odjeljka 2 da rečenica koja opisuje primjenu i usput spominje pravila ide u 3 ili 4. Note `spojene` omogućuje da se te jedinice u analizi pogrešaka izdvoje i prebroje.
 
+### Dopune 26. 11. 2026. (pregled prijedloga u koraku 7)
+
+Pojašnjenja postojećih pravila, zapisana prema primjerima iz kodnog lista i odlukama Viktorije. Nove klase se ne uvode.
+
+**G. Naziv sustava i naziv projekta.**
+1. Naziv sustava ili alata koji nešto radi ("Kate", "Mia", "Agro Lab", "pING") dovoljan je za `konkretna_primjena` ako je sustav u radu.
+2. Naziv projekta, programa ili inicijative sam po sebi nije dovoljan; rečenica mora reći i što AI u njemu radi (tada `konkretna_primjena` ako je u radu, `plan` ako je u razvoju ili pilotu). Inače `opcenita_izjava`.
+3. Kad nije jasno je li naziv sustav ili projekt, vrijedi isto: odlučuje kaže li rečenica što AI radi.
+- "In the area of developing data usage tools and initiatives surrounding the use of data and artificial intelligence, the Nextgen project (compliance) was launched in 2021." -> `opcenita_izjava`, `prijevare_uskladjenost`
+
+**H. Chatbot i virtualni asistent.** Riječ "chatbot" ili "virtual (digital) assistant" sama kaže što sustav radi (razgovara s klijentima ili zaposlenicima i odgovara na pitanja), pa naziv nije potreban. Chatbot ili virtualni asistent koji je u radu je `konkretna_primjena`; u planu, pilotu ili razvoju `plan`; kao trend u sektoru `izvan_opsega`. Opis razvoja tehnologije s budućom mogućnošću ostaje `opcenita_izjava`.
+- "Customers can reach the bank through a broad range of channels, including telephone support, video calls, email, online forms, the Klik/Klikpro digital-banking environment, live chat and chatbot services, and selected social-media messaging platforms." -> `konkretna_primjena`, `klijenti_prodaja`
+- "As data analysis tools, machine learning, artificial intelligence, chatbots, virtual assistants, data mining are being developed ..., the PZU Group will be able to meet clients' needs faster and better." -> `opcenita_izjava`
+
+**I. Pridjev koji se ne može provjeriti ne poništava imenovan postupak.** Ako je imenovan poslovni postupak u kojem se AI koristi (određivanje cijene, procjena štete), oznaka je `konkretna_primjena`, i kad uz njega stoji marketinški pridjev. Razlika prema `opcenita_izjava` je u tome je li imenovan postupak ili samo cilj ("improve customer experience").
+- "Aksigorta is offering the fairest price to its customers via artificial intelligence." -> `konkretna_primjena`, `rizik_cijena`
+
+**J. Teme koje se ponavljaju (odluke Viktorije, 26. 11. 2026.).**
+- Edukacija o odgovornoj upotrebi AI-ja (etika, odgovorna upotreba) je `rizik_upravljanje` po pravilu B, područje `interni_rad`. `upravljanje_konkretno` je `da` samo ako je program imenovan (vidi odjeljak 4). Opća edukacija o AI-ju ostaje `opcenita_izjava`, `interni_rad`.
+  - "Ageas delivers responsible AI training through Elevate27 awareness sessions and dedicated courses." -> `rizik_upravljanje`, `interni_rad`, `da`
+  - "In addition, awareness sessions on responsible AI usage were held across Sampo Group throughout the year and supporting guidance is available on the intranet pages." -> `rizik_upravljanje`, `interni_rad`, `ne`
+- AI napadača kao rizik za instituciju (kibernetički napadi, prijevare uz pomoć AI-ja) je `rizik_upravljanje`, `prijevare_uskladjenost`. Opis takvih rizika u svijetu općenito ostaje `izvan_opsega` (pravilo A).
+  - "The emergence of generative AI heightens this risk, enabling threat actors to quickly develop and refine new attack methods." (o rizicima za ING) -> `rizik_upravljanje`, `prijevare_uskladjenost`, `ne`
+- Uprava ili odbor raspravlja o AI-ju kao jednoj od tema: `opcenita_izjava`. Ako je tema upravljanje AI-jem ili rizik AI-ja: `rizik_upravljanje`.
+  - "These updates encompassed a range of topics, including solvency, liquidity, credit and capital markets, sustainability, IT, data and AI, ..." -> `opcenita_izjava`
+  - "In addition, a large number of reports were given on risk and compliance matters, including cyber risk and AI governance." -> `rizik_upravljanje`, `ne`
+- Metoda koja uz AI prati i ocjenjuje trendove za strateško planiranje (Ageasov Horizon Scan) je `konkretna_primjena`, `ostalo`, jer rečenica kaže što AI radi.
+  - "Identified emerging trends are then scored based on artificial intelligence, and the opinion of Ageas' employees." -> `konkretna_primjena`, `ostalo`
+
 ## 3. Oznaka "područje" (ručno, opisno)
 
 Sektor dolazi iz podataka o instituciji, ne iz rečenice. Za `izvan_opsega` područje ostaje prazno.
@@ -103,6 +138,10 @@ Dopune (24. 11. 2026.):
 - Edukacija zaposlenika o AI-ju i alati za zaposlenike -> `interni_rad`.
 - Za `rizik_upravljanje` područje je ono na koje se rizik ili pravilo odnosi, ako je navedeno (rizik prijevara uz generativni AI -> `prijevare_uskladjenost`; pogreške AI-ja u internim modelima rizika -> `rizik_cijena`). Usklađenost s propisima o AI-ju sama po sebi nije područje primjene: `nije_navedeno`.
 - Za spojene rečenice područje se određuje po dijelu koji je odredio oznaku (pravilo F, 25. 11. 2026.).
+
+Dopuna (26. 11. 2026.):
+- Kad se "the solution", "it" ili "this tool" izravno odnosi na rješenje iz prethodne rečenice, područje se određuje po tom rješenju. Djelatnosti koje nisu bankarske ni osigurateljne funkcije iz tablice (npr. medicinska dijagnostika u PZU Zdrowie, strateško praćenje trendova) -> `ostalo`.
+  - "The solution is based on artificial intelligence algorithms and is one of the first in Poland to have found application in commercial operations." (prethodna rečenica: pilot za dijagnozu moždanog udara u PZU Zdrowie) -> `ostalo`
 
 | Vrijednost | U banci | U osiguranju |
 |---|---|---|
@@ -125,6 +164,8 @@ Samo za rečenice označene kao `rizik_upravljanje`. Model je ne uči.
 | `ne` | Rizik ili upravljanje opisani su općenito. | "The use of AI exposes the Group to operational and reputational risks." |
 
 Datum znači rok ili trenutak vlastite odluke ("since March 2024", "by 2025"). Godina izvješća se ne računa: "The 2023 focus areas included besides the common attack scenarios the Artificial Intelligence and Quantum Computing." -> `ne`.
+
+Dopuna (26. 11. 2026.): kriterij je "imenovano", ne "provedeno". Imenovani program edukacije računa se kao imenovan postupak, i kad je naziv preuzet iz strategije ("Elevate27 awareness sessions" -> `da`). Provedena mjera bez naziva ("we have introduced training in the responsible use of AI") ostaje `ne`. Razlikovanje imenovanih, provedenih i samo deklariranih mjera moguća je dopuna za disertaciju.
 
 ## 5. Osobitosti podataka
 
@@ -164,3 +205,4 @@ Razina provjere:
 | 23. 11. 2026. | Verzija 1 (nacrt): pravila iz upute v2, odjeljak 7; tablica prijelaza; osobitosti podataka. | Korak 5. |
 | 24. 11. 2026. | Verzija 2: potvrđeno pravilo konteksta; zamijenjen AXA-in primjer; dopune A do E; pravila za područje i za datum kod `upravljanje_konkretno`; osobitosti podataka nakon dijeljenja v3. | Proba označavanja na 100 rečenica: slaganje Viktorije i asistenta 72 od 94 (kappa 0,69); razlike su se skupile oko pet tema. |
 | 25. 11. 2026. | Verzija 2.1: pravilo F za spojene rečenice (jedna oznaka redom pitanja, područje po dijelu koji određuje oznaku, note `spojene`); u odjeljku 5 dodano da se natuknice s postignućima označavaju po smislu. Postojeća pravila nisu promijenjena. | Korak 6, tijekom označavanja testa: pravilo za spojene rečenice nije bilo zapisano. Pojašnjenje, ne nova klasa. |
+| 26. 11. 2026. | Verzija 2.2: dopune G (naziv sustava i naziv projekta), H (chatbot i virtualni asistent), I (pridjev ne poništava imenovan postupak), J (četiri teme koje se ponavljaju); uz E: područje nije primjena, testiranje bez imenovane primjene; područje po rješenju iz prethodne rečenice; kod `upravljanje_konkretno` kriterij "imenovano" i imenovani program edukacije. Postojeća pravila nisu promijenjena. | Korak 7, pregled 630 prijedloga asistenta (promijenjeno 27 oznaka vrsta, 24 od toga među rečenicama s dvojbom asistenta). Pojašnjenja zapisana prema postojećim primjerima i odlukama Viktorije; vrijede i za usklađivanje testa nakon koraka 8. |

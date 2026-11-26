@@ -1,0 +1,37 @@
+Učitano oznaka: korak7 630, korak5_proba_v2 100, korak5_provjera_20_v2 20; različitih rečenica 750
+
+PODJELA NA TRENING I VALIDACIJU (po grupama)
+  Validacijske grupe: ING Group, Talanx, UniCredit, Zavarovalnica Triglav
+  Odstupanje od cilja: 0.019; oznaka s manje od 3 u validaciji: 0
+  oznaka                   sve    udio   val    udio  train
+  izvan_opsega             142   18.9%    22   19.0%    120
+  rizik_upravljanje        131   17.5%    21   18.1%    110
+  konkretna_primjena       142   18.9%    22   19.0%    120
+  plan                      33    4.4%     5    4.3%     28
+  opcenita_izjava          302   40.3%    46   39.7%    256
+  ukupno                   750           116   15.5%    634
+
+Upisano u data/sentences.csv.
+  redaka: 4265 (prije upisa 4265)
+  split = train: 634, od toga s oznakom 634
+  split = val: 116, od toga s oznakom 116
+  split = test: 250, od toga s oznakom 250
+  bez splita: 3265, od toga s oznakom 0 (mora biti 0)
+  označeno ukupno: 1000
+  train + val, upravljanje_konkretno: da 57, ne 74
+
+PRIJEDLOZI ASISTENTA (korak 7, 630 rečenica)
+  promijenjena oznaka vrsta: 27 (4.3%)
+    od toga među 82 rečenica s dvojbom asistenta: 24
+  promijenjeno bilo što (vrsta, područje, upravljanje ili note): 32
+  prijelazi (prijedlog -> konačno):
+    opcenita_izjava      -> konkretna_primjena     5
+    izvan_opsega         -> opcenita_izjava        5
+    opcenita_izjava      -> rizik_upravljanje      4
+    plan                 -> konkretna_primjena     3
+    rizik_upravljanje    -> opcenita_izjava        3
+    izvan_opsega         -> rizik_upravljanje      2
+    opcenita_izjava      -> plan                   2
+    konkretna_primjena   -> opcenita_izjava        1
+    opcenita_izjava      -> izvan_opsega           1
+    rizik_upravljanje    -> izvan_opsega           1
