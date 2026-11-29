@@ -1,0 +1,1349 @@
+{
+  "datum": "2026-11-29",
+  "korak": 10,
+  "okruzenje": {
+    "torch": "2.14.1+cu130",
+    "transformers": "5.22.1",
+    "sklearn": "1.6.1",
+    "gpu": "Tesla T4"
+  },
+  "postavke": {
+    "modeli": {
+      "distilroberta": "distilbert/distilroberta-base",
+      "finbert": "ProsusAI/finbert"
+    },
+    "sjemena": [
+      42,
+      43,
+      44
+    ],
+    "stopa_ucenja": 2e-05,
+    "epohe": 6,
+    "serija": 16,
+    "najveca_duljina": {
+      "recenica": 128,
+      "prozor": 256
+    },
+    "najvise_tokena_cilj_u_prozoru": 128,
+    "oznake_prozora": [
+      "[TARGET]",
+      "[/TARGET]"
+    ],
+    "tezine_klasa": "n / (5 x n_klase), iz treninga",
+    "optimizator": "AdamW, weight_decay 0.01, linearni raspored, zagrijavanje 10 %, rezanje gradijenta 1.0",
+    "odabir_epohe": "najveći makro F1 na validaciji"
+  },
+  "napomena": "Validacijski makro F1 je optimističan, jer je najbolja epoha birana na validaciji. Test se mjeri tek nakon koraka 8 i usklađivanja testnih oznaka.",
+  "sazetak": {
+    "distilroberta_recenica": {
+      "sjemena": [
+        42,
+        43,
+        44
+      ],
+      "makro_f1_po_sjemenu": [
+        0.6848,
+        0.6995,
+        0.7007
+      ],
+      "makro_f1_prosjek": 0.695,
+      "makro_f1_sd": 0.0089,
+      "tocnost_prosjek": 0.7701,
+      "f1_po_klasi_prosjek": {
+        "izvan_opsega": 0.7729,
+        "rizik_upravljanje": 0.7994,
+        "konkretna_primjena": 0.8182,
+        "plan": 0.2675,
+        "opcenita_izjava": 0.8171
+      },
+      "najbolja_epoha_po_sjemenu": [
+        6,
+        5,
+        6
+      ]
+    },
+    "finbert_recenica": {
+      "sjemena": [
+        42,
+        43,
+        44
+      ],
+      "makro_f1_po_sjemenu": [
+        0.7027,
+        0.715,
+        0.6766
+      ],
+      "makro_f1_prosjek": 0.6981,
+      "makro_f1_sd": 0.0196,
+      "tocnost_prosjek": 0.7586,
+      "f1_po_klasi_prosjek": {
+        "izvan_opsega": 0.7553,
+        "rizik_upravljanje": 0.7587,
+        "konkretna_primjena": 0.6889,
+        "plan": 0.4481,
+        "opcenita_izjava": 0.8395
+      },
+      "najbolja_epoha_po_sjemenu": [
+        5,
+        6,
+        5
+      ]
+    },
+    "finbert_prozor": {
+      "sjemena": [
+        42,
+        43,
+        44
+      ],
+      "makro_f1_po_sjemenu": [
+        0.6376,
+        0.6264,
+        0.689
+      ],
+      "makro_f1_prosjek": 0.651,
+      "makro_f1_sd": 0.0334,
+      "tocnost_prosjek": 0.704,
+      "f1_po_klasi_prosjek": {
+        "izvan_opsega": 0.7464,
+        "rizik_upravljanje": 0.7542,
+        "konkretna_primjena": 0.6813,
+        "plan": 0.3302,
+        "opcenita_izjava": 0.7429
+      },
+      "najbolja_epoha_po_sjemenu": [
+        4,
+        6,
+        5
+      ]
+    }
+  },
+  "bolji_model": "finbert",
+  "bolji_ulaz": "recenica",
+  "konacna_konfiguracija": "finbert_recenica",
+  "pokretanja": [
+    {
+      "ime": "distilroberta_recenica_s42",
+      "model": "distilbert/distilroberta-base",
+      "ulaz": "recenica",
+      "sjeme": 42,
+      "najbolja_epoha": 6,
+      "povijest": [
+        {
+          "epoha": 1,
+          "gubitak_train": 1.6084,
+          "val_makro_f1": 0.2817
+        },
+        {
+          "epoha": 2,
+          "gubitak_train": 1.3248,
+          "val_makro_f1": 0.6185
+        },
+        {
+          "epoha": 3,
+          "gubitak_train": 0.8926,
+          "val_makro_f1": 0.6402
+        },
+        {
+          "epoha": 4,
+          "gubitak_train": 0.6935,
+          "val_makro_f1": 0.6644
+        },
+        {
+          "epoha": 5,
+          "gubitak_train": 0.5285,
+          "val_makro_f1": 0.6782
+        },
+        {
+          "epoha": 6,
+          "gubitak_train": 0.4234,
+          "val_makro_f1": 0.6848
+        }
+      ],
+      "val": {
+        "n": 116,
+        "tocnost": 0.7586,
+        "makro_f1": 0.6848,
+        "po_klasi": {
+          "izvan_opsega": {
+            "preciznost": 0.72,
+            "odziv": 0.8182,
+            "f1": 0.766,
+            "n": 22
+          },
+          "rizik_upravljanje": {
+            "preciznost": 0.8,
+            "odziv": 0.7619,
+            "f1": 0.7805,
+            "n": 21
+          },
+          "konkretna_primjena": {
+            "preciznost": 0.8182,
+            "odziv": 0.8182,
+            "f1": 0.8182,
+            "n": 22
+          },
+          "plan": {
+            "preciznost": 0.1818,
+            "odziv": 0.4,
+            "f1": 0.25,
+            "n": 5
+          },
+          "opcenita_izjava": {
+            "preciznost": 0.8947,
+            "odziv": 0.7391,
+            "f1": 0.8095,
+            "n": 46
+          }
+        },
+        "matrica_zabune": [
+          [
+            18,
+            0,
+            0,
+            3,
+            1
+          ],
+          [
+            3,
+            16,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            18,
+            2,
+            2
+          ],
+          [
+            0,
+            0,
+            3,
+            2,
+            0
+          ],
+          [
+            4,
+            4,
+            0,
+            4,
+            34
+          ]
+        ],
+        "po_skupinama": {
+          "godine_2021_2022": {
+            "n": 29,
+            "makro_f1": 0.5857,
+            "tocnost": 0.6207
+          },
+          "godine_2023_2025": {
+            "n": 87,
+            "makro_f1": 0.7387,
+            "tocnost": 0.8046
+          },
+          "izvjesca_manje_od_10": {
+            "n": 10,
+            "makro_f1": 0.39,
+            "tocnost": 0.6
+          },
+          "izvjesca_10_i_vise": {
+            "n": 106,
+            "makro_f1": 0.6983,
+            "tocnost": 0.7736
+          }
+        }
+      },
+      "sekundi": 49.0
+    },
+    {
+      "ime": "distilroberta_recenica_s43",
+      "model": "distilbert/distilroberta-base",
+      "ulaz": "recenica",
+      "sjeme": 43,
+      "najbolja_epoha": 5,
+      "povijest": [
+        {
+          "epoha": 1,
+          "gubitak_train": 1.6254,
+          "val_makro_f1": 0.2058
+        },
+        {
+          "epoha": 2,
+          "gubitak_train": 1.3305,
+          "val_makro_f1": 0.6699
+        },
+        {
+          "epoha": 3,
+          "gubitak_train": 0.8585,
+          "val_makro_f1": 0.6621
+        },
+        {
+          "epoha": 4,
+          "gubitak_train": 0.6245,
+          "val_makro_f1": 0.6739
+        },
+        {
+          "epoha": 5,
+          "gubitak_train": 0.4878,
+          "val_makro_f1": 0.6995
+        },
+        {
+          "epoha": 6,
+          "gubitak_train": 0.4044,
+          "val_makro_f1": 0.6944
+        }
+      ],
+      "val": {
+        "n": 116,
+        "tocnost": 0.7759,
+        "makro_f1": 0.6995,
+        "po_klasi": {
+          "izvan_opsega": {
+            "preciznost": 0.76,
+            "odziv": 0.8636,
+            "f1": 0.8085,
+            "n": 22
+          },
+          "rizik_upravljanje": {
+            "preciznost": 0.8,
+            "odziv": 0.7619,
+            "f1": 0.7805,
+            "n": 21
+          },
+          "konkretna_primjena": {
+            "preciznost": 0.8182,
+            "odziv": 0.8182,
+            "f1": 0.8182,
+            "n": 22
+          },
+          "plan": {
+            "preciznost": 0.2,
+            "odziv": 0.4,
+            "f1": 0.2667,
+            "n": 5
+          },
+          "opcenita_izjava": {
+            "preciznost": 0.8974,
+            "odziv": 0.7609,
+            "f1": 0.8235,
+            "n": 46
+          }
+        },
+        "matrica_zabune": [
+          [
+            19,
+            0,
+            0,
+            2,
+            1
+          ],
+          [
+            3,
+            16,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            18,
+            2,
+            2
+          ],
+          [
+            1,
+            0,
+            2,
+            2,
+            0
+          ],
+          [
+            2,
+            4,
+            1,
+            4,
+            35
+          ]
+        ],
+        "po_skupinama": {
+          "godine_2021_2022": {
+            "n": 29,
+            "makro_f1": 0.7031,
+            "tocnost": 0.7241
+          },
+          "godine_2023_2025": {
+            "n": 87,
+            "makro_f1": 0.6933,
+            "tocnost": 0.7931
+          },
+          "izvjesca_manje_od_10": {
+            "n": 10,
+            "makro_f1": 0.5048,
+            "tocnost": 0.8
+          },
+          "izvjesca_10_i_vise": {
+            "n": 106,
+            "makro_f1": 0.6982,
+            "tocnost": 0.7736
+          }
+        }
+      },
+      "sekundi": 39.8
+    },
+    {
+      "ime": "distilroberta_recenica_s44",
+      "model": "distilbert/distilroberta-base",
+      "ulaz": "recenica",
+      "sjeme": 44,
+      "najbolja_epoha": 6,
+      "povijest": [
+        {
+          "epoha": 1,
+          "gubitak_train": 1.6058,
+          "val_makro_f1": 0.1717
+        },
+        {
+          "epoha": 2,
+          "gubitak_train": 1.4053,
+          "val_makro_f1": 0.5386
+        },
+        {
+          "epoha": 3,
+          "gubitak_train": 0.9408,
+          "val_makro_f1": 0.5894
+        },
+        {
+          "epoha": 4,
+          "gubitak_train": 0.6673,
+          "val_makro_f1": 0.6625
+        },
+        {
+          "epoha": 5,
+          "gubitak_train": 0.4992,
+          "val_makro_f1": 0.6848
+        },
+        {
+          "epoha": 6,
+          "gubitak_train": 0.4129,
+          "val_makro_f1": 0.7007
+        }
+      ],
+      "val": {
+        "n": 116,
+        "tocnost": 0.7759,
+        "makro_f1": 0.7007,
+        "po_klasi": {
+          "izvan_opsega": {
+            "preciznost": 0.7619,
+            "odziv": 0.7273,
+            "f1": 0.7442,
+            "n": 22
+          },
+          "rizik_upravljanje": {
+            "preciznost": 0.8182,
+            "odziv": 0.8571,
+            "f1": 0.8372,
+            "n": 21
+          },
+          "konkretna_primjena": {
+            "preciznost": 0.8182,
+            "odziv": 0.8182,
+            "f1": 0.8182,
+            "n": 22
+          },
+          "plan": {
+            "preciznost": 0.2222,
+            "odziv": 0.4,
+            "f1": 0.2857,
+            "n": 5
+          },
+          "opcenita_izjava": {
+            "preciznost": 0.8571,
+            "odziv": 0.7826,
+            "f1": 0.8182,
+            "n": 46
+          }
+        },
+        "matrica_zabune": [
+          [
+            16,
+            2,
+            0,
+            1,
+            3
+          ],
+          [
+            2,
+            18,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            18,
+            2,
+            2
+          ],
+          [
+            0,
+            0,
+            2,
+            2,
+            1
+          ],
+          [
+            3,
+            2,
+            1,
+            4,
+            36
+          ]
+        ],
+        "po_skupinama": {
+          "godine_2021_2022": {
+            "n": 29,
+            "makro_f1": 0.6031,
+            "tocnost": 0.6552
+          },
+          "godine_2023_2025": {
+            "n": 87,
+            "makro_f1": 0.7408,
+            "tocnost": 0.8161
+          },
+          "izvjesca_manje_od_10": {
+            "n": 10,
+            "makro_f1": 0.5048,
+            "tocnost": 0.8
+          },
+          "izvjesca_10_i_vise": {
+            "n": 106,
+            "makro_f1": 0.6972,
+            "tocnost": 0.7736
+          }
+        }
+      },
+      "sekundi": 40.0
+    },
+    {
+      "ime": "finbert_recenica_s42",
+      "model": "ProsusAI/finbert",
+      "ulaz": "recenica",
+      "sjeme": 42,
+      "najbolja_epoha": 5,
+      "povijest": [
+        {
+          "epoha": 1,
+          "gubitak_train": 1.6062,
+          "val_makro_f1": 0.4148
+        },
+        {
+          "epoha": 2,
+          "gubitak_train": 1.3264,
+          "val_makro_f1": 0.5145
+        },
+        {
+          "epoha": 3,
+          "gubitak_train": 0.9733,
+          "val_makro_f1": 0.6392
+        },
+        {
+          "epoha": 4,
+          "gubitak_train": 0.6911,
+          "val_makro_f1": 0.6761
+        },
+        {
+          "epoha": 5,
+          "gubitak_train": 0.5039,
+          "val_makro_f1": 0.7027
+        },
+        {
+          "epoha": 6,
+          "gubitak_train": 0.3973,
+          "val_makro_f1": 0.7023
+        }
+      ],
+      "val": {
+        "n": 116,
+        "tocnost": 0.75,
+        "makro_f1": 0.7027,
+        "po_klasi": {
+          "izvan_opsega": {
+            "preciznost": 0.6667,
+            "odziv": 0.8182,
+            "f1": 0.7347,
+            "n": 22
+          },
+          "rizik_upravljanje": {
+            "preciznost": 0.8333,
+            "odziv": 0.7143,
+            "f1": 0.7692,
+            "n": 21
+          },
+          "konkretna_primjena": {
+            "preciznost": 0.6667,
+            "odziv": 0.7273,
+            "f1": 0.6957,
+            "n": 22
+          },
+          "plan": {
+            "preciznost": 0.4286,
+            "odziv": 0.6,
+            "f1": 0.5,
+            "n": 5
+          },
+          "opcenita_izjava": {
+            "preciznost": 0.875,
+            "odziv": 0.7609,
+            "f1": 0.814,
+            "n": 46
+          }
+        },
+        "matrica_zabune": [
+          [
+            18,
+            3,
+            0,
+            1,
+            0
+          ],
+          [
+            3,
+            15,
+            1,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            16,
+            3,
+            3
+          ],
+          [
+            0,
+            0,
+            2,
+            3,
+            0
+          ],
+          [
+            6,
+            0,
+            5,
+            0,
+            35
+          ]
+        ],
+        "po_skupinama": {
+          "godine_2021_2022": {
+            "n": 29,
+            "makro_f1": 0.6738,
+            "tocnost": 0.7586
+          },
+          "godine_2023_2025": {
+            "n": 87,
+            "makro_f1": 0.7181,
+            "tocnost": 0.7471
+          },
+          "izvjesca_manje_od_10": {
+            "n": 10,
+            "makro_f1": 0.5378,
+            "tocnost": 0.9
+          },
+          "izvjesca_10_i_vise": {
+            "n": 106,
+            "makro_f1": 0.6868,
+            "tocnost": 0.7358
+          }
+        }
+      },
+      "sekundi": 81.4
+    },
+    {
+      "ime": "finbert_recenica_s43",
+      "model": "ProsusAI/finbert",
+      "ulaz": "recenica",
+      "sjeme": 43,
+      "najbolja_epoha": 6,
+      "povijest": [
+        {
+          "epoha": 1,
+          "gubitak_train": 1.5922,
+          "val_makro_f1": 0.4557
+        },
+        {
+          "epoha": 2,
+          "gubitak_train": 1.2927,
+          "val_makro_f1": 0.6294
+        },
+        {
+          "epoha": 3,
+          "gubitak_train": 0.937,
+          "val_makro_f1": 0.6283
+        },
+        {
+          "epoha": 4,
+          "gubitak_train": 0.6519,
+          "val_makro_f1": 0.6897
+        },
+        {
+          "epoha": 5,
+          "gubitak_train": 0.5043,
+          "val_makro_f1": 0.6452
+        },
+        {
+          "epoha": 6,
+          "gubitak_train": 0.3959,
+          "val_makro_f1": 0.715
+        }
+      ],
+      "val": {
+        "n": 116,
+        "tocnost": 0.7845,
+        "makro_f1": 0.715,
+        "po_klasi": {
+          "izvan_opsega": {
+            "preciznost": 0.7037,
+            "odziv": 0.8636,
+            "f1": 0.7755,
+            "n": 22
+          },
+          "rizik_upravljanje": {
+            "preciznost": 0.875,
+            "odziv": 0.6667,
+            "f1": 0.7568,
+            "n": 21
+          },
+          "konkretna_primjena": {
+            "preciznost": 0.6667,
+            "odziv": 0.8182,
+            "f1": 0.7347,
+            "n": 22
+          },
+          "plan": {
+            "preciznost": 0.5,
+            "odziv": 0.4,
+            "f1": 0.4444,
+            "n": 5
+          },
+          "opcenita_izjava": {
+            "preciznost": 0.9048,
+            "odziv": 0.8261,
+            "f1": 0.8636,
+            "n": 46
+          }
+        },
+        "matrica_zabune": [
+          [
+            19,
+            2,
+            1,
+            0,
+            0
+          ],
+          [
+            4,
+            14,
+            1,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            18,
+            2,
+            2
+          ],
+          [
+            0,
+            0,
+            3,
+            2,
+            0
+          ],
+          [
+            4,
+            0,
+            4,
+            0,
+            38
+          ]
+        ],
+        "po_skupinama": {
+          "godine_2021_2022": {
+            "n": 29,
+            "makro_f1": 0.6955,
+            "tocnost": 0.8276
+          },
+          "godine_2023_2025": {
+            "n": 87,
+            "makro_f1": 0.6949,
+            "tocnost": 0.7701
+          },
+          "izvjesca_manje_od_10": {
+            "n": 10,
+            "makro_f1": 0.4711,
+            "tocnost": 0.8
+          },
+          "izvjesca_10_i_vise": {
+            "n": 106,
+            "makro_f1": 0.7113,
+            "tocnost": 0.783
+          }
+        }
+      },
+      "sekundi": 76.6
+    },
+    {
+      "ime": "finbert_recenica_s44",
+      "model": "ProsusAI/finbert",
+      "ulaz": "recenica",
+      "sjeme": 44,
+      "najbolja_epoha": 5,
+      "povijest": [
+        {
+          "epoha": 1,
+          "gubitak_train": 1.5599,
+          "val_makro_f1": 0.3827
+        },
+        {
+          "epoha": 2,
+          "gubitak_train": 1.3164,
+          "val_makro_f1": 0.5831
+        },
+        {
+          "epoha": 3,
+          "gubitak_train": 0.9764,
+          "val_makro_f1": 0.5947
+        },
+        {
+          "epoha": 4,
+          "gubitak_train": 0.704,
+          "val_makro_f1": 0.6348
+        },
+        {
+          "epoha": 5,
+          "gubitak_train": 0.5274,
+          "val_makro_f1": 0.6766
+        },
+        {
+          "epoha": 6,
+          "gubitak_train": 0.4355,
+          "val_makro_f1": 0.6766
+        }
+      ],
+      "val": {
+        "n": 116,
+        "tocnost": 0.7414,
+        "makro_f1": 0.6766,
+        "po_klasi": {
+          "izvan_opsega": {
+            "preciznost": 0.7391,
+            "odziv": 0.7727,
+            "f1": 0.7556,
+            "n": 22
+          },
+          "rizik_upravljanje": {
+            "preciznost": 0.7895,
+            "odziv": 0.7143,
+            "f1": 0.75,
+            "n": 21
+          },
+          "konkretna_primjena": {
+            "preciznost": 0.6364,
+            "odziv": 0.6364,
+            "f1": 0.6364,
+            "n": 22
+          },
+          "plan": {
+            "preciznost": 0.3,
+            "odziv": 0.6,
+            "f1": 0.4,
+            "n": 5
+          },
+          "opcenita_izjava": {
+            "preciznost": 0.881,
+            "odziv": 0.8043,
+            "f1": 0.8409,
+            "n": 46
+          }
+        },
+        "matrica_zabune": [
+          [
+            17,
+            3,
+            1,
+            1,
+            0
+          ],
+          [
+            3,
+            15,
+            1,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            14,
+            5,
+            3
+          ],
+          [
+            0,
+            0,
+            2,
+            3,
+            0
+          ],
+          [
+            3,
+            1,
+            4,
+            1,
+            37
+          ]
+        ],
+        "po_skupinama": {
+          "godine_2021_2022": {
+            "n": 29,
+            "makro_f1": 0.7462,
+            "tocnost": 0.7586
+          },
+          "godine_2023_2025": {
+            "n": 87,
+            "makro_f1": 0.6461,
+            "tocnost": 0.7356
+          },
+          "izvjesca_manje_od_10": {
+            "n": 10,
+            "makro_f1": 0.5378,
+            "tocnost": 0.9
+          },
+          "izvjesca_10_i_vise": {
+            "n": 106,
+            "makro_f1": 0.6589,
+            "tocnost": 0.7264
+          }
+        }
+      },
+      "sekundi": 74.1
+    },
+    {
+      "ime": "finbert_prozor_s42",
+      "model": "ProsusAI/finbert",
+      "ulaz": "prozor",
+      "sjeme": 42,
+      "najbolja_epoha": 4,
+      "povijest": [
+        {
+          "epoha": 1,
+          "gubitak_train": 1.5701,
+          "val_makro_f1": 0.3449
+        },
+        {
+          "epoha": 2,
+          "gubitak_train": 1.3652,
+          "val_makro_f1": 0.4983
+        },
+        {
+          "epoha": 3,
+          "gubitak_train": 1.07,
+          "val_makro_f1": 0.5308
+        },
+        {
+          "epoha": 4,
+          "gubitak_train": 0.8131,
+          "val_makro_f1": 0.6376
+        },
+        {
+          "epoha": 5,
+          "gubitak_train": 0.6126,
+          "val_makro_f1": 0.6201
+        },
+        {
+          "epoha": 6,
+          "gubitak_train": 0.513,
+          "val_makro_f1": 0.608
+        }
+      ],
+      "val": {
+        "n": 116,
+        "tocnost": 0.6724,
+        "makro_f1": 0.6376,
+        "po_klasi": {
+          "izvan_opsega": {
+            "preciznost": 0.8333,
+            "odziv": 0.6818,
+            "f1": 0.75,
+            "n": 22
+          },
+          "rizik_upravljanje": {
+            "preciznost": 0.6,
+            "odziv": 0.8571,
+            "f1": 0.7059,
+            "n": 21
+          },
+          "konkretna_primjena": {
+            "preciznost": 0.7368,
+            "odziv": 0.6364,
+            "f1": 0.6829,
+            "n": 22
+          },
+          "plan": {
+            "preciznost": 0.2222,
+            "odziv": 0.8,
+            "f1": 0.3478,
+            "n": 5
+          },
+          "opcenita_izjava": {
+            "preciznost": 0.871,
+            "odziv": 0.587,
+            "f1": 0.7013,
+            "n": 46
+          }
+        },
+        "matrica_zabune": [
+          [
+            15,
+            4,
+            0,
+            2,
+            1
+          ],
+          [
+            2,
+            18,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            14,
+            7,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            4,
+            1
+          ],
+          [
+            1,
+            8,
+            5,
+            5,
+            27
+          ]
+        ],
+        "po_skupinama": {
+          "godine_2021_2022": {
+            "n": 29,
+            "makro_f1": 0.5989,
+            "tocnost": 0.6552
+          },
+          "godine_2023_2025": {
+            "n": 87,
+            "makro_f1": 0.6265,
+            "tocnost": 0.6782
+          },
+          "izvjesca_manje_od_10": {
+            "n": 10,
+            "makro_f1": 0.4429,
+            "tocnost": 0.7
+          },
+          "izvjesca_10_i_vise": {
+            "n": 106,
+            "makro_f1": 0.6338,
+            "tocnost": 0.6698
+          }
+        }
+      },
+      "sekundi": 153.6
+    },
+    {
+      "ime": "finbert_prozor_s43",
+      "model": "ProsusAI/finbert",
+      "ulaz": "prozor",
+      "sjeme": 43,
+      "najbolja_epoha": 6,
+      "povijest": [
+        {
+          "epoha": 1,
+          "gubitak_train": 1.6051,
+          "val_makro_f1": 0.389
+        },
+        {
+          "epoha": 2,
+          "gubitak_train": 1.3554,
+          "val_makro_f1": 0.4846
+        },
+        {
+          "epoha": 3,
+          "gubitak_train": 1.0569,
+          "val_makro_f1": 0.5305
+        },
+        {
+          "epoha": 4,
+          "gubitak_train": 0.7737,
+          "val_makro_f1": 0.5485
+        },
+        {
+          "epoha": 5,
+          "gubitak_train": 0.5941,
+          "val_makro_f1": 0.6231
+        },
+        {
+          "epoha": 6,
+          "gubitak_train": 0.5153,
+          "val_makro_f1": 0.6264
+        }
+      ],
+      "val": {
+        "n": 116,
+        "tocnost": 0.7155,
+        "makro_f1": 0.6264,
+        "po_klasi": {
+          "izvan_opsega": {
+            "preciznost": 0.8,
+            "odziv": 0.7273,
+            "f1": 0.7619,
+            "n": 22
+          },
+          "rizik_upravljanje": {
+            "preciznost": 0.6923,
+            "odziv": 0.8571,
+            "f1": 0.766,
+            "n": 21
+          },
+          "konkretna_primjena": {
+            "preciznost": 0.64,
+            "odziv": 0.7273,
+            "f1": 0.6809,
+            "n": 22
+          },
+          "plan": {
+            "preciznost": 0.1111,
+            "odziv": 0.2,
+            "f1": 0.1429,
+            "n": 5
+          },
+          "opcenita_izjava": {
+            "preciznost": 0.8889,
+            "odziv": 0.6957,
+            "f1": 0.7805,
+            "n": 46
+          }
+        },
+        "matrica_zabune": [
+          [
+            16,
+            4,
+            0,
+            2,
+            0
+          ],
+          [
+            2,
+            18,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            16,
+            4,
+            2
+          ],
+          [
+            0,
+            0,
+            3,
+            1,
+            1
+          ],
+          [
+            2,
+            4,
+            6,
+            2,
+            32
+          ]
+        ],
+        "po_skupinama": {
+          "godine_2021_2022": {
+            "n": 29,
+            "makro_f1": 0.5921,
+            "tocnost": 0.7241
+          },
+          "godine_2023_2025": {
+            "n": 87,
+            "makro_f1": 0.6022,
+            "tocnost": 0.7126
+          },
+          "izvjesca_manje_od_10": {
+            "n": 10,
+            "makro_f1": 0.4214,
+            "tocnost": 0.7
+          },
+          "izvjesca_10_i_vise": {
+            "n": 106,
+            "makro_f1": 0.627,
+            "tocnost": 0.717
+          }
+        }
+      },
+      "sekundi": 152.4
+    },
+    {
+      "ime": "finbert_prozor_s44",
+      "model": "ProsusAI/finbert",
+      "ulaz": "prozor",
+      "sjeme": 44,
+      "najbolja_epoha": 5,
+      "povijest": [
+        {
+          "epoha": 1,
+          "gubitak_train": 1.5727,
+          "val_makro_f1": 0.3604
+        },
+        {
+          "epoha": 2,
+          "gubitak_train": 1.3252,
+          "val_makro_f1": 0.5672
+        },
+        {
+          "epoha": 3,
+          "gubitak_train": 0.9902,
+          "val_makro_f1": 0.6388
+        },
+        {
+          "epoha": 4,
+          "gubitak_train": 0.7077,
+          "val_makro_f1": 0.6708
+        },
+        {
+          "epoha": 5,
+          "gubitak_train": 0.5284,
+          "val_makro_f1": 0.689
+        },
+        {
+          "epoha": 6,
+          "gubitak_train": 0.4434,
+          "val_makro_f1": 0.6633
+        }
+      ],
+      "val": {
+        "n": 116,
+        "tocnost": 0.7241,
+        "makro_f1": 0.689,
+        "po_klasi": {
+          "izvan_opsega": {
+            "preciznost": 0.7273,
+            "odziv": 0.7273,
+            "f1": 0.7273,
+            "n": 22
+          },
+          "rizik_upravljanje": {
+            "preciznost": 0.7727,
+            "odziv": 0.8095,
+            "f1": 0.7907,
+            "n": 21
+          },
+          "konkretna_primjena": {
+            "preciznost": 0.6071,
+            "odziv": 0.7727,
+            "f1": 0.68,
+            "n": 22
+          },
+          "plan": {
+            "preciznost": 0.4286,
+            "odziv": 0.6,
+            "f1": 0.5,
+            "n": 5
+          },
+          "opcenita_izjava": {
+            "preciznost": 0.8378,
+            "odziv": 0.6739,
+            "f1": 0.747,
+            "n": 46
+          }
+        },
+        "matrica_zabune": [
+          [
+            16,
+            2,
+            1,
+            1,
+            2
+          ],
+          [
+            3,
+            17,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            17,
+            2,
+            3
+          ],
+          [
+            0,
+            0,
+            2,
+            3,
+            0
+          ],
+          [
+            3,
+            3,
+            8,
+            1,
+            31
+          ]
+        ],
+        "po_skupinama": {
+          "godine_2021_2022": {
+            "n": 29,
+            "makro_f1": 0.7256,
+            "tocnost": 0.7241
+          },
+          "godine_2023_2025": {
+            "n": 87,
+            "makro_f1": 0.6553,
+            "tocnost": 0.7241
+          },
+          "izvjesca_manje_od_10": {
+            "n": 10,
+            "makro_f1": 0.4,
+            "tocnost": 0.7
+          },
+          "izvjesca_10_i_vise": {
+            "n": 106,
+            "makro_f1": 0.6878,
+            "tocnost": 0.7264
+          }
+        }
+      },
+      "sekundi": 143.1
+    }
+  ]
+}
