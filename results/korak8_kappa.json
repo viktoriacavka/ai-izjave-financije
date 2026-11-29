@@ -1,0 +1,103 @@
+{
+  "korak": 8,
+  "opis": "slaganje prvog i drugog ručnog označavanja iste označivačice, oznaka vrsta, prije usklađivanja",
+  "datum_prvog": "2026-11-25",
+  "datum_upisa_drugog": "2026-11-29",
+  "razmak_dana": 4,
+  "n": 150,
+  "iste": 131,
+  "razlicite": 19,
+  "postotak_slaganja": 0.8733,
+  "ocekivano_slucajno_slaganje": 0.2833,
+  "cohen_kappa": 0.8233,
+  "ip95_bootstrap": [
+    0.7446,
+    0.897
+  ],
+  "bootstrap": {
+    "uzoraka": 2000,
+    "sjeme": 42
+  },
+  "tumacenje_landis_koch": "gotovo potpuno",
+  "prag_upute": 0.6,
+  "po_klasi": {
+    "izvan_opsega": {
+      "prvo": 38,
+      "drugo": 29,
+      "oba_puta": 29,
+      "kappa": 0.8279
+    },
+    "rizik_upravljanje": {
+      "prvo": 34,
+      "drugo": 43,
+      "oba_puta": 34,
+      "kappa": 0.8435
+    },
+    "konkretna_primjena": {
+      "prvo": 8,
+      "drugo": 10,
+      "oba_puta": 8,
+      "kappa": 0.8819
+    },
+    "plan": {
+      "prvo": 8,
+      "drugo": 9,
+      "oba_puta": 7,
+      "kappa": 0.813
+    },
+    "opcenita_izjava": {
+      "prvo": 62,
+      "drugo": 59,
+      "oba_puta": 53,
+      "kappa": 0.7923
+    }
+  },
+  "matrica": {
+    "retci_prva_stupci_druga": [
+      "izvan_opsega",
+      "rizik_upravljanje",
+      "konkretna_primjena",
+      "plan",
+      "opcenita_izjava"
+    ],
+    "vrijednosti": [
+      [
+        29,
+        3,
+        0,
+        1,
+        5
+      ],
+      [
+        0,
+        34,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        8,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        7,
+        1
+      ],
+      [
+        0,
+        6,
+        2,
+        1,
+        53
+      ]
+    ]
+  },
+  "dvojba_u_koraku8": 0,
+  "napomena": "Razmak 4 dana umjesto tjedan dana (rok). Kraći razmak može povisiti kappa zbog pamćenja prvih oznaka. Kappa je izračunat prije usklađivanja testnih oznaka."
+}
