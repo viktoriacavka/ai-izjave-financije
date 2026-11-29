@@ -1,0 +1,39 @@
+1. VALIDACIJSKE REČENICE KOJE SU (DIJELOM) U PROMPTU
+   nađeno 3 od 116
+   ing_2024_ar_p0161_s026 (ing 2024), točno rizik_upravljanje, b rizik_upravljanje, a rizik_upravljanje
+     "The emergence of generative AI heightens this risk, enabling threat actors to quickly develop and refine new attack methods."
+   talanx_2022_ar_p0253_s018 (talanx 2022), točno izvan_opsega, b izvan_opsega, a izvan_opsega
+     "HDI AI EUR Beteiligungs-GmbH, Cologne 3, 13 100.00"
+   talanx_2024_ar_p0205_s009 (talanx 2024), točno izvan_opsega, b izvan_opsega, a izvan_opsega
+     "Furthermore, the AI Act entered into force on 2 August 2024."
+
+2. POGREŠKE ODABRANOG NAČINA b (glasanje većinom)
+   6 od 116
+
+   ing_2024_ar_p0023_s012 (ing 2024): točno plan, b opcenita_izjava (opcenita_izjava/opcenita_izjava/opcenita_izjava), a plan
+     "We are also exploring a GenAI-powered solution aiming to boost productivity while maintaining risk effectiveness."
+
+   ing_2025_ar_p0211_s013 (ing 2025): točno izvan_opsega, b rizik_upravljanje (rizik_upravljanje/rizik_upravljanje/rizik_upravljanje), a rizik_upravljanje
+     "These risks arise from new or changing regulations (such as the EU Artificial Intelligence Act (AI Act) and Payment Services Directive 3 (PSD3)), rapidly shifting threat landscapes (e.g., AI-enabled attacks, QR-code phishing, quantum-related risks), ongoing digitalisation of value chains, adoption of new technologies and digital products, and geopolitical developments."
+
+   talanx_2022_ar_p0108_s009 (talanx 2022): točno opcenita_izjava, b izvan_opsega (izvan_opsega/izvan_opsega/izvan_opsega), a opcenita_izjava
+     "This applies even though data are the foundation of the business, and are needed in large volumes and high quality in an era that is dominated by artificial intelligence and machine learning."
+
+   talanx_2023_ar_p0110_s005 (talanx 2023): točno opcenita_izjava, b izvan_opsega (izvan_opsega/izvan_opsega/izvan_opsega), a opcenita_izjava
+     "This applies even though the Talanx Group’s business is data-driven, and data is also needed in large volumes and high quality in an era that is dominated by artificial intelligence and machine learning."
+
+   talanx_2025_ar_p0189_s027 (talanx 2025): točno opcenita_izjava, b rizik_upravljanje (opcenita_izjava/rizik_upravljanje/rizik_upravljanje), a rizik_upravljanje
+     "This includes general training (web-based training) and needs-driven training, for example for specific departments or applications such as those in the AI environment that pose particular data protection risks."
+
+   triglav_2024_ar_p0032_s031 (triglav 2024): točno plan, b konkretna_primjena (konkretna_primjena/konkretna_primjena/konkretna_primjena), a konkretna_primjena
+     "Since March 2024, Triglav Lab in Ljubljana has hosted TRIA, the first realistic Slovenian-speaking avatar – an advanced 3D AI assistant that interacts with users in real time."
+
+3. POGREŠKE SAMO NAČINA a (odabrani b je točan): 4
+   unicredit_2022_ar_p0059_s005 (unicredit 2022): točno konkretna_primjena, a opcenita_izjava
+     "The UniCredit Bot can do more than any other chatbot on the Czech and Slovak market."
+   unicredit_2024_ar_p0047_s014 (unicredit 2024): točno konkretna_primjena, a plan
+     "We are working with leaders in AI technology to further increase functionality and ensure Mia remains the leading virtual assistant in the Croatian banking sector."
+   ing_2021_ar_p0025_s011 (ing 2021): točno rizik_upravljanje, a opcenita_izjava
+     "There should always be solid ethical boundaries when developing AI to protect people against malicious or discriminatory use of algorithms."
+   talanx_2022_sr_p0057_s020 (talanx 2022): točno izvan_opsega, a opcenita_izjava
+     "This applies even though data are the foundation of the Talanx Group’s business and are needed in large volumes and high quality in an era that is dominated by artificial intelligence and machine learning."

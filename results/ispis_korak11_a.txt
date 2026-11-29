@@ -1,0 +1,48 @@
+Skup val: 116 rečenica. Način a: bez razmišljanja unaprijed (thinking between_tools), effort low.
+
+Pokretanje 1: gotovo 5, preostalo 111 (od 116).
+  10/111  trošak dosad 0.013 €
+  20/111  trošak dosad 0.026 €
+  30/111  trošak dosad 0.038 €
+  40/111  trošak dosad 0.052 €
+  50/111  trošak dosad 0.065 €
+  60/111  trošak dosad 0.077 €
+  70/111  trošak dosad 0.090 €
+  80/111  trošak dosad 0.105 €
+  90/111  trošak dosad 0.117 €
+  100/111  trošak dosad 0.129 €
+  110/111  trošak dosad 0.142 €
+  111/111  trošak dosad 0.143 €
+  Gotovo: 116 rečenica u results/korak11/val_a_r1.csv; nevaljanih odgovora 0.
+
+Pokretanje 2: gotovo 0, preostalo 116 (od 116).
+  10/116  trošak dosad 0.012 €
+  20/116  trošak dosad 0.025 €
+  30/116  trošak dosad 0.038 €
+  40/116  trošak dosad 0.052 €
+  50/116  trošak dosad 0.065 €
+  60/116  trošak dosad 0.077 €
+  70/116  trošak dosad 0.090 €
+  80/116  trošak dosad 0.105 €
+  90/116  trošak dosad 0.117 €
+  100/116  trošak dosad 0.129 €
+  110/116  trošak dosad 0.142 €
+  116/116  trošak dosad 0.149 €
+  Gotovo: 116 rečenica u results/korak11/val_a_r2.csv; nevaljanih odgovora 0.
+
+Pokretanje 3: gotovo 0, preostalo 116 (od 116).
+  10/116  trošak dosad 0.013 €
+  20/116  trošak dosad 0.025 €
+  30/116  trošak dosad 0.038 €
+  40/116  trošak dosad 0.052 €
+  50/116  trošak dosad 0.065 €
+  60/116  trošak dosad 0.077 €
+  70/116  trošak dosad 0.090 €
+  80/116  trošak dosad 0.105 €
+  90/116  trošak dosad 0.117 €
+  100/116  trošak dosad 0.130 €
+  110/116  trošak dosad 0.142 €
+  116/116  trošak dosad 0.149 €
+  Gotovo: 116 rečenica u results/korak11/val_a_r3.csv; nevaljanih odgovora 0.
+
+Trošak ovog pokretanja: 0.5134 USD = 0.441 € (bez PDV-a)

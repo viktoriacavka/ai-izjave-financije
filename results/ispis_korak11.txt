@@ -1,0 +1,54 @@
+SKUP VAL (n = 116); raspodjela: izvan 22, rizik 21, konkr 22, plan 5, opcen 46
+
+NAČIN a: bez razmišljanja unaprijed (thinking between_tools), effort low
+  makro F1 po pokretanju: 0.914, 0.914, 0.907; prosjek 0.912, sd 0.004
+  GLASANJE VEĆINOM: makro F1 0.914, točnost 0.940 (n = 116)
+    oznaka                 precizn.   odziv      F1     n
+    izvan_opsega              1.000   0.909   0.952    22
+    rizik_upravljanje         0.909   0.952   0.930    21
+    konkretna_primjena        0.952   0.909   0.930    22
+    plan                      0.800   0.800   0.800     5
+    opcenita_izjava           0.938   0.978   0.957    46
+    matrica zabune (retci: točna oznaka, stupci: predviđena)
+                            izvan  rizik  konkr   plan  opcen
+    izvan_opsega               20      1      0      0      1
+    rizik_upravljanje           0     20      0      0      1
+    konkretna_primjena          0      0     20      1      1
+    plan                        0      0      1      4      0
+    opcenita_izjava             0      1      0      0     45
+    po skupinama:
+      godine_2021_2022           makro F1 0.875, točnost 0.897 (n = 29)
+      godine_2023_2025           makro F1 0.912, točnost 0.954 (n = 87)
+      izvjesca_manje_od_10       makro F1 0.543, točnost 0.900 (n = 10)
+      izvjesca_10_i_vise         makro F1 0.917, točnost 0.943 (n = 106)
+  slaganje pokretanja: sve tri iste u 115 od 116 (99.1%); prosječna kappa parova 0.992
+  nevaljanih odgovora 0; izlaznih tokena prosječno 18.8; trošak 0.464 € bez PDV-a; model claude-sonnet-5-5
+
+NAČIN b: prilagodljivo razmišljanje (thinking adaptive), effort high
+  makro F1 po pokretanju: 0.921, 0.905, 0.905; prosjek 0.910, sd 0.009
+  GLASANJE VEĆINOM: makro F1 0.914, točnost 0.948 (n = 116)
+    oznaka                 precizn.   odziv      F1     n
+    izvan_opsega              0.913   0.955   0.933    22
+    rizik_upravljanje         0.913   1.000   0.955    21
+    konkretna_primjena        0.957   1.000   0.978    22
+    plan                      1.000   0.600   0.750     5
+    opcenita_izjava           0.977   0.935   0.956    46
+    matrica zabune (retci: točna oznaka, stupci: predviđena)
+                            izvan  rizik  konkr   plan  opcen
+    izvan_opsega               21      1      0      0      0
+    rizik_upravljanje           0     21      0      0      0
+    konkretna_primjena          0      0     22      0      0
+    plan                        0      0      1      3      1
+    opcenita_izjava             2      1      0      0     43
+    po skupinama:
+      godine_2021_2022           makro F1 0.973, točnost 0.966 (n = 29)
+      godine_2023_2025           makro F1 0.893, točnost 0.943 (n = 87)
+      izvjesca_manje_od_10       makro F1 0.538, točnost 0.900 (n = 10)
+      izvjesca_10_i_vise         makro F1 0.918, točnost 0.953 (n = 106)
+  slaganje pokretanja: sve tri iste u 113 od 116 (97.4%); prosječna kappa parova 0.977
+  nevaljanih odgovora 0; izlaznih tokena prosječno 47.0; trošak 0.548 € bez PDV-a; model claude-sonnet-5-5
+
+Usporedba na validaciji (makro F1): pravila v1 0.494, distilroberta_recenica 0.695, finbert_recenica 0.698
+ODABRAN NAČIN po pravilu izbora: b (prilagodljivo razmišljanje (thinking adaptive), effort high)
+
+Spremljeno: results/korak11_val.json i results/predikcije_korak11_val.csv

@@ -1,0 +1,48 @@
+Skup val: 116 rečenica. Način b: prilagodljivo razmišljanje (thinking adaptive), effort high.
+
+Pokretanje 1: gotovo 5, preostalo 111 (od 116).
+  10/111  trošak dosad 0.015 €
+  20/111  trošak dosad 0.033 €
+  30/111  trošak dosad 0.047 €
+  40/111  trošak dosad 0.063 €
+  50/111  trošak dosad 0.076 €
+  60/111  trošak dosad 0.096 €
+  70/111  trošak dosad 0.109 €
+  80/111  trošak dosad 0.123 €
+  90/111  trošak dosad 0.136 €
+  100/111  trošak dosad 0.151 €
+  110/111  trošak dosad 0.165 €
+  111/111  trošak dosad 0.166 €
+  Gotovo: 116 rečenica u results/korak11/val_b_r1.csv; nevaljanih odgovora 0.
+
+Pokretanje 2: gotovo 0, preostalo 116 (od 116).
+  10/116  trošak dosad 0.018 €
+  20/116  trošak dosad 0.037 €
+  30/116  trošak dosad 0.054 €
+  40/116  trošak dosad 0.067 €
+  50/116  trošak dosad 0.082 €
+  60/116  trošak dosad 0.096 €
+  70/116  trošak dosad 0.115 €
+  80/116  trošak dosad 0.131 €
+  90/116  trošak dosad 0.143 €
+  100/116  trošak dosad 0.155 €
+  110/116  trošak dosad 0.173 €
+  116/116  trošak dosad 0.180 €
+  Gotovo: 116 rečenica u results/korak11/val_b_r2.csv; nevaljanih odgovora 0.
+
+Pokretanje 3: gotovo 0, preostalo 116 (od 116).
+  10/116  trošak dosad 0.016 €
+  20/116  trošak dosad 0.035 €
+  30/116  trošak dosad 0.050 €
+  40/116  trošak dosad 0.064 €
+  50/116  trošak dosad 0.081 €
+  60/116  trošak dosad 0.099 €
+  70/116  trošak dosad 0.111 €
+  80/116  trošak dosad 0.127 €
+  90/116  trošak dosad 0.139 €
+  100/116  trošak dosad 0.153 €
+  110/116  trošak dosad 0.168 €
+  116/116  trošak dosad 0.175 €
+  Gotovo: 116 rečenica u results/korak11/val_b_r3.csv; nevaljanih odgovora 0.
+
+Trošak ovog pokretanja: 0.6070 USD = 0.522 € (bez PDV-a)

@@ -1,0 +1,281 @@
+{
+  "datum": "2026-11-29T17:02:31",
+  "korak": 11,
+  "skup": "val",
+  "model": "claude-sonnet-5-5",
+  "pravilo_izbora": "glasanje većinom (2 od 3, inače pokretanje 1); na test ide način s višim makro F1 glasanja na validaciji, kod jednakosti viši prosjek 3 pokretanja",
+  "odabrani_nacin": "b",
+  "usporedba_val": {
+    "pravila v1": 0.494,
+    "distilroberta_recenica": 0.695,
+    "finbert_recenica": 0.698
+  },
+  "nacini": {
+    "a": {
+      "opis": "bez razmišljanja unaprijed (thinking between_tools), effort low",
+      "model_u_odgovoru": [
+        "claude-sonnet-5-5"
+      ],
+      "makro_f1_po_pokretanju": [
+        0.9141,
+        0.9141,
+        0.9074
+      ],
+      "makro_f1_prosjek": 0.9119,
+      "makro_f1_sd": 0.0039,
+      "tocnost_po_pokretanju": [
+        0.9397,
+        0.9397,
+        0.931
+      ],
+      "glasanje_vecinom": {
+        "n": 116,
+        "tocnost": 0.9397,
+        "makro_f1": 0.9141,
+        "po_klasi": {
+          "izvan_opsega": {
+            "preciznost": 1.0,
+            "odziv": 0.9091,
+            "f1": 0.9524,
+            "n": 22
+          },
+          "rizik_upravljanje": {
+            "preciznost": 0.9091,
+            "odziv": 0.9524,
+            "f1": 0.9302,
+            "n": 21
+          },
+          "konkretna_primjena": {
+            "preciznost": 0.9524,
+            "odziv": 0.9091,
+            "f1": 0.9302,
+            "n": 22
+          },
+          "plan": {
+            "preciznost": 0.8,
+            "odziv": 0.8,
+            "f1": 0.8,
+            "n": 5
+          },
+          "opcenita_izjava": {
+            "preciznost": 0.9375,
+            "odziv": 0.9783,
+            "f1": 0.9574,
+            "n": 46
+          }
+        },
+        "matrica_zabune": {
+          "retci_tocno_stupci_predvideno": [
+            "izvan_opsega",
+            "rizik_upravljanje",
+            "konkretna_primjena",
+            "plan",
+            "opcenita_izjava"
+          ],
+          "vrijednosti": [
+            [
+              20,
+              1,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              20,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              20,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              4,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              45
+            ]
+          ]
+        },
+        "po_skupinama": {
+          "godine_2021_2022": {
+            "n": 29,
+            "tocnost": 0.8966,
+            "makro_f1": 0.8752
+          },
+          "godine_2023_2025": {
+            "n": 87,
+            "tocnost": 0.954,
+            "makro_f1": 0.9118
+          },
+          "izvjesca_manje_od_10": {
+            "n": 10,
+            "tocnost": 0.9,
+            "makro_f1": 0.5429
+          },
+          "izvjesca_10_i_vise": {
+            "n": 106,
+            "tocnost": 0.9434,
+            "makro_f1": 0.9172
+          }
+        }
+      },
+      "slaganje_pokretanja": {
+        "sve_tri_iste": 115,
+        "n": 116,
+        "udio": 0.9914,
+        "kappa_parovi_prosjek": 0.9921
+      },
+      "nevaljanih_odgovora": 0,
+      "izlaznih_tokena_prosjek": 18.8,
+      "trosak_usd": 0.5396,
+      "trosak_eur_bez_pdv": 0.464
+    },
+    "b": {
+      "opis": "prilagodljivo razmišljanje (thinking adaptive), effort high",
+      "model_u_odgovoru": [
+        "claude-sonnet-5-5"
+      ],
+      "makro_f1_po_pokretanju": [
+        0.921,
+        0.9051,
+        0.9053
+      ],
+      "makro_f1_prosjek": 0.9105,
+      "makro_f1_sd": 0.0091,
+      "tocnost_po_pokretanju": [
+        0.9569,
+        0.9397,
+        0.9397
+      ],
+      "glasanje_vecinom": {
+        "n": 116,
+        "tocnost": 0.9483,
+        "makro_f1": 0.9142,
+        "po_klasi": {
+          "izvan_opsega": {
+            "preciznost": 0.913,
+            "odziv": 0.9545,
+            "f1": 0.9333,
+            "n": 22
+          },
+          "rizik_upravljanje": {
+            "preciznost": 0.913,
+            "odziv": 1.0,
+            "f1": 0.9545,
+            "n": 21
+          },
+          "konkretna_primjena": {
+            "preciznost": 0.9565,
+            "odziv": 1.0,
+            "f1": 0.9778,
+            "n": 22
+          },
+          "plan": {
+            "preciznost": 1.0,
+            "odziv": 0.6,
+            "f1": 0.75,
+            "n": 5
+          },
+          "opcenita_izjava": {
+            "preciznost": 0.9773,
+            "odziv": 0.9348,
+            "f1": 0.9556,
+            "n": 46
+          }
+        },
+        "matrica_zabune": {
+          "retci_tocno_stupci_predvideno": [
+            "izvan_opsega",
+            "rizik_upravljanje",
+            "konkretna_primjena",
+            "plan",
+            "opcenita_izjava"
+          ],
+          "vrijednosti": [
+            [
+              21,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              21,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              22,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              3,
+              1
+            ],
+            [
+              2,
+              1,
+              0,
+              0,
+              43
+            ]
+          ]
+        },
+        "po_skupinama": {
+          "godine_2021_2022": {
+            "n": 29,
+            "tocnost": 0.9655,
+            "makro_f1": 0.9729
+          },
+          "godine_2023_2025": {
+            "n": 87,
+            "tocnost": 0.9425,
+            "makro_f1": 0.8926
+          },
+          "izvjesca_manje_od_10": {
+            "n": 10,
+            "tocnost": 0.9,
+            "makro_f1": 0.5378
+          },
+          "izvjesca_10_i_vise": {
+            "n": 106,
+            "tocnost": 0.9528,
+            "makro_f1": 0.9176
+          }
+        }
+      },
+      "slaganje_pokretanja": {
+        "sve_tri_iste": 113,
+        "n": 116,
+        "udio": 0.9741,
+        "kappa_parovi_prosjek": 0.9766
+      },
+      "nevaljanih_odgovora": 0,
+      "izlaznih_tokena_prosjek": 47.0,
+      "trosak_usd": 0.6377,
+      "trosak_eur_bez_pdv": 0.5484
+    }
+  }
+}

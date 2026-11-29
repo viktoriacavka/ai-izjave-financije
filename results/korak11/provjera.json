@@ -1,0 +1,8 @@
+{
+  "datum": "2026-11-29T16:34:41",
+  "model_zatrazen": "claude-sonnet-5-5",
+  "anthropic_sdk": "2.14.0",
+  "temperatura_0": "odbijena: 400 Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'temperature: Extra inputs are not permitted'}, 'request_id': 'req_011ChXTtDnpTGRYLkLrVTcor'}",
+  "model_u_odgovoru": "claude-sonnet-5-5",
+  "odgovor": "ok"
+}
