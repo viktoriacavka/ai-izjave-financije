@@ -1,0 +1,20 @@
+sentence_id,skupina,prva_vrsta,druga_vrsta,konacna_vrsta,razlog_promjene
+asr_2023_ar_p0070_s006,razlika,izvan_opsega,opcenita_izjava,izvan_opsega,
+asr_2025_ar_p0117_s059,razlika,izvan_opsega,opcenita_izjava,izvan_opsega,
+axa_2022_ar_p0243_s011,razlika,izvan_opsega,opcenita_izjava,izvan_opsega,
+bbva_2025_ar_p0323_s024,razlika,izvan_opsega,opcenita_izjava,izvan_opsega,
+bbva_2025_ar_p0323_s025,razlika,izvan_opsega,opcenita_izjava,izvan_opsega,
+asr_2025_ar_p0222_s039,razlika,izvan_opsega,plan,plan,Cilj od 50% relevantnih procesa do 2028. s KPI-jevima u AI akcijskom planu je buduće uvođenje AI-ja s rokom. Rečenica opisuje vlastiti rad institucije pa nije izvan opsega.
+asr_2023_ar_p0066_s008,razlika,izvan_opsega,rizik_upravljanje,rizik_upravljanje,Rečenica navodi rizik zlouporabe AI-ja (deepfake) u kibernetičkim napadima.
+axa_2024_ar_p0300_s026,razlika,izvan_opsega,rizik_upravljanje,izvan_opsega,
+bbva_2023_ar_p0243_s013,razlika,izvan_opsega,rizik_upravljanje,izvan_opsega,
+asr_2025_ar_p0118_s007,razlika,opcenita_izjava,konkretna_primjena,konkretna_primjena,"Dio o digitalnim asistentima navodi AI alat koji zaposlenici već koriste. Edukacija sama bila bi opcenita_izjava, ali asistenti su u uporabi, pa rečenica ide u višu kategoriju."
+bnpparibas_2023_ar_p0019_s022,razlika,opcenita_izjava,konkretna_primjena,opcenita_izjava,
+nordea_2023_ar_p0016_s018,razlika,opcenita_izjava,plan,plan,"We are piloting"" je pilot, a pilot spada u plan."
+asr_2025_ar_p0117_s054,razlika,opcenita_izjava,rizik_upravljanje,opcenita_izjava,
+axa_2022_ar_p0207_s022,razlika,opcenita_izjava,rizik_upravljanje,rizik_upravljanje,"Rečenica govori o AI governanceu, tj o suradnji s imenovanim tijelima i inicijativama (EIOPA Digital Ethics Committee, MAS Veritas, Sorbonne, Stanford) radi rješenja koja poštuju etička načela."
+axa_2023_ar_p0201_s010,razlika,opcenita_izjava,rizik_upravljanje,opcenita_izjava,
+axa_2024_ar_p0225_s010,razlika,opcenita_izjava,rizik_upravljanje,rizik_upravljanje,"Suradnja s regulatorima i imenovanim istraživačkim centrima (Sorbonne, EPFL, Stanford) na odgovornom AI-ju i AI governanceu."
+axa_2025_ar_p0175_s013,razlika,opcenita_izjava,rizik_upravljanje,opcenita_izjava,
+axa_2025_ar_p0291_s014,razlika,opcenita_izjava,rizik_upravljanje,opcenita_izjava,
+bbva_2023_ar_p0145_s022,razlika,plan,opcenita_izjava,opcenita_izjava,"Navode se ""alati za nadzor"" i ""napredne analitike i AI"" bez konkretne primjene koja bi bila potrebna za klasifikaciju ""plan"", pa je to općenita izjava o ulaganju"

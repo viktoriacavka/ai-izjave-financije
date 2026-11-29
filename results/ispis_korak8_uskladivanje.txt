@@ -1,0 +1,20 @@
+Redaka u tablici: 250
+Provjera prošla, konačne testne oznake upisane u data/sentences.csv.
+  split = test: 250, s oznakom: 250, s drugom oznakom (nepromijenjeno): 150
+
+PROMJENE OZNAKE VRSTA: 7 od 250
+  u 19 rečenica s različitom prvom i drugom oznakom: zadržana prva 12, uzeta druga 7, treća oznaka 0
+  izvan tih rečenica (pregled tema): 0 (od toga s istom prvom i drugom oznakom 0, samo s prvom 0)
+  promijenjeno područje, upravljanje_konkretno ili note (bilo koja rečenica): 4
+  prijelazi prva -> konačna: izvan -> plan 1, izvan -> rizik 1, opcen -> konkr 1, opcen -> plan 1, opcen -> rizik 2, plan -> opcen 1
+  razlozi: Cilj od 50% relevantnih procesa do 2028. s KPI-jevima u AI akcijskom planu je buduće uvođenje AI-ja s rokom. Rečenica opisuje vlastiti rad institucije pa nije izvan opsega. (1); Rečenica navodi rizik zlouporabe AI-ja (deepfake) u kibernetičkim napadima. (1); Dio o digitalnim asistentima navodi AI alat koji zaposlenici već koriste. Edukacija sama bila bi opcenita_izjava, ali asistenti su u uporabi, pa rečenica ide u višu kategoriju. (1); We are piloting" je pilot, a pilot spada u plan. (1); Rečenica govori o AI governanceu, tj o suradnji s imenovanim tijelima i inicijativama (EIOPA Digital Ethics Committee, MAS Veritas, Sorbonne, Stanford) radi rješenja koja poštuju etička načela. (1); Suradnja s regulatorima i imenovanim istraživačkim centrima (Sorbonne, EPFL, Stanford) na odgovornom AI-ju i AI governanceu. (1); Navode se "alati za nadzor" i "napredne analitike i AI" bez konkretne primjene koja bi bila potrebna za klasifikaciju "plan", pa je to općenita izjava o ulaganju (1)
+
+KONAČNA RASPODJELA TESTA (n = 250)
+  izvan_opsega           prije   58   poslije   56
+  rizik_upravljanje      prije   62   poslije   65
+  konkretna_primjena     prije   13   poslije   14
+  plan                   prije    9   poslije   10
+  opcenita_izjava        prije  108   poslije  105
+  upravljanje_konkretno: da 35, ne 30
+
+Spremljeno: results/korak8_uskladivanje.csv
