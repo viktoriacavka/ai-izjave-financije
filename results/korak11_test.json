@@ -1,0 +1,148 @@
+{
+  "datum": "2026-11-29T22:57:09",
+  "korak": 11,
+  "skup": "test",
+  "model": "claude-sonnet-5-5",
+  "pravilo_izbora": "glasanje većinom (2 od 3, inače pokretanje 1); na test ide način s višim makro F1 glasanja na validaciji, kod jednakosti viši prosjek 3 pokretanja",
+  "odabrani_nacin": "b",
+  "usporedba_val": {
+    "pravila v1": 0.494,
+    "distilroberta_recenica": 0.695,
+    "finbert_recenica": 0.698
+  },
+  "nacini": {
+    "b": {
+      "opis": "prilagodljivo razmišljanje (thinking adaptive), effort high",
+      "model_u_odgovoru": [
+        "claude-sonnet-5-5"
+      ],
+      "makro_f1_po_pokretanju": [
+        0.8257,
+        0.823,
+        0.8253
+      ],
+      "makro_f1_prosjek": 0.8247,
+      "makro_f1_sd": 0.0015,
+      "tocnost_po_pokretanju": [
+        0.9,
+        0.896,
+        0.9
+      ],
+      "glasanje_vecinom": {
+        "n": 250,
+        "tocnost": 0.9,
+        "makro_f1": 0.8253,
+        "po_klasi": {
+          "izvan_opsega": {
+            "preciznost": 0.9804,
+            "odziv": 0.8929,
+            "f1": 0.9346,
+            "n": 56
+          },
+          "rizik_upravljanje": {
+            "preciznost": 0.8378,
+            "odziv": 0.9538,
+            "f1": 0.8921,
+            "n": 65
+          },
+          "konkretna_primjena": {
+            "preciznost": 0.9167,
+            "odziv": 0.7857,
+            "f1": 0.8462,
+            "n": 14
+          },
+          "plan": {
+            "preciznost": 0.8,
+            "odziv": 0.4,
+            "f1": 0.5333,
+            "n": 10
+          },
+          "opcenita_izjava": {
+            "preciznost": 0.9074,
+            "odziv": 0.9333,
+            "f1": 0.9202,
+            "n": 105
+          }
+        },
+        "matrica_zabune": {
+          "retci_tocno_stupci_predvideno": [
+            "izvan_opsega",
+            "rizik_upravljanje",
+            "konkretna_primjena",
+            "plan",
+            "opcenita_izjava"
+          ],
+          "vrijednosti": [
+            [
+              50,
+              5,
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              62,
+              0,
+              0,
+              2
+            ],
+            [
+              0,
+              0,
+              11,
+              1,
+              2
+            ],
+            [
+              0,
+              0,
+              1,
+              4,
+              5
+            ],
+            [
+              0,
+              7,
+              0,
+              0,
+              98
+            ]
+          ]
+        },
+        "po_skupinama": {
+          "godine_2021_2022": {
+            "n": 33,
+            "tocnost": 0.8485,
+            "makro_f1": 0.698
+          },
+          "godine_2023_2025": {
+            "n": 217,
+            "tocnost": 0.9078,
+            "makro_f1": 0.8399
+          },
+          "izvjesca_manje_od_10": {
+            "n": 4,
+            "tocnost": 0.75,
+            "makro_f1": 0.36
+          },
+          "izvjesca_10_i_vise": {
+            "n": 246,
+            "tocnost": 0.9024,
+            "makro_f1": 0.8332
+          }
+        }
+      },
+      "slaganje_pokretanja": {
+        "sve_tri_iste": 243,
+        "n": 250,
+        "udio": 0.972,
+        "kappa_parovi_prosjek": 0.9726
+      },
+      "nevaljanih_odgovora": 0,
+      "izlaznih_tokena_prosjek": 56.8,
+      "trosak_usd": 1.4324,
+      "trosak_eur_bez_pdv": 1.2319
+    }
+  }
+}

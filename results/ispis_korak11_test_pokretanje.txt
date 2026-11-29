@@ -1,0 +1,88 @@
+Provjera curenja: nijedna testna rečenica nije u promptu.
+Skup test: 250 rečenica. Način b: prilagodljivo razmišljanje (thinking adaptive), effort high.
+
+Pokretanje 1: gotovo 0, preostalo 250 (od 250).
+  10/250  trošak dosad 0.034 €
+  20/250  trošak dosad 0.048 €
+  30/250  trošak dosad 0.065 €
+  40/250  trošak dosad 0.083 €
+  50/250  trošak dosad 0.099 €
+  60/250  trošak dosad 0.114 €
+  70/250  trošak dosad 0.133 €
+  80/250  trošak dosad 0.149 €
+  90/250  trošak dosad 0.162 €
+  100/250  trošak dosad 0.176 €
+  110/250  trošak dosad 0.189 €
+  120/250  trošak dosad 0.203 €
+  130/250  trošak dosad 0.218 €
+  140/250  trošak dosad 0.231 €
+  150/250  trošak dosad 0.245 €
+  160/250  trošak dosad 0.261 €
+  170/250  trošak dosad 0.277 €
+  180/250  trošak dosad 0.300 €
+  190/250  trošak dosad 0.313 €
+  200/250  trošak dosad 0.330 €
+  210/250  trošak dosad 0.346 €
+  220/250  trošak dosad 0.368 €
+  230/250  trošak dosad 0.384 €
+  240/250  trošak dosad 0.398 €
+  250/250  trošak dosad 0.426 €
+  Gotovo: 250 rečenica u results/korak11/test_b_r1.csv; nevaljanih odgovora 0.
+
+Pokretanje 2: gotovo 0, preostalo 250 (od 250).
+  10/250  trošak dosad 0.013 €
+  20/250  trošak dosad 0.029 €
+  30/250  trošak dosad 0.050 €
+  40/250  trošak dosad 0.065 €
+  50/250  trošak dosad 0.079 €
+  60/250  trošak dosad 0.094 €
+  70/250  trošak dosad 0.108 €
+  80/250  trošak dosad 0.122 €
+  90/250  trošak dosad 0.135 €
+  100/250  trošak dosad 0.149 €
+  110/250  trošak dosad 0.162 €
+  120/250  trošak dosad 0.177 €
+  130/250  trošak dosad 0.192 €
+  140/250  trošak dosad 0.207 €
+  150/250  trošak dosad 0.222 €
+  160/250  trošak dosad 0.237 €
+  170/250  trošak dosad 0.254 €
+  180/250  trošak dosad 0.273 €
+  190/250  trošak dosad 0.290 €
+  200/250  trošak dosad 0.310 €
+  210/250  trošak dosad 0.326 €
+  220/250  trošak dosad 0.350 €
+  230/250  trošak dosad 0.364 €
+  240/250  trošak dosad 0.377 €
+  250/250  trošak dosad 0.402 €
+  Gotovo: 250 rečenica u results/korak11/test_b_r2.csv; nevaljanih odgovora 0.
+
+Pokretanje 3: gotovo 0, preostalo 250 (od 250).
+  10/250  trošak dosad 0.013 €
+  20/250  trošak dosad 0.029 €
+  30/250  trošak dosad 0.049 €
+  40/250  trošak dosad 0.062 €
+  50/250  trošak dosad 0.080 €
+  60/250  trošak dosad 0.096 €
+  70/250  trošak dosad 0.112 €
+  80/250  trošak dosad 0.126 €
+  90/250  trošak dosad 0.140 €
+  100/250  trošak dosad 0.153 €
+  110/250  trošak dosad 0.166 €
+  120/250  trošak dosad 0.181 €
+  130/250  trošak dosad 0.196 €
+  140/250  trošak dosad 0.212 €
+  150/250  trošak dosad 0.225 €
+  160/250  trošak dosad 0.241 €
+  170/250  trošak dosad 0.257 €
+  180/250  trošak dosad 0.275 €
+  190/250  trošak dosad 0.290 €
+  200/250  trošak dosad 0.311 €
+  210/250  trošak dosad 0.330 €
+  220/250  trošak dosad 0.352 €
+  230/250  trošak dosad 0.365 €
+  240/250  trošak dosad 0.379 €
+  250/250  trošak dosad 0.405 €
+  Gotovo: 250 rečenica u results/korak11/test_b_r3.csv; nevaljanih odgovora 0.
+
+Trošak ovog pokretanja: 1.4324 USD = 1.232 € (bez PDV-a)

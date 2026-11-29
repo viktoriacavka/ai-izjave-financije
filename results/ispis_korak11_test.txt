@@ -1,0 +1,27 @@
+SKUP TEST (n = 250); raspodjela: izvan 56, rizik 65, konkr 14, plan 10, opcen 105
+
+NAČIN b: prilagodljivo razmišljanje (thinking adaptive), effort high
+  makro F1 po pokretanju: 0.826, 0.823, 0.825; prosjek 0.825, sd 0.002
+  GLASANJE VEĆINOM: makro F1 0.825, točnost 0.900 (n = 250)
+    oznaka                 precizn.   odziv      F1     n
+    izvan_opsega              0.980   0.893   0.935    56
+    rizik_upravljanje         0.838   0.954   0.892    65
+    konkretna_primjena        0.917   0.786   0.846    14
+    plan                      0.800   0.400   0.533    10
+    opcenita_izjava           0.907   0.933   0.920   105
+    matrica zabune (retci: točna oznaka, stupci: predviđena)
+                            izvan  rizik  konkr   plan  opcen
+    izvan_opsega               50      5      0      0      1
+    rizik_upravljanje           1     62      0      0      2
+    konkretna_primjena          0      0     11      1      2
+    plan                        0      0      1      4      5
+    opcenita_izjava             0      7      0      0     98
+    po skupinama:
+      godine_2021_2022           makro F1 0.698, točnost 0.849 (n = 33)
+      godine_2023_2025           makro F1 0.840, točnost 0.908 (n = 217)
+      izvjesca_manje_od_10       makro F1 0.360, točnost 0.750 (n = 4)
+      izvjesca_10_i_vise         makro F1 0.833, točnost 0.902 (n = 246)
+  slaganje pokretanja: sve tri iste u 243 od 250 (97.2%); prosječna kappa parova 0.973
+  nevaljanih odgovora 0; izlaznih tokena prosječno 56.8; trošak 1.232 € bez PDV-a; model claude-sonnet-5-5
+
+Spremljeno: results/korak11_test.json i results/predikcije_korak11_test.csv

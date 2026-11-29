@@ -1,0 +1,119 @@
+Učitano: data/sentences.csv, 4265 redaka. Verzija: pravila v1 (27. 11. 2026.)
+Pokrenuto s --test. Provjeri da je usklađivanje testnih oznaka nakon koraka 8 gotovo.
+  train 634, val 116, test 250
+  Većinska klasa u treningu: opcenita_izjava (256 od 634)
+
+========================================================================
+SKUP: TRAIN (n = 634)
+  raspodjela oznaka: izvan 120, rizik 110, konkr 120, plan 28, opcen 256
+
+  VEĆINSKA KLASA: točnost 0.404, makro F1 0.115 (n = 634)
+    oznaka                 precizn.   odziv      F1     n
+    izvan_opsega              0.000   0.000   0.000   120
+    rizik_upravljanje         0.000   0.000   0.000   110
+    konkretna_primjena        0.000   0.000   0.000   120
+    plan                      0.000   0.000   0.000    28
+    opcenita_izjava           0.404   1.000   0.575   256
+
+  PRAVILA: točnost 0.398, makro F1 0.372 (n = 634)
+    oznaka                 precizn.   odziv      F1     n
+    izvan_opsega              0.301   0.825   0.441   120
+    rizik_upravljanje         0.618   0.382   0.472   110
+    konkretna_primjena        0.406   0.233   0.296   120
+    plan                      0.182   0.429   0.255    28
+    opcenita_izjava           0.696   0.277   0.397   256
+    matrica zabune (retci: točna oznaka, stupci: predviđena)
+                            izvan  rizik  konkr   plan  opcen
+    izvan_opsega               99      4      6      4      7
+    rizik_upravljanje          45     42      6     11      6
+    konkretna_primjena         67      3     28      7     15
+    plan                       12      0      1     12      3
+    opcenita_izjava           106     19     28     32     71
+    po skupinama (pravila):
+    godine_2021_2022           makro F1 0.403, točnost 0.417 (n = 240)
+    godine_2023_2025           makro F1 0.343, točnost 0.386 (n = 394)
+    izvjesca_manje_od_10       makro F1 0.241, točnost 0.333 (n = 39)
+    izvjesca_10_i_vise         makro F1 0.375, točnost 0.402 (n = 595)
+    koliko je puta koje pravilo odlučilo: P1 tablica 4, P2 nije_vlastito 325, P3 upravljanje 68, P4 plan 66, P5 konkretno 69, P6 ostalo 102
+
+========================================================================
+SKUP: VAL (n = 116)
+  raspodjela oznaka: izvan 22, rizik 21, konkr 22, plan 5, opcen 46
+
+  VEĆINSKA KLASA: točnost 0.397, makro F1 0.114 (n = 116)
+    oznaka                 precizn.   odziv      F1     n
+    izvan_opsega              0.000   0.000   0.000    22
+    rizik_upravljanje         0.000   0.000   0.000    21
+    konkretna_primjena        0.000   0.000   0.000    22
+    plan                      0.000   0.000   0.000     5
+    opcenita_izjava           0.397   1.000   0.568    46
+
+  PRAVILA: točnost 0.500, makro F1 0.494 (n = 116)
+    oznaka                 precizn.   odziv      F1     n
+    izvan_opsega              0.321   0.818   0.462    22
+    rizik_upravljanje         0.818   0.429   0.562    21
+    konkretna_primjena        0.647   0.500   0.564    22
+    plan                      0.273   0.600   0.375     5
+    opcenita_izjava           0.809   0.370   0.507    46
+    matrica zabune (retci: točna oznaka, stupci: predviđena)
+                            izvan  rizik  konkr   plan  opcen
+    izvan_opsega               18      1      1      0      2
+    rizik_upravljanje           8      9      1      3      0
+    konkretna_primjena          8      0     11      2      1
+    plan                        1      0      0      3      1
+    opcenita_izjava            21      1      4      3     17
+    po skupinama (pravila):
+    godine_2021_2022           makro F1 0.463, točnost 0.517 (n = 29)
+    godine_2023_2025           makro F1 0.475, točnost 0.494 (n = 87)
+    izvjesca_manje_od_10       makro F1 0.200, točnost 0.400 (n = 10)
+    izvjesca_10_i_vise         makro F1 0.501, točnost 0.509 (n = 106)
+    koliko je puta koje pravilo odlučilo: P2 nije_vlastito 56, P3 upravljanje 11, P4 plan 11, P5 konkretno 17, P6 ostalo 21
+
+========================================================================
+SKUP: TEST (n = 250)
+  raspodjela oznaka: izvan 56, rizik 65, konkr 14, plan 10, opcen 105
+
+  VEĆINSKA KLASA: točnost 0.420, makro F1 0.118 (n = 250)
+    oznaka                 precizn.   odziv      F1     n
+    izvan_opsega              0.000   0.000   0.000    56
+    rizik_upravljanje         0.000   0.000   0.000    65
+    konkretna_primjena        0.000   0.000   0.000    14
+    plan                      0.000   0.000   0.000    10
+    opcenita_izjava           0.420   1.000   0.592   105
+
+  PRAVILA: točnost 0.408, makro F1 0.333 (n = 250)
+    oznaka                 precizn.   odziv      F1     n
+    izvan_opsega              0.368   0.821   0.508    56
+    rizik_upravljanje         0.551   0.415   0.474    65
+    konkretna_primjena        0.136   0.214   0.167    14
+    plan                      0.120   0.300   0.171    10
+    opcenita_izjava           0.793   0.219   0.343   105
+    matrica zabune (retci: točna oznaka, stupci: predviđena)
+                            izvan  rizik  konkr   plan  opcen
+    izvan_opsega               46      4      1      1      4
+    rizik_upravljanje          22     27      8      7      1
+    konkretna_primjena          8      1      3      1      1
+    plan                        5      0      2      3      0
+    opcenita_izjava            44     17      8     13     23
+    po skupinama (pravila):
+    godine_2021_2022           makro F1 0.315, točnost 0.424 (n = 33)
+    godine_2023_2025           makro F1 0.319, točnost 0.406 (n = 217)
+    izvjesca_manje_od_10       makro F1 0.333, točnost 0.500 (n = 4)
+    izvjesca_10_i_vise         makro F1 0.324, točnost 0.406 (n = 246)
+    koliko je puta koje pravilo odlučilo: P2 nije_vlastito 125, P3 upravljanje 49, P4 plan 25, P5 konkretno 22, P6 ostalo 29
+
+PRIMJERI POGREŠAKA PRAVILA NA VALIDACIJI (najčešćih 6 parova, prvi primjer po sentence_id)
+  točno opcenita_izjava -> pravila izvan_opsega: 21 puta. Npr. (ing_2021_ar_p0046_s024, P2 nije_vlastito)
+    "Corporate clients also benefit from gains in speed, transparency, security and efficiency created by technologies such as blockchain and artificial intelligence."
+  točno konkretna_primjena -> pravila izvan_opsega: 8 puta. Npr. (ing_2021_ar_p0045_s021, P2 nije_vlastito)
+    "Machine learning personalises the experience by matching (potential) buyers to advisors and mortgages for their needs, and providing property valuations."
+  točno rizik_upravljanje -> pravila izvan_opsega: 8 puta. Npr. (ing_2021_ar_p0025_s011, P2 nije_vlastito)
+    "There should always be solid ethical boundaries when developing AI to protect people against malicious or discriminatory use of algorithms."
+  točno opcenita_izjava -> pravila konkretna_primjena: 4 puta. Npr. (ing_2023_ar_p0030_s029, P5 konkretno)
+    "These experiments have shown there is value in incorporating GenAI into our processes."
+  točno opcenita_izjava -> pravila plan: 3 puta. Npr. (unicredit_2024_ar_p1046_s011, P4 plan)
+    "In 2024, the training initiatives dedicated to the entire Board concerned topics related to corporate governance, strategy, business, data protection and artificial intelligence, digital technology, cyber security, risk management including ESG matters and ..."
+  točno rizik_upravljanje -> pravila plan: 3 puta. Npr. (ing_2021_ar_p0041_s035, P4 plan)
+    "In 2021, we assessed upcoming legislation related to ethics and the use of artificial intelligence and determined actions to implement."
+
+Spremljeno: results/baselines.json i results/predikcije_osnovni_test.csv
