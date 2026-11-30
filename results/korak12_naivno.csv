@@ -1,0 +1,7 @@
+year,n_institucija,spearman_kandidati_indeks,spearman_kandidati_udio_rizik
+2021,14,0.289,0.345
+2022,16,-0.371,0.537
+2023,23,-0.054,0.589
+2024,27,0.113,0.301
+2025,29,-0.254,0.122
+sve godine (institucija x godina),109,-0.206,0.415

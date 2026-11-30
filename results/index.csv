@@ -1,0 +1,151 @@
+institution_id,name,sector,country,testna_grupa,year,n_kandidata,n_izvan_opsega,n_rizik_upravljanje,n_konkretna_primjena,n_plan,n_opcenita_izjava,nazivnik,indeks,n_u_opsegu,udio_rizik
+unicredit,UniCredit,banka,IT,ne,2021,3,0,0,2,0,1,3,,3,
+unicredit,UniCredit,banka,IT,ne,2022,11,0,0,7,2,2,11,0.6364,11,0.0
+unicredit,UniCredit,banka,IT,ne,2023,21,5,4,2,2,8,12,0.1667,16,0.25
+unicredit,UniCredit,banka,IT,ne,2024,53,4,17,12,0,20,32,0.375,49,0.3469
+unicredit,UniCredit,banka,IT,ne,2025,81,16,6,7,3,49,59,0.1186,65,0.0923
+intesa,Intesa Sanpaolo,banka,IT,ne,2021,18,1,5,4,2,6,12,0.3333,17,0.2941
+intesa,Intesa Sanpaolo,banka,IT,ne,2022,24,2,5,4,0,13,17,0.2353,22,0.2273
+intesa,Intesa Sanpaolo,banka,IT,ne,2023,62,7,13,6,2,34,42,0.1429,55,0.2364
+intesa,Intesa Sanpaolo,banka,IT,ne,2024,36,1,10,9,0,16,25,0.36,35,0.2857
+intesa,Intesa Sanpaolo,banka,IT,ne,2025,77,12,21,5,0,39,44,0.1136,65,0.3231
+santander,Banco Santander,banka,ES,ne,2021,39,12,4,7,4,12,23,0.3043,27,0.1481
+santander,Banco Santander,banka,ES,ne,2022,26,11,3,3,3,6,12,0.25,15,0.2
+santander,Banco Santander,banka,ES,ne,2023,38,8,10,5,3,12,20,0.25,30,0.3333
+santander,Banco Santander,banka,ES,ne,2024,65,13,13,8,4,27,39,0.2051,52,0.25
+santander,Banco Santander,banka,ES,ne,2025,136,21,25,5,7,78,90,0.0556,115,0.2174
+bbva,BBVA,banka,ES,da,2021,12,5,2,1,0,4,5,0.2,7,0.2857
+bbva,BBVA,banka,ES,da,2022,8,1,2,1,0,4,5,0.2,7,0.2857
+bbva,BBVA,banka,ES,da,2023,20,4,3,2,0,11,13,0.1538,16,0.1875
+bbva,BBVA,banka,ES,da,2024,27,2,4,2,1,18,21,0.0952,25,0.16
+bbva,BBVA,banka,ES,da,2025,82,18,13,2,5,44,51,0.0392,64,0.2031
+bnpparibas,BNP Paribas,banka,FR,da,2021,12,2,0,2,0,8,10,0.2,10,0.0
+bnpparibas,BNP Paribas,banka,FR,da,2022,12,1,0,1,2,8,11,0.0909,11,0.0
+bnpparibas,BNP Paribas,banka,FR,da,2023,15,4,0,2,0,9,11,0.1818,11,0.0
+bnpparibas,BNP Paribas,banka,FR,da,2024,27,8,5,3,0,11,14,0.2143,19,0.2632
+bnpparibas,BNP Paribas,banka,FR,da,2025,61,15,19,5,1,21,27,0.1852,46,0.413
+socgen,Société Générale,banka,FR,ne,2021,8,2,3,0,1,2,3,,6,0.5
+socgen,Société Générale,banka,FR,ne,2022,6,1,3,2,0,0,2,,5,0.6
+socgen,Société Générale,banka,FR,ne,2023,18,1,5,4,1,7,12,0.3333,17,0.2941
+socgen,Société Générale,banka,FR,ne,2024,24,7,7,2,1,7,10,0.2,17,0.4118
+socgen,Société Générale,banka,FR,ne,2025,39,10,11,4,1,13,18,0.2222,29,0.3793
+ing,ING Group,banka,NL,ne,2021,18,2,2,4,4,6,14,0.2857,16,0.125
+ing,ING Group,banka,NL,ne,2022,14,1,1,6,3,3,12,0.5,13,0.0769
+ing,ING Group,banka,NL,ne,2023,34,8,8,6,1,11,18,0.3333,26,0.3077
+ing,ING Group,banka,NL,ne,2024,64,10,14,6,6,28,40,0.15,54,0.2593
+ing,ING Group,banka,NL,ne,2025,69,16,20,9,4,20,33,0.2727,53,0.3774
+deutschebank,Deutsche Bank,banka,DE,ne,2021,8,3,0,0,1,4,5,0.0,5,0.0
+deutschebank,Deutsche Bank,banka,DE,ne,2022,19,4,1,2,2,10,14,0.1429,15,0.0667
+deutschebank,Deutsche Bank,banka,DE,ne,2023,34,9,7,2,2,14,18,0.1111,25,0.28
+deutschebank,Deutsche Bank,banka,DE,ne,2024,24,3,8,4,0,9,13,0.3077,21,0.381
+deutschebank,Deutsche Bank,banka,DE,ne,2025,65,9,18,5,2,31,38,0.1316,56,0.3214
+erste,Erste Group,banka,AT,ne,2021,1,0,0,1,0,0,1,,1,
+erste,Erste Group,banka,AT,ne,2022,2,1,0,1,0,0,1,,1,
+erste,Erste Group,banka,AT,ne,2023,7,2,0,1,1,3,5,0.2,5,0.0
+erste,Erste Group,banka,AT,ne,2024,21,2,0,1,2,16,19,0.0526,19,0.0
+erste,Erste Group,banka,AT,ne,2025,57,4,5,6,2,40,48,0.125,53,0.0943
+rbi,Raiffeisen Bank International,banka,AT,ne,2021,10,4,1,1,0,4,5,0.2,6,0.1667
+rbi,Raiffeisen Bank International,banka,AT,ne,2022,9,4,1,1,0,3,4,,5,0.2
+rbi,Raiffeisen Bank International,banka,AT,ne,2023,34,4,2,3,1,24,28,0.1071,30,0.0667
+rbi,Raiffeisen Bank International,banka,AT,ne,2024,56,5,14,6,0,31,37,0.1622,51,0.2745
+rbi,Raiffeisen Bank International,banka,AT,ne,2025,60,7,14,6,0,33,39,0.1538,53,0.2642
+kbc,KBC Group,banka,BE,ne,2021,35,5,7,3,0,20,23,0.1304,30,0.2333
+kbc,KBC Group,banka,BE,ne,2022,33,3,4,8,2,16,26,0.3077,30,0.1333
+kbc,KBC Group,banka,BE,ne,2023,42,4,8,10,2,18,30,0.3333,38,0.2105
+kbc,KBC Group,banka,BE,ne,2024,35,6,13,0,2,14,16,0.0,29,0.4483
+kbc,KBC Group,banka,BE,ne,2025,41,9,10,2,1,19,22,0.0909,32,0.3125
+nordea,Nordea,banka,FI,da,2021,2,2,0,0,0,0,0,,0,
+nordea,Nordea,banka,FI,da,2022,2,1,0,1,0,0,1,,1,
+nordea,Nordea,banka,FI,da,2023,14,3,1,1,0,9,10,0.1,11,0.0909
+nordea,Nordea,banka,FI,da,2024,19,5,2,2,1,9,12,0.1667,14,0.1429
+nordea,Nordea,banka,FI,da,2025,28,5,5,3,1,14,18,0.1667,23,0.2174
+danske,Danske Bank,banka,DK,ne,2021,1,0,0,1,0,0,1,,1,
+danske,Danske Bank,banka,DK,ne,2022,1,0,0,1,0,0,1,,1,
+danske,Danske Bank,banka,DK,ne,2023,1,1,0,0,0,0,0,,0,
+danske,Danske Bank,banka,DK,ne,2024,11,0,1,1,3,6,10,0.1,11,0.0909
+danske,Danske Bank,banka,DK,ne,2025,38,2,11,5,4,16,25,0.2,36,0.3056
+otp,OTP Bank,banka,HU,ne,2021,4,0,0,4,0,0,4,,4,
+otp,OTP Bank,banka,HU,ne,2022,3,0,0,3,0,0,3,,3,
+otp,OTP Bank,banka,HU,ne,2023,9,3,0,3,2,1,6,0.5,6,0.0
+otp,OTP Bank,banka,HU,ne,2024,5,3,0,1,0,1,2,,2,
+otp,OTP Bank,banka,HU,ne,2025,11,3,3,1,0,4,5,0.2,8,0.375
+nlb,NLB Group,banka,SI,ne,2021,2,2,0,0,0,0,0,,0,
+nlb,NLB Group,banka,SI,ne,2022,7,4,0,0,0,3,3,,3,
+nlb,NLB Group,banka,SI,ne,2023,7,3,0,0,0,4,4,,4,
+nlb,NLB Group,banka,SI,ne,2024,10,1,1,1,0,7,8,0.125,9,0.1111
+nlb,NLB Group,banka,SI,ne,2025,92,6,37,9,0,40,49,0.1837,86,0.4302
+allianz,Allianz,osiguratelj,DE,da,2021,18,3,9,3,0,3,6,0.5,15,0.6
+allianz,Allianz,osiguratelj,DE,da,2022,26,9,10,0,0,7,7,0.0,17,0.5882
+allianz,Allianz,osiguratelj,DE,da,2023,46,6,26,1,0,13,14,0.0714,40,0.65
+allianz,Allianz,osiguratelj,DE,da,2024,20,4,7,0,0,9,9,0.0,16,0.4375
+allianz,Allianz,osiguratelj,DE,da,2025,33,6,14,0,1,12,13,0.0,27,0.5185
+axa,AXA,osiguratelj,FR,da,2021,14,1,9,0,2,2,4,,13,0.6923
+axa,AXA,osiguratelj,FR,da,2022,13,2,9,1,0,1,2,,11,0.8182
+axa,AXA,osiguratelj,FR,da,2023,64,16,25,8,0,15,23,0.3478,48,0.5208
+axa,AXA,osiguratelj,FR,da,2024,69,8,29,2,2,28,32,0.0625,61,0.4754
+axa,AXA,osiguratelj,FR,da,2025,124,19,58,5,1,41,47,0.1064,105,0.5524
+generali,Generali,osiguratelj,IT,ne,2021,14,3,1,4,1,5,10,0.4,11,0.0909
+generali,Generali,osiguratelj,IT,ne,2022,27,3,3,2,1,18,21,0.0952,24,0.125
+generali,Generali,osiguratelj,IT,ne,2023,19,4,1,3,0,11,14,0.2143,15,0.0667
+generali,Generali,osiguratelj,IT,ne,2024,26,5,4,0,0,17,17,0.0,21,0.1905
+generali,Generali,osiguratelj,IT,ne,2025,52,8,13,0,2,29,31,0.0,44,0.2955
+munichre,Munich Re,osiguratelj,DE,ne,2021,47,11,25,1,0,10,11,0.0909,36,0.6944
+munichre,Munich Re,osiguratelj,DE,ne,2022,51,13,26,2,0,10,12,0.1667,38,0.6842
+munichre,Munich Re,osiguratelj,DE,ne,2023,51,9,24,0,0,18,18,0.0,42,0.5714
+munichre,Munich Re,osiguratelj,DE,ne,2024,19,3,1,1,0,14,15,0.0667,16,0.0625
+munichre,Munich Re,osiguratelj,DE,ne,2025,21,7,2,1,0,11,12,0.0833,14,0.1429
+talanx,Talanx,osiguratelj,DE,ne,2021,10,6,0,1,0,3,4,,4,
+talanx,Talanx,osiguratelj,DE,ne,2022,8,7,0,1,0,0,1,,1,
+talanx,Talanx,osiguratelj,DE,ne,2023,12,7,2,2,0,1,3,,5,0.4
+talanx,Talanx,osiguratelj,DE,ne,2024,18,7,4,2,0,5,7,0.2857,11,0.3636
+talanx,Talanx,osiguratelj,DE,ne,2025,30,13,4,2,0,11,13,0.1538,17,0.2353
+nngroup,NN Group,osiguratelj,NL,ne,2021,20,1,7,3,0,9,12,0.25,19,0.3684
+nngroup,NN Group,osiguratelj,NL,ne,2022,23,4,7,5,1,6,12,0.4167,19,0.3684
+nngroup,NN Group,osiguratelj,NL,ne,2023,48,5,14,9,0,20,29,0.3103,43,0.3256
+nngroup,NN Group,osiguratelj,NL,ne,2024,83,16,24,9,6,28,43,0.2093,67,0.3582
+nngroup,NN Group,osiguratelj,NL,ne,2025,66,10,14,9,1,32,42,0.2143,56,0.25
+asr,ASR Nederland,osiguratelj,NL,da,2021,5,2,2,1,0,0,1,,3,
+asr,ASR Nederland,osiguratelj,NL,da,2022,4,2,1,0,0,1,1,,2,
+asr,ASR Nederland,osiguratelj,NL,da,2023,16,7,8,1,0,0,1,,9,0.8889
+asr,ASR Nederland,osiguratelj,NL,da,2024,66,16,19,5,1,25,31,0.1613,50,0.38
+asr,ASR Nederland,osiguratelj,NL,da,2025,102,18,23,11,7,43,61,0.1803,84,0.2738
+ageas,Ageas,osiguratelj,BE,ne,2021,20,6,4,10,0,0,10,1.0,14,0.2857
+ageas,Ageas,osiguratelj,BE,ne,2022,14,6,0,3,1,4,8,0.375,8,0.0
+ageas,Ageas,osiguratelj,BE,ne,2023,27,11,1,4,2,9,15,0.2667,16,0.0625
+ageas,Ageas,osiguratelj,BE,ne,2024,35,11,4,4,1,15,20,0.2,24,0.1667
+ageas,Ageas,osiguratelj,BE,ne,2025,48,12,10,5,2,19,26,0.1923,36,0.2778
+mapfre,MAPFRE,osiguratelj,ES,ne,2021,3,0,0,3,0,0,3,,3,
+mapfre,MAPFRE,osiguratelj,ES,ne,2022,1,0,0,1,0,0,1,,1,
+mapfre,MAPFRE,osiguratelj,ES,ne,2023,31,9,5,2,2,13,17,0.1176,22,0.2273
+mapfre,MAPFRE,osiguratelj,ES,ne,2024,58,10,27,10,3,8,21,0.4762,48,0.5625
+mapfre,MAPFRE,osiguratelj,ES,ne,2025,49,4,21,8,3,13,24,0.3333,45,0.4667
+vig,Vienna Insurance Group,osiguratelj,AT,ne,2021,1,0,0,1,0,0,1,,1,
+vig,Vienna Insurance Group,osiguratelj,AT,ne,2022,5,0,0,5,0,0,5,1.0,5,0.0
+vig,Vienna Insurance Group,osiguratelj,AT,ne,2023,3,1,0,1,0,1,2,,2,
+vig,Vienna Insurance Group,osiguratelj,AT,ne,2024,1,1,0,0,0,0,0,,0,
+vig,Vienna Insurance Group,osiguratelj,AT,ne,2025,38,5,25,0,0,8,8,0.0,33,0.7576
+uniqa,UNIQA Insurance Group,osiguratelj,AT,ne,2021,2,1,0,1,0,0,1,,1,
+uniqa,UNIQA Insurance Group,osiguratelj,AT,ne,2022,2,1,0,1,0,0,1,,1,
+uniqa,UNIQA Insurance Group,osiguratelj,AT,ne,2023,8,0,2,2,2,2,6,0.3333,8,0.25
+uniqa,UNIQA Insurance Group,osiguratelj,AT,ne,2024,22,7,5,4,0,6,10,0.4,15,0.3333
+uniqa,UNIQA Insurance Group,osiguratelj,AT,ne,2025,29,7,3,5,1,13,19,0.2632,22,0.1364
+sampo,Sampo,osiguratelj,FI,ne,2021,2,1,1,0,0,0,0,,1,
+sampo,Sampo,osiguratelj,FI,ne,2022,2,1,0,0,1,0,1,,1,
+sampo,Sampo,osiguratelj,FI,ne,2023,6,1,1,2,0,2,4,,5,0.2
+sampo,Sampo,osiguratelj,FI,ne,2024,6,1,4,0,0,1,1,,5,0.8
+sampo,Sampo,osiguratelj,FI,ne,2025,10,2,4,0,0,4,4,,8,0.5
+pzu,PZU,osiguratelj,PL,ne,2021,61,9,2,24,8,18,50,0.48,52,0.0385
+pzu,PZU,osiguratelj,PL,ne,2022,75,6,1,37,5,26,68,0.5441,69,0.0145
+pzu,PZU,osiguratelj,PL,ne,2023,75,12,6,25,9,23,57,0.4386,63,0.0952
+pzu,PZU,osiguratelj,PL,ne,2024,51,9,7,9,4,22,35,0.2571,42,0.1667
+pzu,PZU,osiguratelj,PL,ne,2025,76,19,12,11,4,30,45,0.2444,57,0.2105
+triglav,Zavarovalnica Triglav,osiguratelj,SI,ne,2021,4,1,0,3,0,0,3,,3,
+triglav,Zavarovalnica Triglav,osiguratelj,SI,ne,2022,8,1,0,5,0,2,7,0.7143,7,0.0
+triglav,Zavarovalnica Triglav,osiguratelj,SI,ne,2023,22,4,1,7,2,8,17,0.4118,18,0.0556
+triglav,Zavarovalnica Triglav,osiguratelj,SI,ne,2024,29,4,1,11,0,13,24,0.4583,25,0.04
+triglav,Zavarovalnica Triglav,osiguratelj,SI,ne,2025,21,4,4,4,2,7,13,0.3077,17,0.2353
+tryg,Tryg,osiguratelj,DK,ne,2021,1,0,0,0,0,1,1,,1,
+tryg,Tryg,osiguratelj,DK,ne,2022,2,1,0,0,0,1,1,,1,
+tryg,Tryg,osiguratelj,DK,ne,2023,1,1,0,0,0,0,0,,0,
+tryg,Tryg,osiguratelj,DK,ne,2024,19,1,12,5,0,1,6,0.8333,18,0.6667
+tryg,Tryg,osiguratelj,DK,ne,2025,12,2,0,5,0,5,10,0.5,10,0.0

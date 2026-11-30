@@ -1,0 +1,31 @@
+pristup,skupina,n,makro_f1_5,makro_f1_5_sd,tocnost,makro_f1_4,makro_f1_4_sd
+većinska klasa,svi,250,0.1183,,0.42,0.1575,
+većinska klasa,2021-2022,33,0.0615,,0.1818,0.0976,
+većinska klasa,2023-2025,217,0.1253,,0.4562,0.1651,
+većinska klasa,izvješća < 10,4,0.1333,,0.5,0.2143,
+većinska klasa,izvješća >= 10,246,0.1181,,0.4187,0.1564,
+pravila v1,svi,250,0.3327,,0.408,0.4025,
+pravila v1,2021-2022,33,0.3146,,0.4242,0.3171,
+pravila v1,2023-2025,217,0.3193,,0.4055,0.4101,
+pravila v1,izvješća < 10,4,0.3333,,0.5,0.2917,
+pravila v1,izvješća >= 10,246,0.324,,0.4065,0.4027,
+distilroberta_recenica,svi,250,0.5829,0.0309,0.7093,0.6636,0.0184
+distilroberta_recenica,2021-2022,33,0.6923,0.139,0.7677,0.8304,0.0215
+distilroberta_recenica,2023-2025,217,0.5615,0.0175,0.7005,0.6402,0.0219
+distilroberta_recenica,izvješća < 10,4,0.3778,0.1347,0.5833,0.45,0.0
+distilroberta_recenica,izvješća >= 10,246,0.5815,0.0237,0.7114,0.6633,0.0187
+finbert_recenica (konačni),svi,250,0.577,0.0262,0.6907,0.6836,0.0235
+finbert_recenica (konačni),2021-2022,33,0.5678,0.0433,0.6869,0.7358,0.0915
+finbert_recenica (konačni),2023-2025,217,0.5754,0.0322,0.6912,0.6741,0.0333
+finbert_recenica (konačni),izvješća < 10,4,0.3111,0.0192,0.5,0.425,0.0433
+finbert_recenica (konačni),izvješća >= 10,246,0.5809,0.0278,0.6938,0.685,0.0269
+finbert_prozor,svi,250,0.5544,0.0431,0.664,0.6553,0.054
+finbert_prozor,2021-2022,33,0.5103,0.0611,0.5657,0.6782,0.0759
+finbert_prozor,2023-2025,217,0.5613,0.0541,0.679,0.6544,0.0608
+finbert_prozor,izvješća < 10,4,0.3,0.0,0.5,0.45,0.0
+finbert_prozor,izvješća >= 10,246,0.5568,0.0448,0.6667,0.6543,0.0545
+"LLM Sonnet 5.5 (b, glasanje)",svi,250,0.8253,,0.9,0.9029,
+"LLM Sonnet 5.5 (b, glasanje)",2021-2022,33,0.698,,0.8485,0.9186,
+"LLM Sonnet 5.5 (b, glasanje)",2023-2025,217,0.8399,,0.9078,0.8982,
+"LLM Sonnet 5.5 (b, glasanje)",izvješća < 10,4,0.36,,0.75,0.5,
+"LLM Sonnet 5.5 (b, glasanje)",izvješća >= 10,246,0.8332,,0.9024,0.9021,

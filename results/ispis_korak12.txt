@@ -1,0 +1,192 @@
+Učitano: sentences.csv 4265, predikcije_svi 4265, test: korak10 250, korak11 250, osnovni 250
+
+========================================================================
+0. PROVJERA PREMA MJERENJU NA TESTU
+========================================================================
+  testne oznake iste u sentences.csv i u sve tri datoteke predviđanja: da
+  glasanje finbert_recenica u predikcije_svi = glasanje u mjerenju: 250 od 250
+  distilroberta_recenica prosjek sjemena izračunato 0.5829, zapisano 0.5829  u redu
+  distilroberta_recenica glasanje      izračunato 0.5719, zapisano 0.5719  u redu
+  finbert_recenica prosjek sjemena     izračunato 0.5770, zapisano 0.5770  u redu
+  finbert_recenica glasanje            izračunato 0.5703, zapisano 0.5703  u redu
+  finbert_prozor prosjek sjemena       izračunato 0.5544, zapisano 0.5544  u redu
+  finbert_prozor glasanje              izračunato 0.6066, zapisano 0.6066  u redu
+  LLM b glasanje                       izračunato 0.8253, zapisano 0.8253  u redu
+  pravila v1                           izračunato 0.3327, zapisano 0.3327  u redu
+  većinska klasa                       izračunato 0.1183, zapisano 0.1183  u redu
+
+========================================================================
+1. REZULTATI NA TESTU PO SKUPINAMA (5 klasa, glavni rezultat)
+========================================================================
+  makro F1 (transformeri: prosjek 3 sjemena); n = broj testnih rečenica u skupini
+  pristup                                   svi      2021-2022      2023-2025  izvješća < 10 izvješća >= 10
+  n                                         250             33            217              4            246
+  većinska klasa                          0.118          0.061          0.125          0.133          0.118
+  pravila v1                              0.333          0.315          0.319          0.333          0.324
+  distilroberta_recenica                  0.583          0.692          0.561          0.378          0.582
+  finbert_recenica (konačni)              0.577          0.568          0.575          0.311          0.581
+  finbert_prozor                          0.554          0.510          0.561          0.300          0.557
+  LLM Sonnet 5.5 (b, glasanje)            0.825          0.698          0.840          0.360          0.833
+  Napomena: izvješća < 10 imaju samo 4 testnih rečenica; premalo za zaključak.
+
+========================================================================
+2. DODATNA ANALIZA SA 4 KLASE (plan + opcenita_izjava), odlučena nakon testa
+========================================================================
+  pristup                          5 klasa   4 klase   razlika
+  većinska klasa                     0.118     0.158    +0.039
+  pravila v1                         0.333     0.403    +0.070
+  distilroberta_recenica             0.583     0.664    +0.081
+  finbert_recenica (konačni)         0.577     0.684    +0.107
+  finbert_prozor                     0.554     0.655    +0.101
+  LLM Sonnet 5.5 (b, glasanje)       0.825     0.903    +0.078
+  F1 po klasi, 4 klase, finbert_recenica (konačni): izvan 0.621, rizik 0.740, konkr 0.619, opcen 0.754 (n 56, 65, 14, 115)
+  F1 po klasi, 4 klase, LLM Sonnet 5.5 (b, glasanje): izvan 0.935, rizik 0.892, konkr 0.846, opcen 0.939 (n 56, 65, 14, 115)
+  Indeks konkretnosti ne ovisi o spajanju: plan i opcenita_izjava oba su u nazivniku.
+
+========================================================================
+3. INDEKS KONKRETNOSTI PO INSTITUCIJI I GODINI (finbert_recenica, glasanje)
+========================================================================
+  glasanje na svih kandidatima: izvan 796, rizik 1020, konkr 563, plan 172, opcen 1714
+  results/index.csv: 150 kombinacija institucija x godina, indeks izračunat za 109 (nazivnik barem 5), bez indeksa 41
+  bez indeksa po godinama: 2021 16, 2022 14, 2023 7, 2024 3, 2025 1
+
+  Indeks (udio konkretnih među izjavama o vlastitom AI-ju, bez rizika); '.' = manje od 5 rečenica u nazivniku; u zagradi nazivnik 2025.
+  institucija                        2021   2022   2023   2024   2025
+  BBVA                               0.20   0.20   0.15   0.10   0.04   (51)
+  BNP Paribas                        0.20   0.09   0.18   0.21   0.19   (27)
+  Banco Santander                    0.30   0.25   0.25   0.21   0.06   (90)
+  Danske Bank                           .      .      .   0.10   0.20   (25)
+  Deutsche Bank                      0.00   0.14   0.11   0.31   0.13   (38)
+  Erste Group                           .      .   0.20   0.05   0.12   (48)
+  ING Group                          0.29   0.50   0.33   0.15   0.27   (33)
+  Intesa Sanpaolo                    0.33   0.24   0.14   0.36   0.11   (44)
+  KBC Group                          0.13   0.31   0.33   0.00   0.09   (22)
+  NLB Group                             .      .      .   0.12   0.18   (49)
+  Nordea                                .      .   0.10   0.17   0.17   (18)
+  OTP Bank                              .      .   0.50      .   0.20   (5)
+  Raiffeisen Bank International      0.20      .   0.11   0.16   0.15   (39)
+  Société Générale                      .      .   0.33   0.20   0.22   (18)
+  UniCredit                             .   0.64   0.17   0.38   0.12   (59)
+  ASR Nederland                         .      .      .   0.16   0.18   (61)
+  AXA                                   .      .   0.35   0.06   0.11   (47)
+  Ageas                              1.00   0.38   0.27   0.20   0.19   (26)
+  Allianz                            0.50   0.00   0.07   0.00   0.00   (13)
+  Generali                           0.40   0.10   0.21   0.00   0.00   (31)
+  MAPFRE                                .      .   0.12   0.48   0.33   (24)
+  Munich Re                          0.09   0.17   0.00   0.07   0.08   (12)
+  NN Group                           0.25   0.42   0.31   0.21   0.21   (42)
+  PZU                                0.48   0.54   0.44   0.26   0.24   (45)
+  Sampo                                 .      .      .      .      .   (4)
+  Talanx                                .      .      .   0.29   0.15   (13)
+  Tryg                                  .      .      .   0.83   0.50   (10)
+  UNIQA Insurance Group                 .      .   0.33   0.40   0.26   (19)
+  Vienna Insurance Group                .   1.00      .      .   0.00   (8)
+  Zavarovalnica Triglav                 .   0.71   0.41   0.46   0.31   (13)
+
+  Po sektoru i godini (sve rečenice sektora zajedno; medijan = srednja institucija):
+  sektor       godina  kandid. nazivnik  indeks  medijan ud. rizik   ručno: upr. da / rizik
+  banka          2021      173      109   0.275    0.200     0.180             3 / 9   (33 %)
+  banka          2022      177      123   0.333    0.243     0.140             4 / 6   (67 %)
+  banka          2023      356      229   0.205    0.182     0.210             1 / 14  (7 %)
+  banka          2024      477      298   0.195    0.164     0.268             6 / 14  (43 %)
+  banka          2025      937      566   0.131    0.154     0.278            15 / 33  (45 %)
+  osiguratelj    2021      222      117   0.470    0.440     0.339             9 / 14  (64 %)
+  osiguratelj    2022      261      148   0.426    0.396     0.278            13 / 21  (62 %)
+  osiguratelj    2023      429      220   0.304    0.288     0.345            13 / 22  (59 %)
+  osiguratelj    2024      522      271   0.229    0.209     0.353            14 / 30  (47 %)
+  osiguratelj    2025      711      368   0.179    0.186     0.360            14 / 33  (42 %)
+  Ručno ukupno: upravljanje_konkretno = da u 92 od 196 rečenica rizik_upravljanje (47 %).
+    banka: 29 od 76 (38 %)
+    osiguratelj: 63 od 120 (52 %)
+
+========================================================================
+4. RUČNI INDEKS I INDEKS MODELA ZA TESTNE GRUPE (sve godine zajedno)
+========================================================================
+  institucija            ručno (n)   model, iste (n)    model, svi kand. (n)
+  BBVA                0.069 ( 29)      0.069 ( 29)          0.084 (  95)
+  BNP Paribas         0.095 ( 21)      0.143 ( 21)          0.178 (  73)
+  Nordea              0.429 (  7)      0.167 (  6)          0.171 (  41)
+  ASR Nederland       0.125 ( 32)      0.136 ( 22)          0.190 (  95)
+  AXA                 0.094 ( 32)      0.174 ( 23)          0.148 ( 108)
+  Allianz             0.000 (  8)      0.000 ( 13)          0.082 (  49)
+  svih 6 grupa        0.108 (129)      0.114 (114)          0.143 ( 461)
+  Za usporedbu, LLM na istim testnim rečenicama: indeks 0.096 (nazivnik 125), ručno 0.109 (129).
+  Nazivnik: ručno 129, model 114, u oba 98.
+
+========================================================================
+5. NAIVNO BROJANJE: POREDAK PO BROJU KANDIDATA I PO INDEKSU
+========================================================================
+  Spearmanova korelacija poretka (1 = isti poredak, 0 = nepovezano, -1 = obrnut):
+    2021                                 n =  14: broj kandidata i indeks +0.289; broj kandidata i udio rizika +0.345
+    2022                                 n =  16: broj kandidata i indeks -0.371; broj kandidata i udio rizika +0.537
+    2023                                 n =  23: broj kandidata i indeks -0.054; broj kandidata i udio rizika +0.589
+    2024                                 n =  27: broj kandidata i indeks +0.113; broj kandidata i udio rizika +0.301
+    2025                                 n =  29: broj kandidata i indeks -0.254; broj kandidata i udio rizika +0.122
+    sve godine (institucija x godina)    n = 109: broj kandidata i indeks -0.206; broj kandidata i udio rizika +0.415
+
+  Poredak 2025. (29 institucija s indeksom):
+  institucija                      kandidata  mjesto  indeks  mjesto
+  Banco Santander                        136       1   0.056      25
+  AXA                                    124       2   0.106      22
+  ASR Nederland                          102       3   0.180      14
+  NLB Group                               92       4   0.184      13
+  BBVA                                    82       5   0.039      26
+  UniCredit                               81       6   0.119      20
+  Intesa Sanpaolo                         77       7   0.114      21
+  PZU                                     76       8   0.244       6
+  ING Group                               69       9   0.273       4
+  NN Group                                66      10   0.214       8
+  Deutsche Bank                           65      11   0.132      18
+  BNP Paribas                             61      12   0.185      12
+  Raiffeisen Bank International           60      13   0.154      16
+  Erste Group                             57      14   0.125      19
+  Generali                                52      15   0.000      27
+  MAPFRE                                  49      16   0.333       2
+  Ageas                                   48      17   0.192      11
+  KBC Group                               41      18   0.091      23
+  Société Générale                        39      19   0.222       7
+  Danske Bank                             38      20   0.200       9
+  Vienna Insurance Group                  38      20   0.000      27
+  Allianz                                 33      22   0.000      27
+  Talanx                                  30      23   0.154      16
+  UNIQA Insurance Group                   29      24   0.263       5
+  Nordea                                  28      25   0.167      15
+  Munich Re                               21      26   0.083      24
+  Zavarovalnica Triglav                   21      26   0.308       3
+  Tryg                                    12      28   0.500       1
+  OTP Bank                                11      29   0.200       9
+
+========================================================================
+6. SLIKE
+========================================================================
+  Grafički prikaz 1.: results/figures/makro_f1_pristupi.png
+  Grafički prikaz 2.: results/figures/test_rucno_vs_model.png
+  Grafički prikaz 3.: results/figures/sastav_izjava_godina.png
+  Grafički prikaz 4.: results/figures/indeks_sektor_godina.png
+  Grafički prikaz 5.: results/figures/indeks_institucija_godina.png
+  Grafički prikaz 6.: results/figures/naivno_vs_indeks_2025.png
+
+========================================================================
+7. IZBOR 20 POGREŠAKA (finbert_recenica, glasanje, test)
+========================================================================
+  pogrešaka ukupno: 80 od 250
+    opcen -> rizik    19 pogrešaka, u izboru 5
+    izvan -> rizik    13 pogrešaka, u izboru 3
+    izvan -> opcen    10 pogrešaka, u izboru 3
+    opcen -> izvan    10 pogrešaka, u izboru 3
+    plan -> opcen      6 pogrešaka, u izboru 2
+    rizik -> izvan     4 pogrešaka, u izboru 1
+    rizik -> opcen     4 pogrešaka, u izboru 1
+    izvan -> plan      2 pogrešaka, u izboru 1
+    konkr -> opcen     2 pogrešaka, u izboru 1
+    konkr -> plan      2 pogrešaka, u izboru 0
+    opcen -> konkr     2 pogrešaka, u izboru 0
+    opcen -> plan      2 pogrešaka, u izboru 0
+    plan -> konkr      2 pogrešaka, u izboru 0
+    konkr -> izvan     1 pogrešaka, u izboru 0
+    plan -> rizik      1 pogrešaka, u izboru 0
+  results/korak12_pogreske_20.csv: 20 rečenica; LLM je točan u 15 od njih, distilroberta u 9
+
+Spremljeno: results/index.csv, results/index_sektor_godina.csv, results/korak12_rezultati_skupine.csv,
+  results/korak12_test_indeks.csv, results/korak12_naivno.csv, results/korak12_poredak_2025.csv,
+  results/korak12_pogreske_20.csv, results/korak12.json i 6 slika u results/figures/
