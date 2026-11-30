@@ -1,45 +1,335 @@
 # Koliko su konkretne izjave o umjetnoj inteligenciji u godišnjim izvješćima europskih banaka i osiguratelja
 
 Završni projekt iz obrade prirodnog jezika (NLP), program "Stručnjak za AI", AI centar Lipik.
-Autorica: Viktoria Čavka
+Autorica: Viktoria Čavka. Obrana: 5. 12. 2026.
+
+## Sažetak
+
+Klasifikator razvrstava rečenice o umjetnoj inteligenciji (AI) iz godišnjih izvješća i izvješća o održivosti 30 europskih banaka i osiguratelja (2021. do 2025.) u pet vrsta, od izjava izvan opsega do konkretne primjene. Ručno je označeno 1.000 rečenica; testni skup od 250 rečenica čini 6 vlasničkih grupa koje nijedan model nije vidio, a označila ga je isključivo autorica, ručno. Uspoređena su tri pristupa: pravila s ključnim riječima (makro F1 na testu 0,333), dotrenirani transformer (FinBERT 0,577, DistilRoBERTa 0,583) i veliki jezični model bez treniranja (Claude Sonnet 5.5, 0,825). Iz predviđanja FinBERT-a na svih 4.265 rečenica kandidata izračunat je indeks konkretnosti po instituciji i godini. Broj AI rečenica od 2021. do 2025. raste oko četiri puta, a indeks konkretnosti pada u oba sektora. Broj spominjanja AI-ja ne prati konkretnost (Spearman za sve godine -0,21).
 
 ## Problem
 
 Dosadašnja istraživanja uglavnom broje koliko puta institucija spominje umjetnu inteligenciju (AI). Banka koja 40 puta napiše "pratimo razvoj AI-ja" tada izgleda naprednije od banke koja jednom napiše "chatbot rješava trećinu upita". Ovaj projekt razvrstava rečenice o AI-ju iz godišnjih izvješća po tome koliko su konkretne.
 
-Projekt mjeri samo konkretnost izjava. Ne mjeri stvarna ulaganja u AI i ne tvrdi da neka institucija pretjeruje ("AI washing").
+Projekt mjeri samo konkretnost izjava. Ne mjeri stvarna ulaganja u AI ni stvarnu primjenu i ne tvrdi da neka institucija pretjeruje ("AI washing").
+
+Rezultati projekta: (1) ručno označeni skup rečenica i kodni list, (2) istrenirani model, (3) tablica institucija x godina s indeksom konkretnosti, (4) demo aplikacija.
 
 ## Podaci
 
-*(popunjava se u koracima 2 do 4)*
+### Izvor
+
+- **Institucije** (`data/institutions.csv`): 30 samostalnih vlasničkih grupa iz EU-a, 15 banaka i 15 osiguratelja. Samo EU zbog zajedničkog pravila o izvještavanju o održivosti (CSRD). Popis i razlozi izbora su u dnevniku odluka.
+- **Dokumenti** (`data/reports.csv`): javna godišnja izvješća na engleskom za 2021. do 2025., ukupno 150 izvješća (institucija i godina) i 197 dokumenata (150 godišnjih izvješća i 47 zasebnih izvješća o održivosti). Od 2024. izvještaj o održivosti (CSRD) nalazi se unutar godišnjeg izvješća, pa se za 2021. do 2023. uzima i zasebno nefinancijsko izvješće iste institucije, ako postoji. Tako rast broja rečenica ne dolazi od promjene oblika dokumenta.
+- **PDF-ovi nisu u repozitoriju.** Poveznica na svaki dokument je u stupcu `url` u `data/reports.csv`, a poveznice na arhive izvješća u `data/README.md`. Četiri dokumenta nisu sa stranice institucije (dnevnik odluka, 23. 11.).
+
+### Priprema
+
+1. **Izdvajanje rečenica** (`src/extract.py`, PyMuPDF): tekst po stranicama i blokovima, spajanje prelomljenih odlomaka, vlastito dijeljenje na rečenice (verzija v3), odbacivanje odlomaka kraćih od 6 riječi. Uz svaku rečenicu spremaju se stranica, prethodna i sljedeća rečenica iz istog dokumenta. Potpuno isti duplikati brišu se unutar institucije i godine.
+2. **Rečenice kandidati**: rečenica je kandidat ako sadrži barem jedan izraz s popisa (ključne riječi v2), npr. "artificial intelligence", "AI", "GenAI", "machine learning", "generative", "LLM", "chatbot", "virtual assistant", "ChatGPT", "Copilot". "AI" u retku pisanom samo velikim slovima ne računa se bez drugog izraza (talijanski pravni izrazi "AI SENSI"); odbačeni pogoci su u `data/rejected_hits.csv`.
+3. **Dva MAPFRE-ova dokumenta** (2022 sr i 2023 ar) imala su pokvareno kodiranje znakova, pa je tekst očitan OCR-om (`ocrmypdf --force-ocr -l eng`).
+4. **Rezultat**: 4.265 kandidata u 150 izvješća (prosjek 28,4). Po godinama 395 (2021.), 438 (2022.), 785 (2023.), 999 (2024.) i 1.648 (2025.).
+
+Proba na 15 izvješća prije svega ostalog potvrdila je brojke iz studije izvedivosti (UniCredit 2025: 81, naše 81; Erste Group 2025: 60, naše 57) i pokazala da popis riječi propušta oko 2 od 100 rečenica s konkretnom primjenom (dnevnik odluka, 18. 11.).
+
+### Oznake (ručno označeni podaci)
+
+Kodni list je u `docs/codebook.md` (verzija 2.2, s primjerima, graničnim slučajevima i tablicom prijelaza na sheme Bothre i Barbierija i sur.). Model uči samo oznaku **vrsta**. Pravila se primjenjuju redom, prvo koje vrijedi određuje oznaku:
+
+| Oznaka | Kada | Primjer (ilustrativan) |
+|---|---|---|
+| `izvan_opsega` | ne govori o AI-ju u samoj instituciji (trendovi, propisi, AI kod klijenata, tablice) | "AI is transforming the financial industry." |
+| `rizik_upravljanje` | rizik koji AI donosi instituciji ili pravila, tijela i politike za nadzor AI-ja, bez opisa primjene | "We adopted an AI governance policy aligned with the AI Act." |
+| `konkretna_primjena` | AI se već koristi i navodi se što sustav radi, mjerljiv podatak ili naziv sustava | "Our virtual assistant handled 1.2 million customer conversations." |
+| `plan` | imenovana primjena u budućnosti, pilotu, testiranju ili razvoju | "In 2026 we will pilot a GenAI assistant for call-centre agents." |
+| `opcenita_izjava` | sve ostalo o vlastitom AI-ju | "We continue to invest in AI to improve customer experience." |
+
+Oznake **područje** (poslovna funkcija) i **upravljanje_konkretno** (da ili ne, samo za `rizik_upravljanje`) upisane su ručno i prikazuju se samo opisno; model ih ne uči.
+
+**Tko je označio što:**
+
+- **Testni skup (250 rečenica) označila je isključivo autorica, ručno**, bez prijedloga asistenta ili LLM-a, prije nego što ga je vidio ijedan model.
+- **Trening i validacija (750 rečenica)**: prijedloge oznaka za 630 rečenica dao je AI asistent (Claude Opus 5.5, Anthropic) po kodnom listu, a autorica ih je sve pregledala i promijenila 27 oznaka vrsta (4,3 %). Ostalih 120 rečenica autorica je označila u probi označavanja i usklađivala s kodnim listom uz prijedloge asistenta. Prijedlozi su spremljeni (`data/oznacavanje/korak7_prijedlozi_asistenta.csv`).
+- **Dosljednost**: autorica je 150 testnih rečenica ponovno označila 4 dana nakon prvog označavanja, bez uvida u prve oznake. Cohenov kappa 0,823 (95 % bootstrap interval 0,745 do 0,897), iste oznake u 131 od 150. To je dosljednost jedne označivačice, ne slaganje dvaju označivača.
+
+### Podjela skupova
+
+Podjela ide po vlasničkim grupama, jer se iste rečenice ponavljaju iz godine u godinu. Model se tako mjeri na institucijama koje nije vidio.
+
+| Skup | Grupe | Rečenica | izvan | rizik | konkr | plan | opcen |
+|---|---|---|---|---|---|---|---|
+| trening | 20 grupa | 634 | 120 | 110 | 120 | 28 | 256 |
+| validacija | ING Group, UniCredit, Talanx, Zavarovalnica Triglav | 116 | 22 | 21 | 22 | 5 | 46 |
+| test | Nordea, BNP Paribas, BBVA, ASR Nederland, AXA, Allianz | 250 | 56 | 65 | 14 | 10 | 105 |
+
+Testne grupe izvučene su nasumično (sjeme 42) prije ikakvog označavanja. Testni uzorak je slučajan i razmjeran po godinama (961 kandidat testnih grupa). Za trening su rane godine (2021. i 2022.) imale dvostruku težinu, s najviše 30 označenih rečenica po izvješću.
+
+### Datoteke
+
+| Datoteka | Sadržaj |
+|---|---|
+| `data/institutions.csv` | 30 institucija: sektor, država, vlasnička grupa, uvrštenje |
+| `data/reports.csv` | 197 dokumenata: poveznica, broj stranica, broj rečenica i kandidata, `has_sustainability` |
+| `data/sentences.csv` | 4.265 kandidata s kontekstom i stranicom; 1.000 s oznakama (`split` = train, val ili test), `label_vrsta_pass2` za ponovno označavanje |
+| `data/rejected_hits.csv` | odbačeni pogoci ključnih riječi |
+| `data/group_split.csv` | testne grupe |
+| `data/oznacavanje/` | tablice za označavanje i prijedlozi asistenta (koraci 5 do 8) |
+| `data/korak10_*.csv` | izvozi za Google Colab (trening i validacija, test, svi kandidati) |
+| `docs/codebook.md` | kodni list v2.2 |
+
+Rečenice u `data/sentences.csv` doslovni su izvaci iz javno objavljenih izvješća; prava na tekst pripadaju institucijama, a ovdje se koriste za istraživanje. Oznake su vlastite.
 
 ## Pristup i modeli
 
-*(popunjava se u koracima 9 do 11)*
+Glavna metrika je **makro F1**: F1 se izračuna za svaku od pet klasa i uzme prosjek. Rijetke klase (`plan`, `konkretna_primjena`) tako vrijede jednako kao česte. Sve postavke i izbori modela određeni su na treningu i validaciji; test je izmjeren jednom, 29. 11. 2026.
+
+**Pristup A, osnovni** (`src/korak9_osnovni.py`)
+- Većinska klasa: uvijek `opcenita_izjava`.
+- Pravila v1, zapisana iz kodnog lista prije pokretanja i nikad prilagođena: tablica (puno brojki) ili rečenica bez "we/our" i naziva institucije -> `izvan_opsega`; riječi o riziku ili upravljanju -> `rizik_upravljanje`; "will", "plan", "pilot", buduća godina -> `plan`; brojka, chatbot, ChatGPT/Copilot, naziv u navodnicima -> `konkretna_primjena`; ostalo -> `opcenita_izjava`.
+
+**Pristup B, dotrenirani transformer** (`notebooks/04_dotreniranje_colab.ipynb`, Google Colab T4)
+- Modeli `distilbert/distilroberta-base` (opći) i `ProsusAI/finbert` (financijski).
+- Stopa učenja 2e-5, 6 epoha, serija 16, najviše 128 tokena, težine klasa zbog neravnoteže, AdamW, najbolja epoha po makro F1 na validaciji, sjemena 42, 43 i 44.
+- Za bolji model uspoređen je ulaz "samo rečenica" s prozorom od tri rečenice (prethodna, `[TARGET]` rečenica `[/TARGET]`, sljedeća; 256 tokena).
+- Pravilo izbora zapisano unaprijed: bolji model i ulaz po prosječnom makro F1 na validaciji. Odabran je **FinBERT, ulaz samo rečenica** (validacija 0,698 prema 0,695 za DistilRoBERTu; razlika je manja od rasipanja među sjemenima, pa se na testu prikazuju oba). Prozor nije pomogao (0,651).
+- Konačna oznaka za indeks i demo: glasanje tri sjemena (2 od 3, inače sjeme 42).
+
+**Pristup C, LLM bez treniranja** (`src/korak11_llm.py`)
+- Claude Sonnet 5.5 (`claude-sonnet-5-5`, Anthropic), preko plaćenog API-ja, 29. 11. 2026.
+- Prompt je kodni list v2.2 (odjeljci 0, 1, 2 i 5), spremljen u `results/korak11_prompt.txt` (sha256 532ee3dd7037...). Model vidi naziv institucije, godinu, prethodnu, ciljnu i sljedeću rečenicu. Izlaz je ograničen JSON shemom na pet oznaka.
+- Temperatura 0 nije moguća (API vraća pogrešku 400), pa su dva načina (a bez razmišljanja unaprijed, b s prilagodljivim razmišljanjem) pokrenuta po 3 puta, s glasanjem većinom. Na test je po pravilu zapisanom unaprijed otišao način b (validacija 0,914, jednako kao a).
+- Prije pokretanja na testu skripta provjerava da nijedna testna rečenica nije u promptu. Trošak: validacija oko 1 €, test 1,23 € (bez PDV-a).
 
 ## Rezultati
 
-*(popunjava se u koraku 12)*
+Svi rezultati su na testu (n = 250, 6 grupa koje model nije vidio, potpuno ručne oznake), osim gdje piše drukčije. Transformeri: prosjek 3 sjemena.
+
+### Usporedba pristupa
+
+| Pristup | Makro F1 (5 klasa) | sd | Točnost | Makro F1 (4 klase)* | Makro F1 na validaciji |
+|---|---|---|---|---|---|
+| Većinska klasa | 0,118 | | 0,420 | 0,158 | 0,114 |
+| Pravila v1 | 0,333 | | 0,408 | 0,403 | 0,494 |
+| DistilRoBERTa, rečenica | 0,583 | 0,031 | 0,709 | 0,664 | 0,695 |
+| **FinBERT, rečenica (konačni model)** | **0,577** | 0,026 | 0,691 | 0,684 | 0,698 |
+| FinBERT, prozor od 3 rečenice | 0,554 | 0,043 | 0,664 | 0,655 | 0,651 |
+| Claude Sonnet 5.5, način b, glasanje 3 pokretanja | **0,825** | 0,002 | 0,900 | 0,903 | 0,914 |
+
+\* Dodatna analiza odlučena **nakon** testa: `plan` spojen s `opcenita_izjava`, iz postojećih predviđanja, bez novog treniranja. Spajanje predviđaju odjeljci 5 i 16 upute za slučaj neravnomjernih klasa. Petoklasni rezultat je glavni, jer je jedini određen prije testa. Indeks se spajanjem ne mijenja (obje klase su u nazivniku).
+
+![Grafički prikaz 1](results/figures/makro_f1_pristupi.png)
+
+**F1 po klasi** (n: izvan 56, rizik 65, konkr 14, plan 10, opcen 105):
+
+| Pristup | izvan_opsega | rizik_upravljanje | konkretna_primjena | plan | opcenita_izjava |
+|---|---|---|---|---|---|
+| Pravila v1 | 0,508 | 0,474 | 0,167 | 0,171 | 0,343 |
+| DistilRoBERTa | 0,678 | 0,752 | 0,444 | 0,264 | 0,776 |
+| FinBERT (konačni) | 0,621 | 0,740 | 0,619 | 0,167 | 0,738 |
+| FinBERT, prozor | 0,639 | 0,669 | 0,566 | 0,172 | 0,725 |
+| Claude Sonnet 5.5 | 0,935 | 0,892 | 0,846 | 0,533 | 0,920 |
+
+**Tumačenje.**
+- Svi pristupi su daleko iznad većinske klase i pravila. LLM s kodnim listom u promptu najbolji je u svakoj klasi.
+- Transformeri na testu padaju oko 0,12 u odnosu na validaciju: epoha je birana na validaciji (optimistično), test ima malo rečenica `konkretna_primjena` (14) i `plan` (10), a `plan` ima samo 28 primjera u treningu. Klasa `plan` najviše ruši makro F1 (FinBERT pogađa 1 od 10).
+- Konačni model ostaje FinBERT, odabran po validaciji. DistilRoBERTa je na testu bolja za 0,006, što je manje od rasipanja među sjemenima, a promjena modela po testu bila bi odabir na testu.
+- Najčešće zamjene FinBERT-a (sjeme 42): `opcenita_izjava` -> `rizik_upravljanje` 17, `opcenita_izjava` -> `izvan_opsega` 12, `izvan_opsega` -> `rizik_upravljanje` 11.
+- Za usporedbu, Bothra (2026.) s FinBERT-om postiže makro F1 0,809, ali sa 4 klase, nasumičnom podjelom rečenica i na izvješćima 10-K, pa rezultati nisu izravno usporedivi.
+
+**Po skupinama** (makro F1, n = broj rečenica):
+
+| Skupina | FinBERT | Claude Sonnet 5.5 |
+|---|---|---|
+| 2021. i 2022. (n = 33) | 0,568 | 0,698 |
+| 2023. do 2025. (n = 217) | 0,575 | 0,840 |
+| izvješća s manje od 10 kandidata (n = 4) | 0,311 | 0,360 |
+
+Na 4 rečenice iz malih izvješća ne može se ništa zaključiti. DistilRoBERTa na 2021. i 2022. postiže 0,692 (n = 33).
+
+### Indeks konkretnosti
+
+Indeks = `konkretna_primjena / (konkretna_primjena + plan + opcenita_izjava)`, iz predviđanja konačnog modela na svih 4.265 kandidata. Računa se samo ako je u nazivniku barem 5 rečenica: tako je izračunat za 109 od 150 kombinacija institucija i godina, od kojih 26 ima nazivnik 10 ili manje. Uz svaki indeks zato se navodi n: pri n = 10 jedna rečenica mijenja indeks za 0,10. Podaci: `results/index.csv`, `results/index_sektor_godina.csv`.
+
+| Sektor | 2021. | 2022. | 2023. | 2024. | 2025. |
+|---|---|---|---|---|---|
+| Banke: indeks | 0,275 | 0,333 | 0,205 | 0,195 | 0,131 |
+| Banke: kandidata | 173 | 177 | 356 | 477 | 937 |
+| Osiguratelji: indeks | 0,470 | 0,426 | 0,304 | 0,229 | 0,179 |
+| Osiguratelji: kandidata | 222 | 261 | 429 | 522 | 711 |
+
+![Grafički prikaz 4](results/figures/indeks_sektor_godina.png)
+
+- Broj AI rečenica raste oko četiri puta, a indeks pada u oba sektora. Na uravnoteženom panelu 13 institucija s indeksom u svih pet godina pad je isti (banke 0,23 -> 0,11, osiguratelji 0,46 -> 0,15), a broj konkretnih rečenica ostaje sličan (banke 21 -> 33, osiguratelji 45 -> 26). Raste dakle broj općenitih izjava, a ne pada broj konkretnih. Pad pokazuje i svako sjeme zasebno.
+- Rani podaci osiguratelja jako ovise o PZU-u (50 od 117 rečenica u nazivniku 2021.).
+- Udio `rizik_upravljanje` (u svim rečenicama osim `izvan_opsega`): banke 0,18 -> 0,28, osiguratelji 0,34 -> 0,36.
+- Iz ručnih oznaka: od 196 rečenica `rizik_upravljanje` 92 (47 %) imenuje tijelo, politiku, postupak ili datum (`upravljanje_konkretno` = da); banke 29 od 76 (38 %), osiguratelji 63 od 120 (52 %).
+
+![Grafički prikaz 3](results/figures/sastav_izjava_godina.png)
+
+![Grafički prikaz 5](results/figures/indeks_institucija_godina.png)
+
+### Ručni indeks i indeks modela za testne grupe
+
+Sve godine zajedno, n = rečenice u nazivniku (`results/korak12_test_indeks.csv`):
+
+| | Ručne oznake | Model, iste rečenice | Model, svi kandidati |
+|---|---|---|---|
+| svih 6 testnih grupa | 0,108 (129) | 0,114 (114) | 0,143 (461) |
+| Nordea | 0,429 (7) | 0,167 (6) | 0,171 (41) |
+| AXA | 0,094 (32) | 0,174 (23) | 0,148 (108) |
+
+Zbrojeno po sektoru i godini indeks modela dobro pogađa ručni indeks (LLM na istim testnim rečenicama: 0,096, n = 125). Za pojedinu instituciju indeks nije provjeren (7 do 32 testne rečenice po grupi) i s FinBERT-om je vjerojatno nedovoljno precizan. Indeks kao mjera radi; slabija karika je instrument (FinBERT, F1 za `konkretna_primjena` 0,62).
+
+![Grafički prikaz 2](results/figures/test_rucno_vs_model.png)
+
+### Usporedba s naivnim brojanjem
+
+Spearmanova korelacija broja kandidata (koliko puta se AI spominje) i indeksa konkretnosti: 2021. +0,29 (n = 14), 2022. -0,37 (16), 2023. -0,05 (23), 2024. +0,11 (27), 2025. -0,25 (29), sve godine -0,21 (109). Broj spominjanja povezan je s udjelom rizika i upravljanja (+0,42), ne s konkretnošću. Primjer iz 2025.: Banco Santander ima najviše kandidata (136, 1. mjesto), a po indeksu je 25.; Tryg ima 12 kandidata (28. mjesto), a po indeksu je 1. (n = 10).
+
+![Grafički prikaz 6](results/figures/naivno_vs_indeks_2025.png)
+
+### Analiza pogrešaka
+
+FinBERT (glasanje 3 sjemena) griješi u 80 od 250 testnih rečenica: `opcenita_izjava` -> `rizik_upravljanje` 19, `izvan_opsega` -> `rizik_upravljanje` 13, `izvan_opsega` -> `opcenita_izjava` 10, `opcenita_izjava` -> `izvan_opsega` 10, `plan` -> `opcenita_izjava` 6. Za analizu je izvučeno 20 pogrešaka (sjeme 42, razmjerno po vrsti zamjene), s komentarom u `results/korak12_pogreske_komentari.csv`. Uzroci: razlika vlastitog i vanjskog AI-ja 6, fragment teksta iz PDF-a 4, granična ručna oznaka 3, riječi o upravljanju u rečenici koja nije o upravljanju 2, nedostaje kontekst 2, rijedak oblik rečenice 1, brojke bez primjene 1, mala klasa `plan` 1. LLM je točan u 15 od tih 20, DistilRoBERTa u 9.
+
+Tri od tih pogrešaka su pogreške ručnog označavanja koje je autorica potvrdila nakon analize (dnevnik odluka, 30. 11.). Oznake se ne mijenjaju jer je test izmjeren. S ispravljenim oznakama makro F1 bio bi: FinBERT 0,584, DistilRoBERTa 0,590, LLM 0,833.
+
+### Datoteke s rezultatima
+
+`results/baselines.json`, `results/korak10_test.json`, `results/korak11_test.json` (metrike, matrice zabune, rezultati po skupinama); `results/predikcije_*.csv` (predviđanja za validaciju i test, `predikcije_svi_finbert_recenica.csv` za svih 4.265 kandidata); `results/korak8_kappa.json`; `results/korak12*.csv` i `results/korak12.json`; ispisi svih pokretanja `results/ispis_*.txt`; slike `results/figures/`; snimke zaslona demoa `results/screenshots/`.
+
+## Demo
+
+`app/streamlit_app.py` radi lokalno, na procesoru: korisnik učita PDF izvješća, aplikacija izdvoji rečenice kandidate istim kodom kao `src/extract.py`, razvrsta ih konačnim modelom (FinBERT, 3 sjemena, glasanje) i prikaže broj stranica, broj AI rečenica po klasi, indeks konkretnosti s n, udio rizika i upravljanja te popis rečenica sa stranicom (filtar po klasi, preuzimanje CSV-a). Snimke zaslona i kratki video su u `results/screenshots/`.
+
+Demo koristi FinBERT, a ne LLM, jer radi bez interneta i troška, ponovljiv je, tekst ne napušta računalo i daje iste oznake kao indeks.
 
 ## Upute za pokretanje
 
+### Okruženje
+
 ```bash
+git clone https://github.com/viktoriacavka/ai-izjave-financije.git
+cd ai-izjave-financije
 conda create -n ai-izjave python=3.11 -y
 conda activate ai-izjave
 pip install -r requirements.txt
 ```
 
+### Demo
+
+1. Preuzmi modele `finbert_recenica_s42`, `finbert_recenica_s43` i `finbert_recenica_s44` s poveznice ispod i raspakiraj ih u `models/` (svaka mapa sadrži `config.json`, `model.safetensors`, `tokenizer.json` i `tokenizer_config.json`; detalji u `models/README.md`).
+2. Pokreni:
+   ```bash
+   streamlit run app/streamlit_app.py
+   ```
+3. Otvori http://localhost:8501 i učitaj PDF. Provjera: godišnje izvješće Nordee za 2025. (poveznica u `data/reports.csv`, `report_id` = `nordea_2025_ar`) daje 378 stranica, 28 AI rečenica, indeks 0,17 (n = 18) i udio rizika 22 %.
+
+### Modeli
+
+Modeli nisu u repozitoriju (oko 420 MB po modelu). Poveznica (Google Drive): https://drive.google.com/drive/folders/18TuOF7xQfbkjJBvMEYvy4QaaBI6tvIyl?usp=sharing
+
+Mapa sadrži svih 9 modela iz koraka 10 (`distilroberta_recenica`, `finbert_recenica` i `finbert_prozor`, svaki sa sjemenima 42, 43 i 44). Za demo su potrebni samo `finbert_recenica_s42`, `_s43` i `_s44`.
+
+Dotrenirani modeli izvedeni su iz `ProsusAI/finbert` (licenca CC BY-NC-SA 4.0), pa se smiju koristiti samo nekomercijalno i pod istom licencom. `distilbert/distilroberta-base` ima licencu Apache 2.0.
+
+### Ponavljanje cijelog postupka
+
+Naredbe se pokreću iz korijena repozitorija. Ispisi pokretanja su u `results/ispis_*.txt`.
+
+1. Preuzimanje PDF-ova u `data/pdf/` prema `data/reports.csv`; skripta ispisuje dokumente koje treba preuzeti ručno:
+   ```bash
+   python src/download.py
+   ```
+   MAPFRE 2022 sr i 2023 ar treba očitati OCR-om u zasebnom okruženju (`conda create -n ocr -c conda-forge ocrmypdf`, zatim `ocrmypdf --force-ocr -l eng`), izvornik spremiti u `data/pdf/izvorno/`.
+2. Izdvajanje kandidata (`data/sentences.csv`, `data/rejected_hits.csv`). Skripta ne prepisuje `sentences.csv` ako već ima oznake:
+   ```bash
+   python -u src/extract.py
+   ```
+3. Uzorci i označavanje (koraci 5 do 8): oznake su već u `data/sentences.csv`. Skripte `src/korak5_*.py` do `src/korak8_*.py` dokumentiraju postupak (svi uzorci imaju sjeme 42).
+4. Pristup A:
+   ```bash
+   python -u src/korak9_osnovni.py
+   python -u src/korak9_osnovni.py --test
+   ```
+5. Pristup B: izvoz za Colab, zatim bilježnice u Google Colabu (T4 GPU; podaci i modeli u `My Drive/ai-izjave-colab/`). `04_dotreniranje_colab.ipynb` trenira na treningu i validaciji, `05_test_transformeri_colab.ipynb` mjeri na testu i razvrstava sve kandidate.
+   ```bash
+   python src/korak10_izvoz.py
+   python src/korak10_izvoz.py --test
+   python src/korak10_izvoz.py --sve
+   ```
+6. Pristup C: potreban je vlastiti plaćeni ključ, u datoteci `.env` u korijenu redak `ANTHROPIC_API_KEY=...` (`.env` je u `.gitignore`). Jedno pokretanje na 250 testnih rečenica stajalo je oko 0,41 €.
+   ```bash
+   python -u src/korak11_llm.py --nacin b
+   python -u src/korak11_llm.py --ocijeni
+   python -u src/korak11_llm.py --test
+   python -u src/korak11_llm.py --ocijeni --test
+   ```
+7. Indeks, usporedbe, analiza pogrešaka i slike:
+   ```bash
+   python -u src/korak12_indeks.py
+   ```
+
+## Ograničenja
+
+**Podaci i izdvajanje**
+- Kandidate određuje popis ključnih riječi: rečenica s konkretnom primjenom bez ijedne AI riječi nije kandidat (oko 2 od 100 u probi).
+- Tekst iz PDF-a nije savršen: ponekad se u rečenicu uvuče zaglavlje stranice ili drugi stupac, oko 9 % kandidata su tablice i popisi (označeni kao `izvan_opsega`), ligature ostaju, dva MAPFRE-ova dokumenta očitana su OCR-om.
+- Rane godine su tanke (2021.: 395 kandidata, 16 izvješća bez indeksa), pa je usporedba kroz godine nesigurnija na početku razdoblja.
+
+**Oznake**
+- Sve ručne oznake dala je jedna označivačica. Kappa 0,82 mjeri njezinu dosljednost, uz razmak od 4 dana umjesto tjedan dana (rok); kraći razmak može povisiti kappa. Drugi, neovisni označivač nije uključen.
+- Oznake za trening i validaciju predložio je Claude Opus 5.5, model iste obitelji kao Sonnet 5.5 u pristupu C, pa je validacijski rezultat pristupa C vjerojatno optimističan. Uz to su 3 validacijske rečenice doslovno primjeri u kodnom listu (curenje; bez njih rezultat 0,913 umjesto 0,914), a pravila G do J nastala su i pregledom validacijskih rečenica. Mjerodavan je test, koji je potpuno ručni i nije u promptu.
+- Tri testne oznake su pogreške ručnog označavanja potvrđene nakon analize; ostavljene su (osjetljivost u rezultatima).
+
+**Modeli i mjerenje**
+- Test je mali za rijetke klase (`konkretna_primjena` 14, `plan` 10), pa je F1 tih klasa nestabilan.
+- Validacijski F1 transformera optimističan je zbog odabira epohe na validaciji.
+- LLM vidi kontekst (prethodnu i sljedeću rečenicu), a odabrani transformer samo rečenicu.
+- Pristup C koristi plaćeni model kojem se ne može postaviti temperatura 0; rezultat ovisi o verziji modela koju pružatelj može promijeniti ili povući. To odstupa od upute (odjeljak 15: samo besplatni modeli; odjeljak 10: temperatura 0).
+
+**Indeks**
+- Indeks mjeri konkretnost izjava, ne stvarnu primjenu AI-ja ni "AI washing".
+- Indeks za pojedinu instituciju i godinu nesiguran je kad je n malen i nije provjeren prema ručnim oznakama po instituciji.
+
+**Što unaprijediti**
+- Drugi, neovisni označivač na dijelu testa.
+- Više primjera klasa `konkretna_primjena` i `plan` u treningu (ciljano uzorkovanje) ili LLM kao označivač za indeks, uz provjeru prema ručnom testu.
+- Primjeri u promptu samo iz trening grupa i ponovno pokretanje validacije.
+- Intervali pouzdanosti (bootstrap) uz indeks.
+- Popis (natuknice pod AI naslovom) kao jedinica umjesto rečenice.
+- Više institucija i hrvatski korpus (nastavak u disertaciji).
+
+## Povezani radovi
+
+Razina provjere: P pročitan cijeli tekst ili repozitorij.
+
+- Barbieri, P. N., Bettocchi, A., Fabrizi, A. i Romeo, R. (2026). *Artificial Intelligence and Bank Profitability: What Really Matters?* 22. konferencija EUROFRAME, Den Haag, 12. 6. 2026. https://www.euroframe.org/files/user_upload/euroframe/docs/2026/Conference/Session1/EUROF26_Barbieri_etal.pdf (P). Faze primjene AI-ja u izvješćima banaka određene GPT-4o bez treniranja i bez ručne provjere. Razlikovanje plana i provedene primjene preuzeto je kao ideja; naš pristup C provjerava takav postupak prema ručnim oznakama.
+- Bothra, S. (2026). *The AI Washing Problem: A Text-Based Measure of Corporate Attention, Meaningful Adoption, and the Gap Between Them*. Magistarski rad, Erasmus School of Economics. Repozitorij: https://github.com/saumyabothra/ai-washing-problem (P za repozitorij). FinBERT, 4 klase, izvješća 10-K, nasumična podjela rečenica.
+
+Tablica prijelaza naših klasa na Bothrine klase i Barbierijeve faze je u `docs/codebook.md`. U pregledanim bazama i repozitorijima do studenoga 2026. nismo pronašli klasifikator koji AI izjave europskih banaka i osiguratelja razvrstava po konkretnosti i čija je točnost izmjerena prema ručnim oznakama, na institucijama koje model nije vidio tijekom treniranja. Kod Bothre (2026.) rečenice iste tvrtke mogu biti i u treningu i u testu, jer je podjela nasumična po rečenicama, a Barbieri i sur. (2026.) oznake jezičnog modela nisu provjeravali prema ručnim oznakama.
+
+## Korištenje AI alata
+
+Kod, tekstove (uključujući ovaj README) i grafičke prikaze izradio je AI asistent Claude (Anthropic) pod vodstvom i uz provjeru autorice. Prijedloge oznaka za trening i validaciju dao je Claude Opus 5.5, a autorica ih je pregledala. Testne oznake su isključivo ručne. Sve odluke donijela je autorica i zapisane su u dnevniku odluka.
+
 ## Struktura repozitorija
 
 ```
-data/        popis institucija, izvješća i rečenica (PDF-ovi nisu u repozitoriju)
-docs/        kodni list i prezentacija
-notebooks/   bilježnice po koracima
-src/         izdvajanje rečenica i klasifikacija
-app/         demo aplikacija (Streamlit)
-models/      model ili poveznica na model
-results/     metrike, indeks, grafovi, snimke zaslona
+README.md, requirements.txt
+data/        institutions.csv, reports.csv, sentences.csv, rejected_hits.csv, group_split.csv,
+             README.md (poveznice na arhive), oznacavanje/ (tablice za označavanje),
+             korak10_*.csv (izvozi za Colab); PDF-ovi nisu u repozitoriju
+docs/        codebook.md (kodni list v2.2), prezentacija.pdf
+notebooks/   04_dotreniranje_colab.ipynb, 05_test_transformeri_colab.ipynb (Google Colab)
+src/         download.py, extract.py, provjera_proba.py, korak5_* do korak12_* (skripte po koracima)
+app/         streamlit_app.py (demo)
+models/      README.md (upute za preuzimanje modela)
+results/     metrike (*.json), predviđanja (predikcije_*.csv), index.csv, korak12_*.csv,
+             ispisi pokretanja (ispis_*.txt), korak11/ (odgovori LLM-a), figures/, screenshots/
 ```
+
+Kod se pokreće kao skripte iz terminala, osim treniranja i mjerenja transformera u Colabu.
 
 ## Dnevnik odluka
 
@@ -145,6 +435,7 @@ results/     metrike, indeks, grafovi, snimke zaslona
 | 30. 11. 2026. | Udio rizik_upravljanje = rizik_upravljanje / (sve osim izvan_opsega), uz isti prag od 5. Udio upravljanje_konkretno = da prikazuje se po sektoru i godini iz ručnih oznaka (196 rečenica). | Po instituciji i godini bilo bi 0 do 5 ručnih rečenica rizik_upravljanje po ćeliji. |
 | 30. 11. 2026. | Naivno brojanje = broj rečenica kandidata po instituciji i godini; poredak se uspoređuje s indeksom Spearmanovom korelacijom, za svaku godinu zasebno. Ručni indeks i indeks modela za testne grupe računaju se po instituciji, sve godine zajedno. | Odjeljak 11 upute. Po godini ima premalo testnih rečenica po instituciji. |
 | 30. 11. 2026. | 20 pogrešaka za analizu: iz glasanja finbert_recenica na testu (80 pogrešaka), ždrijeb sa sjemenom 42, razmjerno po vrsti zamjene (metoda najvećeg ostatka). | Izbor ne ovisi o asistentu; najčešće zamjene dobivaju najviše primjera. Iste oznake daju i indeks. |
-| 30. 11. 2026. | Tri testne oznake (AXA 2023 p201 s010 i s012, BNP Paribas 2022 p665 s036), kod kojih se FinBERT i LLM slažu protiv ručne oznake, ne mijenjaju se; navode se kao moguća nedosljednost. | Test je izmjeren; promjena oznaka nakon mjerenja bila bi ugađanje prema rezultatu. |
+| 30. 11. 2026. | Tri testne oznake (AXA 2023 p201 s010 i s012, BNP Paribas 2022 p665 s036), kod kojih se FinBERT i LLM slažu protiv ručne oznake, pogreške su ručnog označavanja koje je označivačica potvrdila nakon analize pogrešaka. Oznake se ne mijenjaju. Osjetljivost: s ispravljenim oznakama makro F1 bio bi FinBERT 0,584 (umjesto 0,577), DistilRoBERTa 0,590 (0,583), LLM 0,833 (0,825). | Test je izmjeren; promjena oznaka nakon mjerenja bila bi ugađanje prema rezultatu. Osjetljivost se navodi samo kao napomena; glavni rezultati ostaju na izvornim oznakama. |
 | 30. 11. 2026. | Demo (app/streamlit_app.py) koristi finbert_recenica s 3 sjemena i glasanjem (2 od 3, inače sjeme 42), ulaz samo rečenica, na procesoru; rečenice izdvaja istim kodom kao src/extract.py; indeks samo uz barem 5 rečenica u nazivniku. | Iste oznake kao indeks u koraku 12: Nordea 2025 daje 28 rečenica i indeks 0,17, isto kao results/index.csv. LLM nije u demu: plaćen je, ovisi o internetu i sporiji je. |
-| 30. 11. 2026. | Modeli nisu u repozitoriju (models/*/ u .gitignore); upute za preuzimanje u models/README.md. Lokalno transformers 5.22.1, ista verzija kao u Colabu. | Oko 420 MB po modelu. |s
+| 30. 11. 2026. | Modeli nisu u repozitoriju (models/*/ u .gitignore); upute za preuzimanje u models/README.md. Lokalno transformers 5.22.1, ista verzija kao u Colabu. | Oko 420 MB po modelu. |
+| 1. 12. 2026. | src/classify.py (datoteka iz koraka 1, samo s opisom, bez koda) uklonjen. Razvrstavanje je u app/streamlit_app.py i bilježnicama 04 i 05. requirements.txt s verzijama iz okruženja ai-izjave. | Struktura iz odjeljka 14 upute predviđala je classify.py; razvrstavanje je ostvareno drugdje, a datoteka bez koda zbunjuje. |

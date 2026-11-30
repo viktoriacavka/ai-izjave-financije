@@ -1,23 +1,26 @@
-# Rad s podacima
-pandas
-numpy
-openpyxl
+# Python 3.11 (provjereno s 3.11.18), conda okruženje ai-izjave, macOS (Apple M3)
+# Verzije su one s kojima je projekt pokrenut (30. 11. 2026.).
 
-# PDF i rečenice
-pymupdf
-pysbd
-requests
-tqdm
+# izdvajanje rečenica iz PDF-a
+pymupdf==2.1
 
-# Modeli i metrike
-scikit-learn
-torch
-transformers
-datasets
+# podaci, osnovni modeli, metrike, grafovi, tablice za označavanje
+numpy==2.4.6
+pandas==3.1.1
+scikit-learn==1.9.1
+matplotlib==3.11.2
+openpyxl==3.1.5
 
-# Grafovi i demo
-matplotlib
-streamlit
+# transformer (demo i učitavanje modela; treniranje je bilo u Google Colabu)
+torch==2.15.0
+transformers==5.22.1
 
-# Jupyter u VS Codeu
-ipykernel
+# demo aplikacija
+streamlit==1.67.0
+
+# pristup C (Claude Sonnet 5.5 preko API-ja; potreban vlastiti plaćeni ključ u .env)
+anthropic==2.14.0
+python-dotenv==1.2.4
+
+# Nije u ovom okruženju: OCR za dva MAPFRE-ova dokumenta rađen je alatom ocrmypdf
+# u zasebnom conda okruženju "ocr" (conda-forge), vidi README.
